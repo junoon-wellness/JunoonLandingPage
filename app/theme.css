@@ -542,28 +542,42 @@ html[data-theme='light'] .jh .ip-body {
   }
 }
 
-/* Each feature line sits level with its pill (Arnav, 17 Nov: "the text aligns
-   with its corresponding pill"). Wide screens only, where the two columns sit
-   side by side: one row height and one gap for both, so row N of the list is
-   row N of the pills. */
+/* Wide screens, like phones (Arnav, Tue 8 Dec 2026): the one feature that is on
+   sits above the phone, and the map and the pills span both rows beside them.
+   The pills keep the row height they had when each line sat level with its pill. */
 @media (min-width: 1181px) {
   .jh .hx {
     --hx-row: 46px;
+    grid-template-columns: var(--hx-map) var(--hx-pills) minmax(0, 360px);
+    grid-template-areas: 'map pills list' 'map pills phone';
+    row-gap: 18px;
+  }
+  .jh .hx-roots {
+    grid-area: map;
+  }
+  .jh .hx-pills {
+    grid-area: pills;
+  }
+  .jh .hx-list {
+    grid-area: list;
+  }
+  .jh .hx-phone {
+    grid-area: phone;
   }
   .jh .hx-pill {
     min-height: var(--hx-row);
   }
+}
+/* phones and wide screens: only the feature that is on shows, centred */
+@media (max-width: 760px), (min-width: 1181px) {
   .jh .hx-list {
-    gap: 8px;
-  }
-  .jh .hx-list li {
-    height: var(--hx-row);
-    display: flex;
     align-items: center;
-    padding-bottom: 0;
   }
-  .jh .hx-bar {
-    bottom: 1px;
+  .jh .hx-list li:not([data-on]) {
+    display: none;
+  }
+  .jh .hx-list button {
+    text-align: center;
   }
 }
 
@@ -629,15 +643,8 @@ html[data-theme='light'] .jh .ip-body {
   .jh .hx-pill[data-on] {
     transform: none;
   }
-  .jh .hx-list {
-    align-items: center;
-  }
-  .jh .hx-list li:not([data-on]) {
-    display: none;
-  }
   .jh .hx-list button {
     font-size: 28px;
-    text-align: center;
   }
 }
 
