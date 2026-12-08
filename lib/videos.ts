@@ -23,13 +23,15 @@ import snapshot from '@/content/videos.json'
  * a class whose snapshot has one.
  */
 export interface LibraryVideo {
-  id: string
+  /** Open classes only; a locked row carries no app id (JV4-871). */
+  id?: string
   title: string
   category: string
   instructor: string
   duration_seconds: number
   thumbnail_url: string
-  video_url: string | null
+  /** Open classes only, and always null there; a locked row has no such key. */
+  video_url?: string | null
   mux_public_playback_id?: string | null
   description?: string | null
   props?: string | null
@@ -43,6 +45,35 @@ export interface LibraryVideo {
    * make Surya Namaskar whole class available"). Absent on every other class.
    */
   full?: boolean
+  /**
+   * A class that does not play on the site (JV4-871, Arnav, Mon 7 Dec 2026: "A approved").
+   * Its row holds only title, category, teacher, length, thumbnail and description:
+   * no app id, no playback id of any kind, no file path. scripts/refresh-videos.mjs
+   * writes these rows from the app's public Library list and checks that before writing.
+   * Its card is dimmed with a lock, and its own page shows a locked still and a
+   * get-the-app button in place of the player.
+   */
+  locked?: boolean
+}
+
+/**
+ * The Videos tab's category chips, in the app's order (iOS PracticeScreens
+ * VideoCategory): "Mobility & Pain Relief" shows as "Mobility" (JV4-401) and the
+ * one "Goa Yoga" class sits under "Modern Yoga" (JV4-871). The refresh script
+ * maps the app's names onto these.
+ */
+export const VIDEO_CATEGORIES = [
+  'Meditation',
+  'Intro Yoga',
+  'Yoga for Women',
+  'Pranayama',
+  'Mobility',
+  'Modern Yoga',
+  'Education',
+] as const
+
+export function isLocked(v: LibraryVideo): boolean {
+  return v.locked === true
 }
 
 /**
@@ -77,8 +108,10 @@ export function teacherHeadshot(instructor: string): string | null {
   return HEADSHOTS[instructor.trim().split(/\s+/)[0]?.toLowerCase() ?? ''] ?? null
 }
 
+/** Every class, the open ones first (in the snapshot's order), then the locked ones. */
 export function getLibraryVideos(): LibraryVideo[] {
-  return snapshot.videos as LibraryVideo[]
+  const all = snapshot.videos as LibraryVideo[]
+  return [...all.filter(v => !isLocked(v)), ...all.filter(isLocked)]
 }
 
 /** Whole minutes, rounded to the nearest, never below 1. */
@@ -104,11 +137,12 @@ export function posterSrc(thumbnailUrl: string): string {
  * 2026 on all four classes: the clipped playlist's segments add up to the cap.
  */
 export function playbackSrc(v: LibraryVideo): string | null {
+  if (isLocked(v)) return null
   if (v.mux_public_playback_id) {
     const base = `https://stream.mux.com/${v.mux_public_playback_id}.m3u8`
     return isPreviewed(v) ? `${base}?asset_start_time=0&asset_end_time=${PREVIEW_SECONDS}` : base
   }
-  return v.video_url
+  return v.video_url ?? null
 }
 
 /**

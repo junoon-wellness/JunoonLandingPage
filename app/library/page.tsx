@@ -10,8 +10,9 @@ import { ARTICLE_GROUPS, articleGroup, getAllArticles } from '@/lib/library'
 import ArticleFilter from '@/components/library/ArticleFilter'
 import LibraryTabs from '@/components/library/LibraryTabs'
 import ClassCard from '@/components/library/ClassCard'
+import VideoFilter from '@/components/library/VideoFilter'
 import { APP_URL } from '@/components/library/ClassBlock'
-import { getLibraryVideos } from '@/lib/videos'
+import { getLibraryVideos, VIDEO_CATEGORIES, videoSlug } from '@/lib/videos'
 import { normaliseSource } from '@/lib/constants'
 import { clean } from '@/lib/text'
 
@@ -49,6 +50,11 @@ export default function LibraryPage() {
   const source = normaliseSource(undefined)
   const articles = getAllArticles()
   const videos = getLibraryVideos()
+  // The teacher dropdown, most classes first (JV4-871).
+  const teachers = [...new Set(videos.map(v => v.instructor))].sort(
+    (a, b) =>
+      videos.filter(v => v.instructor === b).length - videos.filter(v => v.instructor === a).length
+  )
   const chips = ARTICLE_GROUPS.map(g => ({
     id: g.id,
     label: g.label,
@@ -116,12 +122,20 @@ export default function LibraryPage() {
             {/* Arnav, Sun 22 Nov 2026: "I want the videos to be listed on the page like
                 this (similar to how articles are) and when you click into it you get
                 the view with more information." The same 3-column grid as the articles. */}
+            {/* JV4-871, option A (Arnav, Mon 7 Dec 2026: "A approved"): all 40 classes,
+                the open ones first and the locked ones after, with the category chips
+                and the teacher dropdown. Every card is in the static HTML. */}
             <section className="lb-grid-section" aria-label="Videos">
-              <div className="lb-grid">
-                {videos.map(v => (
-                  <ClassCard key={v.id} video={v} />
-                ))}
-              </div>
+              <VideoFilter
+                categories={VIDEO_CATEGORIES}
+                teachers={teachers}
+                cards={videos.map(v => ({
+                  key: videoSlug(v),
+                  category: v.category,
+                  teacher: v.instructor,
+                  node: <ClassCard video={v} />,
+                }))}
+              />
             </section>
 
             <div className="lb-app-link-row">

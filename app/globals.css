@@ -3571,6 +3571,158 @@ body::before {
 }
 .lb-vcard:focus-visible .lb-vcard-thumb { outline: 2px solid var(--jn-turmeric); outline-offset: 3px; }
 
+/* ── the Videos tab's filters and the locked classes (JV4-871, option A,
+   Arnav, Mon 7 Dec 2026: "A approved") ──
+   The category chips are the Articles tab's .lb-chip, with the teacher
+   dropdown beside them; under them "N of 40 classes" and a Clear link. */
+.lb-vfilter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.lb-vfilter-row .lb-chips {
+  flex: 1;
+  margin-bottom: 0;
+}
+.lb-chip[data-zero='true'] { opacity: 0.4; }
+.lb-select-wrap {
+  position: relative;
+  flex: none;
+}
+.lb-select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid var(--jn-turmeric);
+  border-bottom: 1.5px solid var(--jn-turmeric);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.lb-select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-sans), 'DM Sans', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--s-ink2);
+  background: var(--s-plate);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--jn-turmeric) 32%, transparent);
+  padding: 7px 34px 7px 14px;
+  cursor: pointer;
+}
+.lb-select--on {
+  background: var(--jn-turmeric);
+  color: #2C2118;
+}
+.lb-select-wrap:has(.lb-select--on)::after { border-color: #2C2118; }
+.lb-select:focus-visible {
+  outline: 2px solid var(--jn-turmeric);
+  outline-offset: 2px;
+}
+.lb-vfilter-count {
+  margin: 0 0 18px;
+  font-family: var(--font-mono), 'DM Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--jn-text-faint);
+}
+.lb-vfilter-clear {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-left: 10px;
+  font: inherit;
+  color: var(--jn-turmeric);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.lb-vfilter-clear:focus-visible {
+  outline: 2px solid var(--jn-turmeric);
+  outline-offset: 2px;
+}
+.lb-vfilter-empty {
+  grid-column: 1 / -1;
+  padding: 40px 0;
+  text-align: center;
+  color: var(--s-ink3);
+}
+
+/* a locked card: the still dimmed, a lock badge at its top-left, no play mark.
+   The badge sits on the picture, so it stays dark in either theme. */
+.lb-vcard--locked .lb-vcard-thumb img { filter: saturate(0.75) brightness(0.62); }
+.lb-lock-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 8px;
+  background: rgba(18, 13, 10, 0.8);
+  color: #e8b870;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #e8b870 35%, transparent);
+}
+.lb-lock-badge svg { width: 13px; height: 13px; flex: none; }
+
+/* a locked class's own page: the still in the player's spot, blurred and
+   dimmed, with the lock, the line and the button on it. Fixed light words,
+   since they sit on the dark picture in either theme. */
+.lb-locked-still {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3a2a1f, #1b140f);
+}
+.lb-locked-still .lb-locked-still-img {
+  object-fit: cover;
+  filter: blur(3px) saturate(0.6) brightness(0.38);
+  transform: scale(1.04);
+}
+.lb-locked-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.lb-locked-ico { width: 30px; height: 30px; color: #e8b870; }
+.lb-locked-line {
+  margin: 0;
+  font-family: var(--font-cormorant), serif;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #f5f0e8;
+}
+.lb-locked-sub {
+  margin: -4px 0 0;
+  font-size: 14px;
+  color: rgba(245, 240, 232, 0.72);
+}
+.lb-locked-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .lb-class-props strong { font-weight: 600; color: var(--s-ink2); }
 
 /* the 60 second preview: the pill at the player's top-left, and the end card
@@ -3766,6 +3918,23 @@ body::before {
   .lb-class-player { margin-bottom: 16px; border-radius: 10px; }
   .lb-class-title { font-size: 25px; margin-bottom: 12px; }
   .lb-class-desc { font-size: 14px; }
+  /* JV4-871: the chips swipe sideways, the teacher dropdown sits under them,
+     and a locked class's still turns 4:3 with a full-width button. */
+  .lb-vfilter-row { flex-direction: column; gap: 10px; }
+  .lb-vfilter-row .lb-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    width: calc(100% + 24px);
+    margin-right: -24px;
+    padding-right: 24px;
+  }
+  .lb-vfilter-row .lb-chips::-webkit-scrollbar { display: none; }
+  .lb-select-wrap, .lb-select { width: 100%; }
+  .lb-locked-still { aspect-ratio: 4 / 3; }
+  .lb-locked-panel { gap: 10px; padding: 16px; }
+  .lb-locked-line { font-size: 21px; }
+  .lb-locked-btn { width: 100%; }
   .lb-preview-pill { top: 8px; left: 8px; max-width: calc(100% - 16px); gap: 8px; padding: 4px 4px 4px 11px; }
   .lb-preview-pill-text { font-size: 10.5px; line-height: 1.3; }
   .lb-preview-btn { padding: 5px 9px; font-size: 10.5px; gap: 5px; }

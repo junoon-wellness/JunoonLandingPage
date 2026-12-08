@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllArticles } from '@/lib/library'
+import { getLibraryVideos, videoSlug } from '@/lib/videos'
 
 /**
  * LV5-047 — matches metadataBase in app/layout.tsx.
@@ -24,5 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(article.created_at),
   }))
 
-  return [...staticEntries, ...articleEntries]
+  // Every class's own page, open and locked (JV4-871), from the same list
+  // app/library/videos/[slug]/page.tsx's generateStaticParams reads.
+  const videoEntries: MetadataRoute.Sitemap = getLibraryVideos().map(v => ({
+    url: `${BASE_URL}/library/videos/${videoSlug(v)}`,
+  }))
+
+  return [...staticEntries, ...articleEntries, ...videoEntries]
 }

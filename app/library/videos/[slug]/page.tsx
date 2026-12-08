@@ -5,13 +5,20 @@ import SiteHeader from "@/components/site/SiteHeader";
 import PageCrest from "@/components/site/PageCrest";
 import SiteFooter from "@/components/site/SiteFooter";
 import ClassBlock from "@/components/library/ClassBlock";
-import { getLibraryVideos, getVideoBySlug, videoSlug } from "@/lib/videos";
+import LockedClassBlock from "@/components/library/LockedClassBlock";
+import {
+  getLibraryVideos,
+  getVideoBySlug,
+  isLocked,
+  videoSlug,
+} from "@/lib/videos";
 import { clean } from "@/lib/text";
 
 /**
  * A class's own page. Arnav, Sun 22 Nov 2026: "...when you click into it you
  * get the view with more information." Statically generated from
  * content/videos.json; the block is the one the Videos tab used to stack.
+ * A locked class (JV4-871) gets its page too, with no player: LockedClassBlock.
  */
 export function generateStaticParams() {
   return getLibraryVideos().map((v) => ({ slug: videoSlug(v) }));
@@ -53,7 +60,11 @@ export default async function ClassPage({
           >
             ← Back to classes
           </Link>
-          <ClassBlock video={v} />
+          {isLocked(v) ? (
+            <LockedClassBlock video={v} />
+          ) : (
+            <ClassBlock video={v} />
+          )}
         </div>
       </section>
       <SiteFooter />
