@@ -1,12 +1,13 @@
 import type { Metadata } from 'next'
 import Toran from '@/components/brand/Toran'
+import Image from 'next/image'
 import Link from 'next/link'
 import SiteHeader from '@/components/site/SiteHeader'
 import PageCrest from '@/components/site/PageCrest'
 import SiteFooter from '@/components/site/SiteFooter'
 import NewsletterJoin from '@/components/waitlist/NewsletterJoin'
 import Jaali from '@/components/brand/Jaali'
-import { ARTICLE_GROUPS, articleGroup, getAllArticles } from '@/lib/library'
+import { ARTICLE_GROUPS, articleGroup, articleImage, getAllArticles } from '@/lib/library'
 import ArticleFilter from '@/components/library/ArticleFilter'
 import LibraryTabs from '@/components/library/LibraryTabs'
 import ClassCard from '@/components/library/ClassCard'
@@ -88,19 +89,40 @@ export default function LibraryPage() {
             <section className="lb-grid-section" aria-label="Articles">
               <ArticleFilter chips={chips} total={articles.length}>
                 <div className="lb-grid">
-                  {articles.map(a => (
+                  {articles.map(a => {
+                    const pic = articleImage(a)
+                    return (
                     <Link
                       key={a.slug}
                       href={`/library/${a.slug}`}
                       className="v2-link lb-card"
                       data-group={articleGroup(a) ?? undefined}
                     >
+                      {/* The article's picture, as in the app's Learn tab (Arnav, HQ Tue 8 Dec
+                          2026: "can we add the article thumbnail photos to the landing page
+                          also please"). Same 16:9 and corners as a class card's still. An
+                          article with no picture gets the Junoon tree in the same slot, so
+                          its card keeps the row's shape instead of a tall empty box. */}
+                      {pic ? (
+                        <span className="lb-card-pic">
+                          <Image
+                            src={pic}
+                            alt={a.title}
+                            fill
+                            loading="lazy"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          />
+                        </span>
+                      ) : (
+                        <span className="lb-card-pic lb-card-pic--none" aria-hidden="true" />
+                      )}
                       {/* Arnav, Sun 22 Nov 2026: "remove the blue \"ARTICLE\" and \"GUIDE\" labels on the articles". */}
                       <span className="lb-card-title">{a.title}</span>
                       <span className="lb-card-desc">{a.description}</span>
                       <span className="lb-card-meta jn-mono">{a.minutes} min read</span>
                     </Link>
-                  ))}
+                    )
+                  })}
                 </div>
               </ArticleFilter>
             </section>
