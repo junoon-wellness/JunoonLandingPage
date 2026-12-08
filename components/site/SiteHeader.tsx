@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { APP_STORE_URL } from '@/lib/constants'
+import { APP_STORE_URL, MEMBER_LOGIN_URL } from '@/lib/constants'
 import { NAV_CTA } from '@/lib/landing-copy'
 import ScrollState from '@/components/site/ScrollState'
 
@@ -47,6 +47,11 @@ export default function SiteHeader({ current }: { current?: '/' | '/pricing' | '
           <a href={APP_STORE_URL} className="cta">
             {NAV_CTA}
           </a>
+          {/* A quiet text link to the right of the button (Arnav, Tue 8 Dec 2026). On
+              phones it does not fit beside the button, so it moves into the menu. */}
+          <a href={MEMBER_LOGIN_URL} className="nav-login">
+            Log in
+          </a>
           <details className="nav-menu">
             <summary aria-label="Menu">
               <span aria-hidden="true" />
@@ -58,6 +63,7 @@ export default function SiteHeader({ current }: { current?: '/' | '/pricing' | '
                   {l.label}
                 </Link>
               ))}
+              <a href={MEMBER_LOGIN_URL}>Log in</a>
             </nav>
           </details>
         </div>

@@ -23,6 +23,12 @@ export const TOTAL_SPOTS = 100
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/junoon-wellness/id6781123809'
 
 /**
+ * The header's "Log in" link (Arnav, Tue 8 Dec 2026). The member web app's
+ * sign-in lives on the app domain; change it here and the header follows.
+ */
+export const MEMBER_LOGIN_URL = 'https://app.junoonwellness.com/login?next=/web'
+
+/**
  * THE LAUNCHING-SOON SWITCH (Kush + Arjav, marketing call, 2 Oct 2026).
  * While the app is in its test week (from Fri 9 Oct, for a week or two),
  * every "Download on the App Store" badge on the site (nav bar, phone menu,
