@@ -25,10 +25,10 @@ import { FEATURES, HERO_THREAD } from '@/lib/landing-copy'
  * fills while a tab is on).
  *
  * Motion: one feature every 3 s. It waits while the hero is off screen or the
- * tab is hidden, holds while a pointer or keyboard focus is on it, and carries
- * on from whatever someone picks. With prefers-reduced-motion it never turns
- * by itself and nothing slides (picking still works). Without JavaScript the
- * first feature shows.
+ * tab is hidden, holds while a pointer is on the practice buttons or keyboard
+ * focus is in it, and carries on from whatever someone picks. With
+ * prefers-reduced-motion it never turns by itself and nothing slides (picking
+ * still works). Without JavaScript the first feature shows.
  */
 
 const TURN_MS = 3000
@@ -145,7 +145,6 @@ export default function HeroThread() {
       ref={ref}
       data-auto={auto || undefined}
       style={{ '--turn': `${TURN_MS}ms` } as React.CSSProperties}
-      onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={() => setHeld(false)}
@@ -154,7 +153,16 @@ export default function HeroThread() {
         <IndiaDots />
       </figure>
 
-      <div className="hx-pills" role="group" aria-label="Practices from India">
+      {/* A pointer holds the turn only over the practice buttons (Arnav, Tue 8 Dec 2026):
+          on a wide screen a mouse resting on the map, the heading or the phone stopped it.
+          Leaving the whole hero still lets go, as before, after a click has focused a button. */}
+      <div
+        className="hx-pills"
+        role="group"
+        aria-label="Practices from India"
+        onPointerEnter={() => setHeld(true)}
+        onPointerLeave={() => setHeld(false)}
+      >
         {HERO_THREAD.map((t, i) => (
           <button
             key={t.practice}
