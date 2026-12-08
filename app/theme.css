@@ -941,6 +941,9 @@ html[data-theme='light'] .jh .k-close .k-plan {
   html .lb-card {
     padding: 14px 16px;
     gap: 4px;
+    /* one height for every card here too: a two-line title, a two-line
+       summary and the read time */
+    min-height: 156px;
   }
   html .lb-card-desc {
     display: -webkit-box;
