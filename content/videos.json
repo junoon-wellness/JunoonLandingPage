@@ -1,5 +1,6 @@
 {
   "snapshot_at": "2026-11-22T00:56:52Z",
+  "catalog_read_at": "2026-12-08T01:13:23Z",
   "videos": [
     {
       "id": "d755a8df-1189-421b-90d5-25d965b3cd11",
@@ -57,6 +58,321 @@
       "video_url": null,
       "mux_public_playback_id": "n1siOLYHiSCjcJ01OLcoa941Acr1pLy9T00T8voAHw00RM",
       "description": "Before the postures, before the breathwork, before any technique, there are the Yamas and Niyamas. These ten ethical and personal observances from Patanjali's Yoga Sutras form the true foundation of the yogic path, offering a framework for how to live, not just how to practice. This session introduces each one and explores how they show up, and how to apply them, in the context of modern life."
+    },
+    {
+      "title": "Asana 101 Yoga for Body Alignment",
+      "category": "Intro Yoga",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 666,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Asana%20101%20Yoga%20For%20Body%20Alignment.png",
+      "description": "An introductory alignment-focused asana class for learning how to organize the body with more awareness and control.",
+      "locked": true
+    },
+    {
+      "title": "Morning Energizing Flow",
+      "category": "Modern Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 271,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Morning%20Energizing%20Flow.png",
+      "description": "A short energizing morning flow to wake up the body, build heat, and start the day with momentum.",
+      "locked": true
+    },
+    {
+      "title": "The Role of a Guide in Your Practice",
+      "category": "Education",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 127,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/The%20Role%20of%20a%20Guide%20in%20Your%20Practice.png",
+      "description": "A great teacher doesn't create dependence. They create conditions for your own discovery. This session reflects on what it means to have a guide in your yoga and wellness journey, how to get the most from that relationship, and how to use external instruction as a bridge toward your own inner knowing. An invitation to carry the practice forward on your own terms.",
+      "locked": true
+    },
+    {
+      "title": "Beginner Back Bend Progressions",
+      "category": "Intro Yoga",
+      "instructor": "Divya Sahasrabuddhe",
+      "duration_seconds": 679,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Beginner%20Back%20Bend%20Progressions.png",
+      "description": "Backbends can feel intimidating, but with the right progressions, they're entirely accessible and deeply rewarding. This session builds from the most foundational back bending shapes and gradually works toward more open, expansive postures, prioritizing safety and spinal health at every step. A methodical, confidence-building approach to one of yoga's most transformative pose families.",
+      "locked": true
+    },
+    {
+      "title": "Body Scan Relaxation Sequence",
+      "category": "Meditation",
+      "instructor": "Divya Sahasrabuddhe",
+      "duration_seconds": 627,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Body%20Scan%20Relaxation%20Sequence.png",
+      "description": "The body scan is one of the most evidence-backed relaxation techniques available, systematically releasing tension from head to toe by bringing deliberate, non-judgmental awareness to each part of the body. This guided session draws from both modern mindfulness research and the yogic tradition of pratyahara (the withdrawal of the senses) to bring you into a state of deep rest and renewal. Ideal before sleep, after intense training, or any time you need a full reset.",
+      "locked": true
+    },
+    {
+      "title": "De-Stressing Yoga Sequence",
+      "category": "Modern Yoga",
+      "instructor": "Divya Sahasrabuddhe",
+      "duration_seconds": 546,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/De-Stressing%20Yoga%20Sequence.png",
+      "description": "Stress doesn't just live in the mind. It accumulates in the body as held tension, shallow breath, and disrupted energy. This sequence addresses all three, moving through gentle, intentional postures paired with breathwork to physically discharge stress and restore a sense of ease. A practical, repeatable tool for the moments when life feels like too much.",
+      "locked": true
+    },
+    {
+      "title": "Building Heat: Breath and Core",
+      "category": "Modern Yoga",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 479,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Detoxifying%20the%20Organs%20and%20Building%20Heat.png",
+      "description": "A dynamic sequence of active asanas, deep twists and steady breathwork that builds internal heat. In classical yoga, this heat is linked with tapas, the discipline of practice. Expect to leave feeling energized, focused, and ready for the day ahead.",
+      "locked": true
+    },
+    {
+      "title": "Eye Exercise Sequence",
+      "category": "Intro Yoga",
+      "instructor": "Divya Sahasrabuddhe",
+      "duration_seconds": 381,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Eye%20Exercise%20Sequence.png",
+      "description": "In an era of constant screens, the eyes are among the most overtaxed organs in the body, yet eye care is almost entirely absent from mainstream wellness. This session draws from classical yogic eye exercises to relieve strain, improve focus, and support long-term visual health through simple, effective movements you can do anywhere. A small practice with surprisingly significant impact.",
+      "locked": true
+    },
+    {
+      "title": "Glute Activation Sequence",
+      "category": "Modern Yoga",
+      "instructor": "Durva Aparna",
+      "duration_seconds": 732,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Glute%20Activation%20Sequence.png",
+      "description": "The glutes are the most powerful muscle group in the body, and also one of the most chronically underactive, thanks to long hours of sitting. This sequence uses targeted yoga-based movements to wake up and strengthen the glutes, improving hip stability, reducing lower back strain, and supporting better movement patterns across the board. Your posture, your lifts, and your lower back will all thank you.",
+      "locked": true
+    },
+    {
+      "title": "Intuitively Adjusting Your Yoga Sequence",
+      "category": "Education",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 267,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Intuitively%20Adjusting%20Your%20Yoga%20Session.png",
+      "description": "One of the most important skills in any yoga practice is learning to listen: to know when to push and when to soften, when to follow the plan and when the body is asking for something different. This session teaches you how to read your own energy, adapt your practice in real time, and develop the kind of internal attunement that turns yoga from a workout into a genuine self-care system. The goal is to need the guide a little less each time.",
+      "locked": true
+    },
+    {
+      "title": "Posture Awareness Sequence",
+      "category": "Mobility",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 498,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Posture%20Correction%20Sequence.png",
+      "description": "Poor posture is one of the most widespread and underaddressed health issues of modern life, contributing to chronic pain, reduced energy, and a diminished sense of physical confidence. This sequence targets the specific muscular imbalances behind common postural patterns, combining strengthening and lengthening work to help you stand, sit, and move in a way that actually supports your body. Results are visible faster than most people expect.",
+      "locked": true
+    },
+    {
+      "title": "Soften and Reflect",
+      "category": "Modern Yoga",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 428,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Releasing%20Stored%20Emotions.png",
+      "description": "The body keeps the score, and yoga is one of the most powerful tools we have for accessing and releasing what the mind alone can't process. This sequence moves through postures known to hold emotional tension (the hips, the chest, the jaw), with intentional breathwork and guided awareness to support a genuine release. Approach this one with openness and give yourself space afterward.",
+      "locked": true
+    },
+    {
+      "title": "Sama Vritti Pranayama",
+      "category": "Pranayama",
+      "instructor": "Divya Sahasrabuddhe",
+      "duration_seconds": 237,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Sama%20Vritti%20Pranayama.png",
+      "description": "When the mind is scattered, overwhelmed, or stuck in a loop, breath is the most direct tool for interruption and reset. This pranayama session guides you through a targeted breathwork sequence designed to clear mental fog, re-center attention, and restore a sense of calm clarity in under fifteen minutes. Keep this one bookmarked for the hard days.",
+      "locked": true
+    },
+    {
+      "title": "Setting Up Your Yoga Space",
+      "category": "Education",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 160,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Setting%20Up%20Your%20Yoga%20Space.png",
+      "description": "Your environment shapes your practice more than most people realize. This session covers the essentials of creating a dedicated yoga space (whether you have a full room or just a corner) that supports consistency, focus, and a genuine sense of ritual. Small changes to your physical environment can make the difference between a practice you keep and one you keep putting off.",
+      "locked": true
+    },
+    {
+      "title": "Uncovering Neti Neti",
+      "category": "Education",
+      "instructor": "Amman Advaita",
+      "duration_seconds": 214,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Uncovering%20Neti%20Neti.png",
+      "description": "Neti Neti (\"not this, not this\") is one of the most profound inquiry practices in the Advaita Vedanta tradition, used to move beyond surface-level identity and point toward the unchanging awareness beneath it all. This session introduces the concept and guides you through how to apply it as a living contemplative practice, not just a philosophical idea. If you've ever asked \"who am I really,\" this is where that question gets taken seriously.",
+      "locked": true
+    },
+    {
+      "title": "Gentle Yoga for During Menstrual Cycle 1",
+      "category": "Yoga for Women",
+      "instructor": "Divya Sahasrabuddhe",
+      "duration_seconds": 486,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Asanas%20for%20Menstrual%20Cramps.png",
+      "description": "The first in the menstrual care series, this session introduces the most foundational postures for relieving cramps and discomfort during menstruation. It is accessible, gentle, and grounded in an understanding of how the body changes throughout the cycle. Rooted in both classical yoga therapeutics and a modern understanding of women's physiology, this is the kind of practice that should have been taught to us long ago.",
+      "locked": true
+    },
+    {
+      "title": "Gentle Yoga for During Menstrual Cycle 2",
+      "category": "Yoga for Women",
+      "instructor": "Divya Sahasrabuddhe",
+      "duration_seconds": 455,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Asanas%20for%20Menstrual%20Cramps.png",
+      "description": "A continuation of the menstrual care series, this session offers a slightly different set of postures and sequencing for those days when the body needs a different kind of support. Gentle but effective, each movement is chosen to reduce pelvic tension, support circulation, and honor what the body is going through rather than push against it. Because caring for yourself through your cycle is part of the practice.",
+      "locked": true
+    },
+    {
+      "title": "Back Bending Asanas",
+      "category": "Modern Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 527,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Introduction%20to%20Back%20Bending%20Asanas.png",
+      "description": "Backbends are among the most invigorating postures in yoga. They open the front body, strengthen the spine, and counteract the forward collapse that comes from modern sedentary life. This introduction walks you through foundational back bending asanas with careful attention to alignment, helping you build flexibility and spinal strength safely. Expect more energy, better posture, and a wide-open chest.",
+      "locked": true
+    },
+    {
+      "title": "Basic Beginner Flow",
+      "category": "Modern Yoga",
+      "instructor": "Durva Aparna",
+      "duration_seconds": 401,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Basic%20Beginner%20Flow.png",
+      "description": "This is where your practice starts. A straightforward, welcoming flow designed for anyone who is new to yoga or returning after a long break. No flexibility required, no prior experience needed. You'll build a foundation of core postures, learn how to connect breath with movement, and leave feeling more grounded, mobile, and clear-headed than when you walked in.",
+      "locked": true
+    },
+    {
+      "title": "Bhastrika Pranayama",
+      "category": "Pranayama",
+      "instructor": "Durva Aparna",
+      "duration_seconds": 164,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Bhastrika%20Pranayama.png",
+      "description": "Bhastrika, or \"bellows breath,\" is an energizing pranayama technique that rapidly oxygenates the blood, clears the respiratory tract, and generates a powerful surge of internal heat and mental clarity. Rooted in classical yogic science, this practice is known to boost energy levels, strengthen lung capacity, and sharpen focus within just a few minutes. Think of it as a natural, stimulant-free reset for both body and mind.",
+      "locked": true
+    },
+    {
+      "title": "Chair Yoga",
+      "category": "Modern Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 297,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Chair%20Yoga.png",
+      "description": "Yoga doesn't require a mat, flexibility, or a single minute on the floor. This chair-based session makes the practice fully accessible, ideal for those recovering from injury, dealing with limited mobility, or simply needing a mid-day reset at their desk. You'll move through gentle stretches and breathwork that release tension, improve circulation, and leave you feeling noticeably better in just a few minutes.",
+      "locked": true
+    },
+    {
+      "title": "Chandra Namaskar",
+      "category": "Modern Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 448,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Chandra%20Namaskar%20(Moon%20Salutations).png",
+      "description": "Where the Sun Salutation energizes, the Moon Salutation restores. Chandra Namaskar is a cooling, lateral sequence drawn from classical yoga that moves the body in ways most practices miss: opening the inner thighs, hips, and side body while settling the nervous system. Perfect for evening practice, rest days, or any moment you need to come back down to earth.",
+      "locked": true
+    },
+    {
+      "title": "Core Strengthening Sequence",
+      "category": "Modern Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 240,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Core%20Strengthening%20Sequence.png",
+      "description": "A strong core is the foundation of every yoga posture, and of a body that moves well and stays pain-free. This sequence targets the deep stabilizing muscles of the abdomen, lower back, and hips through intentional, yoga-based movements that build functional strength without a single crunch. Expect better posture, more stability in your poses, and a core that actually supports you.",
+      "locked": true
+    },
+    {
+      "title": "Guided Meditation",
+      "category": "Meditation",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 683,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Guided%20Meditation.png",
+      "description": "Meditation is not about emptying the mind. It's about learning to observe it without being pulled away. This guided session walks you through a structured meditation practice that builds present-moment awareness, reduces mental chatter, and cultivates the kind of inner stillness that makes everything else in life feel more manageable. Return to this one as often as you need.",
+      "locked": true
+    },
+    {
+      "title": "Hamstring Opening Sequence",
+      "category": "Mobility",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 463,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Hamstring%20Opening%20Sequences.png",
+      "description": "Tight hamstrings are one of the most common physical complaints, and one of the most misunderstood. This sequence targets the back of the legs through progressive, breath-driven stretches that safely lengthen the hamstrings, relieve lower back tension, and improve overall mobility. Consistent practice here pays dividends in every other area of your movement.",
+      "locked": true
+    },
+    {
+      "title": "Hip Opening Sequence #2",
+      "category": "Mobility",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 483,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Hip%20Opening%20Sequences.png",
+      "description": "A deeper dive into hip mobility, this session builds on foundational hip opening work with a more comprehensive sequence targeting all angles of the hip joint: flexors, rotators, adductors, and more. Tight hips contribute to back pain, poor posture, and restricted movement across the whole body, making this one of the most impactful practices you can build a habit around.",
+      "locked": true
+    },
+    {
+      "title": "Hip Opening Sequences #1",
+      "category": "Mobility",
+      "instructor": "Durva Aparna",
+      "duration_seconds": 429,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Hip%20Opening%20Sequences.png",
+      "description": "The hips are where the body stores some of its deepest tension, from long hours of sitting to unprocessed stress and emotional buildup. This sequence moves through a series of targeted hip openers designed to release tightness, improve mobility, and restore a sense of ease in the lower body. Regular practice can ease lower back pain, improve posture, and leave you feeling lighter than when you started.",
+      "locked": true
+    },
+    {
+      "title": "Intro to Balancing Asanas",
+      "category": "Intro Yoga",
+      "instructor": "Durva Aparna",
+      "duration_seconds": 451,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Introduction%20to%20Balancing%20Asanas.png",
+      "description": "Balance poses are about far more than just standing on one leg. They build the deep stabilizer muscles, sharpen concentration, and cultivate a mind-body connection that carries into everyday life. This introduction walks you through foundational balancing asanas with clear alignment cues so you can build confidence on and off the mat. Expect improved posture, stronger ankles and hips, and a newfound sense of steadiness.",
+      "locked": true
+    },
+    {
+      "title": "Intro to Seated Stretches",
+      "category": "Intro Yoga",
+      "instructor": "Durva Aparna",
+      "duration_seconds": 509,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Introduction%20to%20Seated%20Stretches.png",
+      "description": "Seated stretches are one of the most accessible and underrated tools in yoga. No prior experience needed, just a mat and a few minutes. This session introduces key seated postures that lengthen the hamstrings, release the lower back, and decompress the spine after long periods of sitting or physical activity. A great starting point for beginners and an essential recovery tool for anyone.",
+      "locked": true
+    },
+    {
+      "title": "Intro to Warrior Poses",
+      "category": "Intro Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 335,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Introduction%20to%20Warrior%20Poses.png",
+      "description": "The Warrior postures are among the most iconic in all of yoga, and for good reason. This introduction breaks down Warrior I, II, and III with clear alignment cues, helping you build lower body strength, improve stability, and develop the kind of grounded confidence these poses are named for. A foundational session that will show up in almost every flow you do going forward.",
+      "locked": true
+    },
+    {
+      "title": "Knee Mobility Sequence",
+      "category": "Mobility",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 426,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Knee%20Pain%20Relief%20Sequence.png",
+      "description": "This sequence works the muscles around the knee, and the hips and glutes that support it, through gentle strengthening and careful alignment. The session draws from both classical and modern yoga.",
+      "locked": true
+    },
+    {
+      "title": "Neck and Shoulder Opening Sequence",
+      "category": "Mobility",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 475,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Neck%20and%20Shoulder%20Relief%20Sequence.png",
+      "description": "Whether it's screen time, stress, or poor posture, most of us are carrying more tension in the neck and shoulders than we realize. This sequence moves through targeted stretches and gentle mobilization exercises that release chronic tightness, improve range of motion, and bring immediate relief to one of the body's most overworked areas. A must-have in your weekly routine.",
+      "locked": true
+    },
+    {
+      "title": "Pre Bed Yoga Sequence",
+      "category": "Intro Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 339,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Pre-Bed%20Yoga%20Sequence.png",
+      "description": "The hour before sleep is one of the most powerful windows for recovery, and this sequence helps you use it well. Moving through gentle stretches and calming postures, this practice signals to the nervous system that it's time to wind down, releasing the physical and mental tension of the day. Better sleep, deeper rest, and a body that wakes up ready to go.",
+      "locked": true
+    },
+    {
+      "title": "Short Yoga Sequence",
+      "category": "Modern Yoga",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 769,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Short%20Yoga%20Session.png",
+      "description": "Not every practice needs to be an hour. This compact session delivers the core benefits of yoga (improved mobility, reduced tension, and mental clarity) in a condensed format built for busy days. No excuses, no skipping. Just an efficient, effective practice that fits into any schedule and leaves you better than it found you.",
+      "locked": true
+    },
+    {
+      "title": "Twisting Sequence",
+      "category": "Mobility",
+      "instructor": "Shoam Mehta",
+      "duration_seconds": 371,
+      "thumbnail_url": "https://zpgjfcgjuzgafgdujpvu.supabase.co/storage/v1/object/public/thumbnails/Twisting%20Sequence%20for%20Back%20Pain.png",
+      "description": "Spinal twists are some of the most rewarding movements in yoga, working to release deep muscular tension and bring more range of motion to the back. This sequence guides you through accessible twists for all levels.",
+      "locked": true
     }
   ]
 }
