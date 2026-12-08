@@ -137,6 +137,8 @@ async function main() {
       tags: row.tags || [],
       created_at: row.created_at,
       source_id: row.id,
+      // The picture the app's Learn tab shows (lib/library.ts LibraryArticle.image_url).
+      image_url: row.image_url || null,
     })
   }
 

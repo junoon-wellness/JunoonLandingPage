@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import SiteHeader from '@/components/site/SiteHeader'
 import PageCrest from '@/components/site/PageCrest'
 import SiteFooter from '@/components/site/SiteFooter'
-import { getAllArticles, getArticleBySlug } from '@/lib/library'
+import { articleImage, getAllArticles, getArticleBySlug } from '@/lib/library'
 import { markdownToHtml } from '@/lib/markdown'
 import { clean } from '@/lib/text'
 
@@ -41,6 +42,7 @@ export default async function LibraryArticlePage({
   if (!article) notFound()
 
   const bodyHtml = markdownToHtml(article.content)
+  const pic = articleImage(article)
 
   return (
     <div id="top">
@@ -55,6 +57,19 @@ export default async function LibraryArticlePage({
         <h1 className="lb-reader-title">{article.title}</h1>
         <div className="lb-reader-meta jn-mono">{article.minutes} min read</div>
         <p className="lb-reader-desc">{article.description}</p>
+        {/* The article's picture under its summary, the width of the text column
+            (Arnav, HQ Tue 8 Dec 2026). An article with no picture shows none. */}
+        {pic && (
+          <div className="lb-reader-pic">
+            <Image
+              src={pic}
+              alt={article.title}
+              fill
+              fetchPriority="high"
+              sizes="(max-width: 768px) 100vw, 672px"
+            />
+          </div>
+        )}
       </header>
 
       <article

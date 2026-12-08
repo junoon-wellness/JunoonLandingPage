@@ -111,6 +111,16 @@ const nextConfig = {
         pathname: "/storage/v1/object/public/thumbnails/**",
         search: "",
       },
+      // An article's picture on /library's Articles tab and its own page: the
+      // app's public `education` bucket, where resources.image_url points
+      // (Arnav, HQ Tue 8 Dec 2026: "can we add the article thumbnail photos").
+      {
+        protocol: "https",
+        hostname: "zpgjfcgjuzgafgdujpvu.supabase.co",
+        port: "",
+        pathname: "/storage/v1/object/public/education/**",
+        search: "",
+      },
       // Mux's public still for a class card (the query carries time and width)
       {
         protocol: "https",

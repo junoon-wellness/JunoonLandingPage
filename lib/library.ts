@@ -17,6 +17,14 @@ export interface LibraryArticle {
   tags: string[]
   created_at: string
   source_id: string
+  /**
+   * The article's picture, the same one the app's Learn tab shows: the row's
+   * `resources.image_url`, a public file in the app's Storage bucket `education`.
+   * Copied in by scripts/pull-library.mjs; null when the row has none.
+   * Arnav, HQ Tue 8 Dec 2026: "can we add the article thumbnail photos to the
+   * landing page also please".
+   */
+  image_url?: string | null
 }
 
 const LIBRARY_DIR = path.join(process.cwd(), 'content', 'library')
@@ -33,6 +41,11 @@ export function getAllArticles(): LibraryArticle[] {
   articles.sort((a, b) => (a.created_at < b.created_at ? 1 : -1))
   cache = articles
   return articles
+}
+
+/** The article's picture, or null: a card or page without one shows no picture slot at all. */
+export function articleImage(a: LibraryArticle): string | null {
+  return a.image_url?.trim() || null
 }
 
 export function getArticleBySlug(slug: string): LibraryArticle | undefined {
