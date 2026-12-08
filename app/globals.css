@@ -3247,6 +3247,8 @@ body::before {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
+  /* every row as tall as the tallest card, so rows never differ */
+  grid-auto-rows: 1fr;
 }
 .lb-card {
   display: flex;
@@ -3257,6 +3259,9 @@ body::before {
   border: 0.5px solid var(--jn-hairline-strong);
   border-radius: 6px;
   text-decoration: none;
+  /* one height for every card: a two-line title, a three-line summary and the
+     read time (22 + 52 + 8 + 64 + 8 + 15 + 4 + 22 = 195, rounded up) */
+  min-height: 200px;
   transition: border-color 0.2s ease, transform 0.2s var(--jn-ease);
 }
 .lb-card:hover {
@@ -3282,12 +3287,23 @@ body::before {
   font-weight: 300;
   color: var(--jn-text-soft);
   line-height: 1.65;
-  flex-grow: 1;
+  /* no flex-grow here: a stretched clamp box shows a fourth line. The read
+     time is pushed to the card's bottom with margin-top: auto instead. And
+     no shrinking: an overflow-hidden flex child would otherwise give up lines. */
+  flex-shrink: 0;
+  /* the summary is cut at three lines with an ellipsis; the card has one
+     fixed height (min-height above), so every card matches */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 .lb-card-meta {
   font-size: 11px;
   color: var(--jn-text-faint);
-  margin-top: 4px;
+  margin-top: auto;
+  padding-top: 4px;
 }
 
 .lb-app-link-row {
@@ -3402,6 +3418,13 @@ body::before {
 .lb-filterable[data-filter='yoga'] .lb-card:not([data-group='yoga']),
 .lb-filterable[data-filter='junoon'] .lb-card:not([data-group='junoon']) {
   display: none;
+}
+
+/* The top bar is frosted glass once the page scrolls (theme.css), which let the
+   Library's filter chips show through it. On /library the scrolled bar is
+   solid, in the page's own ground, so the chips pass fully under it. */
+html:has(.lb-tabs-bar)[data-scrolled] .jh.jh-bar {
+  background: var(--jn-bg);
 }
 
 /* a class card: the thumbnail (or the playing class) on top, 16:9 */
