@@ -35,6 +35,10 @@ export const FOUNDING_LINE =
 
 export const NAV_CTA = 'Join Junoon for Free'
 
+/* JV4-916: the header's second button, beside Join. Arjav approved the words. */
+export const NAV_LOGIN = 'Log in'
+export const NAV_LOGIN_URL = 'https://app.junoonwellness.com/login?next=/web'
+
 export const HERO_HEADLINE = 'Connecting Ancient India With Modern Life'
 
 export const HERO_SUB =
