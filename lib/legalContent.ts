@@ -3,7 +3,7 @@
 // "Sources and references") were stripped; em dashes normalised to " - ".
 
 export type LegalBlock =
-  | { type: "h2"; text: string }
+  | { type: "h2"; id?: string; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
   | { type: "ul"; items: string[] }
@@ -649,7 +649,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "We added Health Connect, which Junoon uses on Android phones in the way it uses Apple Health on iPhone (Section 3.3a). Nothing changed for members on iPhone."
+      "text": "We added Health Connect, which Junoon uses on Android phones in the way it uses Apple Health on iPhone (Section 3.3a). Nothing changed for members on iPhone. Section 10 now also says where Delete account is on Android, and how to ask us to delete your account without the App."
     },
     {
       "type": "h2",
@@ -1303,6 +1303,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "h2",
+      "id": "delete-account",
       "text": "10. Account Deletion"
     },
     {
@@ -1312,7 +1313,9 @@ export const privacyPolicy: LegalDoc = {
     {
       "type": "ul",
       "items": [
-        "In-app: Settings > Account > Delete Account"
+        "On iPhone: Settings > Account > Delete Account",
+        "On Android: Delete account, at the bottom of You",
+        "Without the app: email admin@junoonwellness.com from the address on your account, with the subject Delete my account."
       ]
     },
     {

@@ -55,6 +55,7 @@ export default function LegalDocument({ doc }: { doc: LegalDoc }) {
                 return (
                   <h2
                     key={i}
+                    id={block.id}
                     className="mt-10 font-serif text-2xl font-normal leading-snug text-bark"
                   >
                     {block.text}
