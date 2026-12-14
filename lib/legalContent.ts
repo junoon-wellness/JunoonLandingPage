@@ -875,8 +875,6 @@ export const privacyPolicy: LegalDoc = {
         "Steps: to understand your baseline daily activity",
         "Resting heart rate: to understand cardiovascular recovery",
         "Heart rate variability (HRV): to understand stress and recovery signals",
-        "Active energy: to understand how much you move in a day",
-        "Dietary energy: to understand how much energy you take in from food, for nutrition suggestions",
         "Sleep: to understand your rest and recovery",
         "Mindfulness sessions: to understand your existing mindfulness practice",
         "Exercise sessions: to contextualise your overall fitness activity"
