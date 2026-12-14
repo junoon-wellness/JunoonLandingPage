@@ -1312,7 +1312,7 @@ export const privacyPolicy: LegalDoc = {
       "type": "ul",
       "items": [
         "On iPhone: Settings > Account > Delete Account",
-        "On Android: Delete account, at the bottom of You",
+        "On Android: Settings > Delete account, at the bottom",
         "Without the app: email admin@junoonwellness.com from the address on your account, with the subject Delete my account."
       ]
     },
