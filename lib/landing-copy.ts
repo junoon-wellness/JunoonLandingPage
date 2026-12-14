@@ -85,13 +85,13 @@ export const FEATURES = [
  * review page). `feature` is the index into FEATURES.
  */
 export const HERO_THREAD = [
-  { practice: 'Coach', gloss: 'A guide who truly knows you', feature: 0, src: '/landing/coach-appstore.jpg', alt: 'The coach chat in the app' },
+  { practice: 'Coach', gloss: 'A guide who truly knows you', feature: 0, src: '/landing/coach-appstore.jpg', alt: 'Your Acharya chat in the app' },
   { practice: 'Asana', gloss: 'Movement of the body', feature: 1, src: '/landing/day2-session.jpg', alt: 'A session playing, with the poses coming up next' },
   { practice: 'Pranayama', gloss: 'Regulation of the breath', feature: 2, src: '/landing/breathwork.jpg', alt: 'A breathwork session, mid breath' },
-  { practice: 'Dhyana and Dharana', gloss: 'Meditation', feature: 3, src: '/landing/sit.jpg', alt: 'Guided meditation photo' },
+  { practice: 'Dhyana and Dharana', gloss: 'Meditation', feature: 3, src: '/landing/sit.jpg', alt: 'The sit screen: a quiet timer with the banyan tree behind it' },
   { practice: 'Abhyasa', gloss: 'Unwavering practice', feature: 4, src: '/landing/library-appstore.jpg', alt: 'The class library' },
   { practice: 'Svadhyaya', gloss: 'Study of the self', feature: 5, src: '/landing/coach-voices.jpg', alt: 'The evening reflection with the coach' },
-  { practice: "Patanjali's 8 limbs", gloss: 'Patanjali’s complete system', feature: 7, src: '/landing/jscore.jpg', alt: 'The Samadhi Score screen, built on the eight limbs' },
+  { practice: "Patanjali's 8 limbs", gloss: 'Patanjali’s complete system', feature: 7, src: '/landing/jscore.jpg', alt: 'The Samadhi Score as a lotus, with the eight limbs around it' },
 ] as const
 
 /**
@@ -220,6 +220,19 @@ export const CLASSES = {
       soon: true,
     },
   ],
+}
+
+/* ── Inside the app: two slides added for LV5-089 (Kush's picks, HQ Mon 14 Dec 2026) ──
+   The words are the ones the review page suggested; Arjav has the final say on words. */
+
+export const HOME_SLIDE = {
+  title: 'Open to your day.',
+  body: 'Today’s session, your Samadhi Score and a note from your Acharya, on one screen.',
+}
+
+export const LEARN_ARTICLE_SLIDE = {
+  title: 'Read it like a page in a book.',
+  body: 'Or press Listen and hear it read.',
 }
 
 /* ── Section 7: learn ────────────────────────────────────────────────────── */
