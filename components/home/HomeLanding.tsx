@@ -62,7 +62,7 @@ function TopSection() {
         <div className="ctas">
           <AppStoreBadge size="nav" />
           <Link href="/pricing" className="textlink">
-            1 MONTH FREE
+            2 WEEKS FREE
           </Link>
         </div>
       </div>

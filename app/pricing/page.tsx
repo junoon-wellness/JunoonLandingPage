@@ -45,7 +45,7 @@ const PRICING_JAALI = false // rework 9 Nov: one plain ground, as on the home pa
 export const metadata: Metadata = {
   title: clean('Pricing - Junoon'),
   description: clean(
-    'One membership at $8.99 a month. Your first month is free. Join by 31 December 2026 and pay $4.99 a month instead, for life.'
+    'One membership at $8.99 a month. Your first two weeks are free. Join by 31 December 2026 and pay $4.99 a month instead, for life.'
   ),
 }
 

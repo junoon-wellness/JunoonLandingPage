@@ -63,8 +63,8 @@ export default function PricingCard() {
           put it 24px ABOVE the card, where `overflow: hidden` cut the "5".
         */}
         {/* LV5-032 (Kush: "make it much more obvious that the first month is
-            free"): the free month leads the card, above the price. */}
-        <p className="pr-free-line">Your first month is free.</p>
+            free", two weeks since 15 Dec 2026): it leads the card, above the price. */}
+        <p className="pr-free-line">Your first two weeks are free.</p>
 
         {/* JV3-307: the pill labels the PRICE, not the free month (the free
             month is for everyone; the founding price runs till 31 December 2026). Desktop
