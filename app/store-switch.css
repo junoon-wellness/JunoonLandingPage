@@ -11,10 +11,15 @@
     .sw-apple / .sw-google   a badge pair: iPhone and iPad lose Google's,
                              Android loses Apple's, a computer keeps both.
     .sw-ios / .sw-and / .sw-all   ONE button as three links: one shows.
-    .sw-ios-only             words only an iPhone or iPad reads.
+    .sw-ios-only             words only an iPhone or iPad reads (the banner's
+                             second sentence).
+    .sw-not-android          every other free-weeks line (Home, the founding
+                             line, the Pricing card): an Android phone does not
+                             see it while ANDROID_FREE_WEEKS_LIVE is false;
+                             iPhone, iPad and computer do.
 */
 html[data-device='ios'] :is(.sw-and, .sw-all, .sw-google),
-html[data-device='android'] :is(.sw-ios, .sw-all, .sw-apple),
+html[data-device='android'] :is(.sw-ios, .sw-all, .sw-apple, .sw-apple-free, .sw-not-android),
 html:not([data-device='ios']):not([data-device='android']) :is(.sw-ios, .sw-and),
 html:not([data-device='ios']) .sw-ios-only {
   display: none !important;
@@ -53,13 +58,35 @@ html:not([data-device='ios']) .sw-ios-only {
 }
 
 /* ── (2) THE BANNER: look B, the gold band with one slowly drifting line ──── */
-html[data-banner='closed'] .ab,
-html[data-banner='ended'] .ab {
+/* Home's "2 WEEKS FREE" belongs to Apple's badge alone: beside it on an iPhone or
+   iPad, UNDER it on a computer (and with no script), so it never sits between the
+   two badges as a promise about Google Play. */
+.sw-apple-free {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+html[data-device='ios'] .sw-apple-free {
+  flex-direction: row;
+  gap: 22px;
+}
+@media (max-width: 760px) {
+  html[data-device='ios'] .sw-apple-free {
+    gap: 16px;
+  }
+}
+
+/* Off until the head script turns it on (lib/siteScript.ts): never with scripts
+   off, never once closed or ended. */
+.ab {
   display: none;
+}
+html[data-banner='on'] .ab {
+  display: flex;
 }
 .ab {
   position: relative;
-  display: flex;
   align-items: center;
   gap: 8px;
   height: 54px;

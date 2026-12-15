@@ -19,6 +19,17 @@ export function secondSentenceClass(freeWeeksLive: boolean): string | undefined 
   return freeWeeksLive ? undefined : 'sw-ios-only'
 }
 
+/**
+ * The class on EVERY OTHER visible free-weeks line (Home's "2 WEEKS FREE" and
+ * the founding-members line, the Pricing card's first line). While the Android
+ * offer is not live, an Android phone does not see them (the sheet hides this
+ * class from it); an iPhone, an iPad and a computer do. A new free-weeks line
+ * must carry this class: tests/banner.test.mjs fails on one that does not.
+ */
+export function freeLineClass(freeWeeksLive: boolean): string | undefined {
+  return freeWeeksLive ? undefined : 'sw-not-android'
+}
+
 /** The whole line one visitor reads, given the switch and their device. */
 export function bannerLine(freeWeeksLive: boolean, device: Device): string {
   const hidden = secondSentenceClass(freeWeeksLive) === 'sw-ios-only' && device !== 'ios'

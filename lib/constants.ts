@@ -31,13 +31,14 @@ export const APP_STORE_URL = 'https://apps.apple.com/us/app/junoon-wellness/id67
 export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.junoonwellness.android'
 
 /**
- * LV5-090: THE LAST DAY THE "NOW ON ANDROID" BANNER SHOWS (the banner comes
- * down by itself the day after). Year-month-day, this site's visitors' own
- * calendar day. Kush's pick: four weeks. 2027-01-14 is a stand-in for approval
- * day plus 28 days (approval expected Thu 17 Dec 2026). WHOEVER MERGES THIS
- * PULL REQUEST UPDATES THIS DATE to merge day plus 28 days. A test
- * (tests/banner.test.ts) holds the rule: it fails if the banner is still up the
- * day after this date, or gone on it.
+ * LV5-090: THE LAST DAY THE "NOW ON ANDROID" BANNER SHOWS (it comes down by
+ * itself after it). Year-month-day. Kush's pick: four weeks. 2027-01-14 is a
+ * stand-in for approval day plus 28 days (approval expected Thu 17 Dec 2026).
+ * WHOEVER MERGES THIS PULL REQUEST UPDATES THIS DATE to merge day plus 28.
+ * THE RULE (lib/siteScript.ts, one rule for the server and the browser): the
+ * banner ends at 10:00 UTC the day after this date, the end of the day in
+ * Hawaii, so nowhere in the US does it vanish before this day is over.
+ * tests/banner.test.mjs holds the date and the edge hours.
  */
 export const ANDROID_BANNER_LAST_DAY = '2027-01-14'
 

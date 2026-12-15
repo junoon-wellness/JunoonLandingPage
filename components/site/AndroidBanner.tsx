@@ -12,9 +12,11 @@ import { bannerEnded } from '@/lib/siteScript'
  * ANDROID_FREE_WEEKS_LIVE (lib/constants.ts) is false.
  *
  * How it behaves, all in CSS plus one tiny script (lib/siteScript.ts):
- *  - It is in the page's HTML from the first byte, at its final height, so
- *    nothing below it jumps when the page loads. A browser that closed it
- *    before has it hidden before first paint (the script runs in <head>).
+ *  - It is in the page's HTML at its final height, hidden by CSS until the
+ *    head script (lib/siteScript.ts) turns it on before the first paint, so
+ *    nothing below it jumps when the page loads, a browser that closed it
+ *    before never sees it, and with scripts off there is no banner (and no
+ *    close button that does nothing).
  *  - The close button is 44 by 44 and its choice is remembered in that
  *    browser (see siteScript.ts for the storage-blocked case).
  *  - The drift stops under the pointer and while the button or the close
@@ -23,8 +25,9 @@ import { bannerEnded } from '@/lib/siteScript'
  *    copy of the whole line (it wraps; nothing is cut).
  *  - Screen readers hear the line once (the drifting copies are hidden from
  *    them).
- *  - After ANDROID_BANNER_LAST_DAY it is not rendered, and a page built
- *    earlier hides it by the same date in the script.
+ *  - After ANDROID_BANNER_LAST_DAY (to the end of that day in Hawaii, see
+ *    siteScript.ts) it is not rendered, and a page built earlier or left open
+ *    hides it by the same rule in the script.
  * Styles: app/store-switch.css.
  */
 /** Copies of the line per half of the drifting track; enough to fill a 4K screen. */
@@ -50,8 +53,8 @@ function Line({ drift }: { drift: boolean }) {
 }
 
 export default function AndroidBanner() {
-  const today = new Date().toISOString().slice(0, 10)
-  if (bannerEnded(today, ANDROID_BANNER_LAST_DAY)) return null
+  // The same end rule the head script uses (lib/siteScript.ts): a page built after it is not given the banner.
+  if (bannerEnded(new Date().getTime(), ANDROID_BANNER_LAST_DAY)) return null
 
   // The track is two identical halves and slides left by exactly one half, so
   // the loop has no seam.

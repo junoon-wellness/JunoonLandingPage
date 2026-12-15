@@ -1,5 +1,7 @@
 import StoreBadges from '@/components/site/StoreBadges'
+import { freeLineClass } from '@/lib/banner'
 import {
+  ANDROID_FREE_WEEKS_LIVE,
   APP_STORE_URL,
   EARLY_ACCESS_LABEL,
   LAUNCHING_SOON,
@@ -64,7 +66,10 @@ export default function PricingCard() {
         */}
         {/* LV5-032 (Kush: "make it much more obvious that the first month is
             free", two weeks since 15 Dec 2026): it leads the card, above the price. */}
-        <p className="pr-free-line">Your first two weeks are free.</p>
+        {/* LV5-090: not shown to an Android phone while ANDROID_FREE_WEEKS_LIVE is false (lib/banner.ts freeLineClass). */}
+        <p className={['pr-free-line', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
+          Your first two weeks are free.
+        </p>
 
         {/* JV3-307: the pill labels the PRICE, not the free month (the free
             month is for everyone; the founding price runs till 31 December 2026). Desktop

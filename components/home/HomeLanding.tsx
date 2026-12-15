@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import AndroidSection from '@/components/home/AndroidSection'
 import StoreBadges from '@/components/site/StoreBadges'
+import { ANDROID_FREE_WEEKS_LIVE } from '@/lib/constants'
+import { freeLineClass } from '@/lib/banner'
 import HeroThread from '@/components/home/HeroThread'
 import IPhoneFrame from '@/components/home/IPhoneFrame'
 import SiteFooter from '@/components/site/SiteFooter'
@@ -47,6 +49,11 @@ import {
 /* ── 1. The top ──────────────────────────────────────────────────────────── */
 
 function TopSection() {
+  const freeLink = (
+    <Link href="/pricing" className={['textlink', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
+      2 WEEKS FREE
+    </Link>
+  )
   return (
     <section className="h4 hx-top" id="top-section">
       <div className="h4-head">
@@ -57,15 +64,15 @@ function TopSection() {
           The round 1 map (IndiaMiniature) and gallery (HeroGallery) stay on disk. */}
       <HeroThread />
       <div className="h4-offer">
-        <p className="fine">
+        {/* LV5-090: this line (free weeks, the $4.99 founding price) is for iPhone, iPad and computer visitors only while ANDROID_FREE_WEEKS_LIVE is false. */}
+        <p className={['fine', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
           <b>{HERO_FINE.lead}</b> {HERO_FINE.rest}
         </p>
-        {/* LV5-090: id="get" is where "Get Junoon" (the banner, and the top bar on a computer) jumps to; the store buttons follow the visitor's device. */}
+        {/* LV5-090: id="get" is where "Get Junoon" (the banner, and the top bar on a computer) jumps to; the store buttons follow the visitor's device.
+            "2 WEEKS FREE" is grouped with Apple's badge (beside it on an iPhone or iPad, under it on a computer), so it does not read as a promise about Google Play; an Android phone does not see it while the switch is false. Once the switch is true it goes back after both badges. */}
         <div className="ctas" id="get">
-          <StoreBadges size="nav" />
-          <Link href="/pricing" className="textlink">
-            2 WEEKS FREE
-          </Link>
+          <StoreBadges size="nav" afterApple={ANDROID_FREE_WEEKS_LIVE ? undefined : freeLink} />
+          {ANDROID_FREE_WEEKS_LIVE ? freeLink : null}
         </div>
       </div>
     </section>

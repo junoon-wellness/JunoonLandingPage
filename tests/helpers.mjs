@@ -18,35 +18,41 @@ export const UA = {
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36',
 }
 
-/** A year-month-day (local time) as a Date class that answers "now" with that day. */
-function fixedDate(ymd) {
-  const [y, m, d] = ymd.split('-').map(Number)
+/** A Date class (and Date.now) that answer "now" from a clock the test can move. */
+function clockedDate(clock) {
   const RealDate = Date
-  return class FakeDate extends RealDate {
+  return class ClockDate extends RealDate {
     constructor(...a) {
       if (a.length) super(...a)
-      else super(y, m - 1, d, 12, 0, 0)
+      else super(clock.t)
+    }
+    static now() {
+      return clock.t
     }
   }
 }
 
 /**
  * Loads one "page" in a pretend browser.
- *   ua, maxTouchPoints, today ('2026-12-20'), lastDay ('2027-01-14'),
+ *   ua, maxTouchPoints, now (an ISO instant, '2026-12-20T17:00:00Z'), lastDay ('2027-01-14'),
  *   storage: 'ok' | 'blocked' | 'unavailable', stored: the closed flag already in storage.
- * Returns the <html> attributes, the storage, and a `click(target)` helper.
+ * Returns the <html> attributes, the storage, `click`, and `at(iso)` which moves the clock,
+ * runs the page's pending timers and fires "page shown again", as a tab left open would.
  */
 export function loadPage({
   ua,
   maxTouchPoints = 0,
-  today = '2026-12-20',
+  now = '2026-12-20T17:00:00Z',
   lastDay = '2027-01-14',
   storage = 'ok',
   stored = {},
 } = {}) {
   const attrs = {}
   const store = { ...stored }
-  let handler = null
+  const clock = { t: Date.parse(now) }
+  let clickHandler = null
+  const shownHandlers = []
+  let timers = []
   const documentElement = {
     setAttribute: (k, v) => {
       attrs[k] = String(v)
@@ -80,17 +86,36 @@ export function loadPage({
   } else window.localStorage = localStorage
   const navigator = ua === undefined ? {} : { userAgent: ua, maxTouchPoints }
   const context = vm.createContext({
-    document: { documentElement, addEventListener: (type, fn) => type === 'click' && (handler = fn) },
+    document: {
+      documentElement,
+      addEventListener: (type, fn) => {
+        if (type === 'click') clickHandler = fn
+        if (type === 'visibilitychange') shownHandlers.push(fn)
+      },
+    },
     navigator,
     window,
-    Date: fixedDate(today),
+    Date: clockedDate(clock),
+    setTimeout: (fn, ms) => timers.push({ fn, ms }),
   })
   vm.runInContext(buildSiteScript(lastDay), context)
   return {
     attrs,
     store,
+    /** The longest wait the page asked for, ms (it re-checks the end at least hourly). */
+    get longestWait() {
+      return Math.max(0, ...timers.map(t => t.ms))
+    },
     /** A click on something; `closeButton: true` means the thing is, or sits inside, [data-banner-close]. */
     click: ({ closeButton }) =>
-      handler({ target: { closest: sel => (closeButton && sel === '[data-banner-close]' ? {} : null) } }),
+      clickHandler({ target: { closest: sel => (closeButton && sel === '[data-banner-close]' ? {} : null) } }),
+    /** The same tab, later: move the clock, run the timers it set, and show the page again. */
+    at: iso => {
+      clock.t = Date.parse(iso)
+      const due = timers
+      timers = []
+      due.forEach(t => t.fn())
+      shownHandlers.forEach(fn => fn())
+    },
   }
 }

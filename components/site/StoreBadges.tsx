@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import AppStoreBadge from '@/components/waitlist/AppStoreBadge'
 import GooglePlayBadge from '@/components/site/GooglePlayBadge'
 
@@ -9,10 +10,26 @@ import GooglePlayBadge from '@/components/site/GooglePlayBadge'
  * only, a computer (or a browser with no script) sees both, Apple first as
  * Apple asks, at the same height.
  */
-export default function StoreBadges({ size = 'nav', googleHeight = 46 }: { size?: 'nav' | 'lg'; googleHeight?: number }) {
+export default function StoreBadges({
+  size = 'nav',
+  googleHeight = 46,
+  afterApple,
+}: {
+  size?: 'nav' | 'lg'
+  googleHeight?: number
+  /** Something that belongs to Apple's badge alone (Home's "2 WEEKS FREE"): it is grouped with it, beside it on an iPhone or iPad and under it on a computer, so it never sits as a promise about Google Play. */
+  afterApple?: ReactNode
+}) {
   return (
     <>
-      <AppStoreBadge size={size} className="sw-apple" />
+      {afterApple ? (
+        <span className="sw-apple-free">
+          <AppStoreBadge size={size} className="sw-apple" />
+          {afterApple}
+        </span>
+      ) : (
+        <AppStoreBadge size={size} className="sw-apple" />
+      )}
       <GooglePlayBadge height={googleHeight} />
     </>
   )
