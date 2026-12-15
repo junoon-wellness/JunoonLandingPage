@@ -11,10 +11,12 @@ import {
   COACH,
   HERO_FINE,
   HERO_HEADLINE,
+  HOME_SLIDE,
   INSIDE_LABEL,
   HERO_SUB,
   JSCORE,
   LEARN,
+  LEARN_ARTICLE_SLIDE,
 } from '@/lib/landing-copy'
 
 /**
@@ -103,14 +105,18 @@ function HowItWorksSection() {
 
 /* A3. Inside the app: full-size screens the first screen does not show,
    each with the existing card words. */
-const INSIDE_SLIDES: { src: string; alt: string; title: string; body: string; soon?: boolean }[] = [
+/* LV5-089 (Kush, Mon 14 Dec 2026): the Home screen opens the row (it replaces the
+   breathwork repeat, which the first screen already shows), the live classes
+   slide is gone (that screen is no longer in the app), and a Learn article in
+   the new reader follows the Learn tab. */
+const INSIDE_SLIDES: { src: string; alt: string; title: string; body: string }[] = [
+  { src: '/landing/home.jpg', alt: 'The Home screen: today’s session, the Samadhi Score ring and a note from your Acharya', title: HOME_SLIDE.title, body: HOME_SLIDE.body },
   { src: '/landing/day1-coach-chat.jpg', alt: 'The coach chat on day one', title: COACH.heading, body: COACH.body },
-  { src: '/landing/day-briefing.jpg', alt: 'The morning briefing: today’s plan', title: COACH.cards[1].title, body: COACH.cards[1].body },
+  { src: '/landing/day-briefing.jpg', alt: 'Your day: the morning sheet with today’s plan and a Looks good button', title: COACH.cards[1].title, body: COACH.cards[1].body },
   { src: '/landing/four-coaches.jpg', alt: 'Choosing your coach’s voice', title: COACH.cards[2].title, body: COACH.cards[2].body },
   { src: '/landing/library-appstore.jpg', alt: 'The class library', title: CLASSES.cards[0].title, body: CLASSES.cards[0].body },
-  { src: '/landing/breathwork.jpg', alt: 'A breathwork session, mid breath', title: CLASSES.cards[1].title, body: CLASSES.cards[1].body },
-  { src: '/landing/live-classes.jpg', alt: 'The live classes schedule', title: CLASSES.cards[2].title, body: CLASSES.cards[2].body, soon: true },
-  { src: '/landing/learn-tab.jpg', alt: 'The Learn tab', title: LEARN.heading, body: LEARN.body },
+  { src: '/landing/learn-tab.jpg', alt: 'The Learn tab, with a picture on every article', title: LEARN.heading, body: LEARN.body },
+  { src: '/landing/learn-article.jpg', alt: 'An article open in the reader, with a Listen button', title: LEARN_ARTICLE_SLIDE.title, body: LEARN_ARTICLE_SLIDE.body },
 ]
 
 function InsideSection() {
@@ -123,10 +129,7 @@ function InsideSection() {
             <figure key={sl.src} className="sr-slide">
               <IPhoneFrame src={sl.src} alt={sl.alt} sizes="240px" />
               <figcaption>
-                <h3>
-                  {sl.title}
-                  {sl.soon ? <span className="k-soon">Coming soon</span> : null}
-                </h3>
+                <h3>{sl.title}</h3>
                 <p>{sl.body}</p>
               </figcaption>
             </figure>
