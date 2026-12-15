@@ -52,15 +52,16 @@ test('storage blocked: the page still loads, the device is still chosen, close s
 })
 
 // ── The end date, and its edge hours ──────────────────────────────────────
-test('the end date is ONE constant, set to 2027-01-14 for now', () => {
-  assert.equal(constant('ANDROID_BANNER_LAST_DAY'), "'2027-01-14'")
+test('the end date is ONE constant: its value appears in no other source file (the merger changes it in one place; the tests below use fixed fixture dates)', () => {
+  const day = constant('ANDROID_BANNER_LAST_DAY').replace(/'/g, '')
+  assert.match(day, /^\d{4}-\d{2}-\d{2}$/)
   const hits = []
   const walk = dir => {
     for (const name of readdirSync(dir)) {
       if (['node_modules', '.next', '.git', 'tests', 'content', 'public'].includes(name)) continue
       const p = join(dir, name)
       if (statSync(p).isDirectory()) walk(p)
-      else if (/\.(tsx?|mjs|css)$/.test(name) && /2027-01-1\d/.test(read(p.slice(new URL('..', import.meta.url).pathname.length)))) hits.push(name)
+      else if (/\.(tsx?|mjs|css)$/.test(name) && read(p.slice(new URL('..', import.meta.url).pathname.length)).includes(day)) hits.push(name)
     }
   }
   walk(new URL('..', import.meta.url).pathname)
@@ -126,16 +127,17 @@ test('banner, switch false: only an iPhone or iPad reads the second sentence; tr
   assert.equal(secondSentenceClass(true), undefined)
   for (const d of ['ios', 'android', 'other']) assert.equal(bannerLine(true, d), 'Now on iPhone and Android. Your first two weeks are free.')
 })
-test('the sheet really hides the free-weeks classes: Android loses both, iPhone and iPad and a computer keep the body lines', () => {
+test('the sheet really hides the free-weeks classes: Android and scripts-off lose the body lines, iPhone, iPad and a computer keep them', () => {
   const sheet = rules()
   // the banner's second sentence: only iOS keeps it
   assert.equal(hiddenFor('ios', ['sw-ios-only'], sheet), false)
   for (const d of ['android', 'other', null]) assert.equal(hiddenFor(d, ['sw-ios-only'], sheet), true, `sw-ios-only, ${d}`)
-  // every other free-weeks line: only Android loses it (a computer reads it beside Apple's badge)
+  // every other free-weeks line: shown only once the script has said iPhone/iPad or computer.
+  // Android loses it, and so does a browser with scripts off (we cannot tell it is not an Android phone).
   assert.equal(freeLineClass(false), 'sw-not-android')
   assert.equal(freeLineClass(true), undefined)
-  assert.equal(hiddenFor('android', ['sw-not-android'], sheet), true)
-  for (const d of ['ios', 'other', null]) assert.equal(hiddenFor(d, ['sw-not-android'], sheet), false, `sw-not-android, ${d}`)
+  for (const d of ['android', null]) assert.equal(hiddenFor(d, ['sw-not-android'], sheet), true, `sw-not-android, ${d}`)
+  for (const d of ['ios', 'other']) assert.equal(hiddenFor(d, ['sw-not-android'], sheet), false, `sw-not-android, ${d}`)
 })
 
 // Every visible free-weeks line must obey the switch. Scan the source for the words; each hit must be
@@ -199,7 +201,7 @@ test('every visible free-weeks line obeys ANDROID_FREE_WEEKS_LIVE (the Home line
 test('Home\'s "2 WEEKS FREE" is grouped with Apple\'s badge: beside it on iPhone and iPad, under it on a computer, gone for Android while the switch is false', () => {
   const sheet = rules()
   assert.equal(hiddenFor('android', ['sw-apple-free'], sheet), true)
-  for (const d of ['ios', 'other', null]) assert.equal(hiddenFor(d, ['sw-apple-free'], sheet), false, String(d))
+  for (const d of ['ios', 'other', null]) assert.equal(hiddenFor(d, ['sw-apple-free'], sheet), false, String(d)) // (its link carries sw-not-android, so scripts off still hides the link)
   const base = sheet.find(r => r.selectors.includes('.sw-apple-free'))
   assert.equal(base.decls['flex-direction'], 'column', 'a computer (and no script): under the badge')
   const ios = sheet.find(r => r.selectors.includes("html[data-device='ios'] .sw-apple-free"))

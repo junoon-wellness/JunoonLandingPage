@@ -15,13 +15,16 @@
                              second sentence).
     .sw-not-android          every other free-weeks line (Home, the founding
                              line, the Pricing card): an Android phone does not
-                             see it while ANDROID_FREE_WEEKS_LIVE is false;
-                             iPhone, iPad and computer do.
+                             see it while ANDROID_FREE_WEEKS_LIVE is false, and
+                             neither does a browser with scripts off (we cannot
+                             tell it from an Android phone); iPhone, iPad and
+                             computer do.
 */
 html[data-device='ios'] :is(.sw-and, .sw-all, .sw-google),
-html[data-device='android'] :is(.sw-ios, .sw-all, .sw-apple, .sw-apple-free, .sw-not-android),
+html[data-device='android'] :is(.sw-ios, .sw-all, .sw-apple, .sw-apple-free),
 html:not([data-device='ios']):not([data-device='android']) :is(.sw-ios, .sw-and),
-html:not([data-device='ios']) .sw-ios-only {
+html:not([data-device='ios']) .sw-ios-only,
+html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
   display: none !important;
 }
 
