@@ -3,6 +3,9 @@ import localFont from "next/font/local";
 import { meta } from "@/lib/meta";
 import { clean } from "@/lib/text";
 import MetaPixel from "@/components/analytics/MetaPixel";
+import AndroidBanner from "@/components/site/AndroidBanner";
+import { ANDROID_BANNER_LAST_DAY } from "@/lib/constants";
+import { buildSiteScript } from "@/lib/siteScript";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 // The home page's look (every rule scoped under .jh): loaded for every page
@@ -12,6 +15,9 @@ import "./home.css";
 // Light and Dark for the whole site, the premium top bar and the round 2
 // first screen (Fri 13 Nov 2026). Loaded last so its tokens win.
 import "./theme.css";
+// Android launch (LV5-090): the store switch, the banner and the Android
+// section. Last, so it wins ties.
+import "./store-switch.css";
 
 /*
  * Fonts are WOFF2, subset to Latin (2026-09-01).
@@ -100,7 +106,16 @@ export default function RootLayout({
       // Dark only (Arnav, Sat 14 Nov 2026): fixed in the markup, so every
       // visitor gets Dark on the first paint, whatever their system setting.
       data-theme="dark"
+      // LV5-090: a tiny script in <head> (below) sets data-device and
+      // data-banner on <html> before first paint, so the server HTML and the
+      // browser's <html> differ on purpose.
+      suppressHydrationWarning
     >
+      <head>
+        {/* LV5-090: the visitor's device, the banner's end date and close
+            memory, before the page paints (lib/siteScript.ts says why). */}
+        <script dangerouslySetInnerHTML={{ __html: buildSiteScript(ANDROID_BANNER_LAST_DAY) }} />
+      </head>
       {/*
         bg/text colours deliberately live in globals.css rather than as Tailwind
         utilities here - utility classes would out-specify the `body` rule and
@@ -115,6 +130,8 @@ export default function RootLayout({
         {/* Rework, Mon 9 Nov 2026: the jaali ground is off, so every page
             has the home page's plain dark ground (one theme). The component
             stays in components/brand to bring it back. */}
+        {/* LV5-090: the "Now on Android" banner, above the menu on every page. */}
+        <AndroidBanner />
         {children}
         {/*
           Added 2026-09-01 — the site had NO analytics at all while a Meta

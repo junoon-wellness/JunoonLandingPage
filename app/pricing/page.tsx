@@ -35,8 +35,8 @@ const PRICING_JAALI = false // rework 9 Nov: one plain ground, as on the home pa
  *
  * All copy below is LOCKED from LV5-010's notes — do not rephrase the offer
  * line (changed on purpose by Kush, Thu 12 Nov 2026: $4.99 a month for life if
- * you join by 31 December 2026, no longer "the first 100"), or the five "what we're building
- * next" chips. The feature-checklist rows are ALSO locked (LV5-031 cut it
+ * you join by 31 December 2026, no longer "the first 100"), or the "what we're building
+ * next" chips (four since LV5-090: the Android row came out because Android is here). The feature-checklist rows are ALSO locked (LV5-031 cut it
  * to five, "do not rephrase" — see components/pricing/PricingCard.tsx,
  * where they live). Corrected 2026-09-23 (LV5-071 scope): this comment
  * used to call those rows PLACEHOLDERS pending real App Store text; that
@@ -53,13 +53,13 @@ export const metadata: Metadata = {
    more on what we're building next". Each item gets one line (DRAFT words for Arjav; the list was
    locked under LV5-010, so Kush and Arjav okay this before it merges). "Read articles inside the app"
    left the list: the app already has Learn and the reader. "Talk in Hindi and Hinglish" is the 1.1.1
-   item Arnav asked for (JV4-756). */
+   item Arnav asked for (JV4-756). The "Android: Junoon on every phone" row came out with
+   LV5-090 (W10): Android is no longer coming next. */
 const NEXT_ITEMS = [
   { title: 'Personalized recipes and meal plans', line: 'Meals that fit your plan and your body.' },
   { title: 'More live classes', line: 'Practise live with our teachers, more often.' },
   { title: 'Monthly progress insights', line: 'See how your practice is changing you, month by month.' },
   { title: 'Talk in Hindi and Hinglish', line: 'Your Acharya understands Hindi, Hinglish and Sanskrit pose names.' },
-  { title: 'Android', line: 'Junoon on every phone.' },
 ]
 
 export default function PricingPage() {

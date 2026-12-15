@@ -36,6 +36,7 @@ export default function AppStoreBadge({
   full = false,
   size,
   onClick,
+  className,
 }: {
   /** Full-width variant for the mobile sheet. The badge itself stays at its
    *  fixed, correctly-proportioned size (Apple's mark is never stretched) —
@@ -46,6 +47,8 @@ export default function AppStoreBadge({
    *  /pricing card's CTA. Omitted renders Apple's 40px minimum. */
   size?: 'nav' | 'lg'
   onClick?: () => void
+  /** LV5-090: an extra class, e.g. `sw-apple`, which hides this badge from Android visitors. */
+  className?: string
 }) {
   // THE LAUNCHING-SOON SWITCH (lib/constants.ts). While it is on, every
   // badge spot on the site renders the email-list button instead. With it
@@ -58,7 +61,7 @@ export default function AppStoreBadge({
   return (
     <a
       href={APP_STORE_URL}
-      className={`v2-link v2-appstore-badge${size ? ` v2-appstore-badge--${size}` : ''}`}
+      className={`v2-link v2-appstore-badge${size ? ` v2-appstore-badge--${size}` : ''}${className ? ` ${className}` : ''}`}
       style={full ? { width: '100%' } : undefined}
       onClick={onClick}
     >

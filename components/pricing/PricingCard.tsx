@@ -1,4 +1,4 @@
-import AppStoreBadge from '@/components/waitlist/AppStoreBadge'
+import StoreBadges from '@/components/site/StoreBadges'
 import {
   APP_STORE_URL,
   EARLY_ACCESS_LABEL,
@@ -105,7 +105,7 @@ export default function PricingCard() {
           {/* SC2: was size="lg" (64px min-height, 200px min-width). The
               ticket's stated fallback for fitting the card in 800px, and it
               was needed - 14px back. */}
-          <AppStoreBadge size="nav" />
+          <StoreBadges size="nav" />
           {/* THE LAUNCHING-SOON SWITCH (lib/constants.ts): off = the original two lines. */}
           <span className="pr-cta-sub">
             {LAUNCHING_SOON
@@ -115,7 +115,7 @@ export default function PricingCard() {
           <span className="pr-cta-fine">
             {LAUNCHING_SOON
               ? 'Cancel anytime in the App Store, once we launch.'
-              : 'Cancel anytime in the App Store.'}
+              : 'Cancel anytime in the App Store or Google Play.'}
           </span>
           {LAUNCHING_SOON && (
             <a href={APP_STORE_URL} className="v2-link v2-earlyaccess-link">

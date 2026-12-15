@@ -1,0 +1,26 @@
+/**
+ * LV5-090: the banner's words, and who reads which of them. No imports, so
+ * tests/*.test.mjs can load this file as it is.
+ *
+ * "Now on iPhone and Android. Your first two weeks are free." (for Arjav's okay)
+ * The second sentence is only true for an Android phone once Google Play's
+ * free offer is set up (ANDROID_FREE_WEEKS_LIVE in lib/constants.ts). Until
+ * then only iPhone and iPad visitors read it; the page carries the sentence
+ * with the class below, and app/store-switch.css hides that class from every
+ * visitor whose device is not iOS.
+ */
+export const BANNER_SENTENCE_ONE = 'Now on iPhone and Android.'
+export const BANNER_SENTENCE_TWO = 'Your first two weeks are free.'
+
+export type Device = 'ios' | 'android' | 'other'
+
+/** The class on the second sentence: "iPhone and iPad only" while the offer is not live. */
+export function secondSentenceClass(freeWeeksLive: boolean): string | undefined {
+  return freeWeeksLive ? undefined : 'sw-ios-only'
+}
+
+/** The whole line one visitor reads, given the switch and their device. */
+export function bannerLine(freeWeeksLive: boolean, device: Device): string {
+  const hidden = secondSentenceClass(freeWeeksLive) === 'sw-ios-only' && device !== 'ios'
+  return hidden ? BANNER_SENTENCE_ONE : `${BANNER_SENTENCE_ONE} ${BANNER_SENTENCE_TWO}`
+}

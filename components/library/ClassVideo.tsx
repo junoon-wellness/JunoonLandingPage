@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import type HlsType from 'hls.js'
 import { PREVIEW_WORDS } from '@/lib/preview-copy'
 import { NAV_CTA } from '@/lib/landing-copy'
+import StoreLink from '@/components/site/StoreLink'
 
 /**
  * A class that plays on /library's Videos tab (Arnav, Sat 21 Nov 2026: "A
@@ -41,7 +42,6 @@ export default function ClassVideo({
   previewSeconds,
   endCardAtEnd = false,
   fullMinutes,
-  fullClassHref,
 }: {
   src: string
   thumbnail: string
@@ -53,8 +53,6 @@ export default function ClassVideo({
   endCardAtEnd?: boolean
   /** The full class length in minutes, for the pill. */
   fullMinutes: number
-  /** Where "Get the full class" goes. */
-  fullClassHref: string
 }) {
   const [started, setStarted] = useState(false)
   const [ended, setEnded] = useState(false)
@@ -155,27 +153,27 @@ export default function ClassVideo({
             <span className="lb-preview-pill-line">{PREVIEW_WORDS.pillLead}</span>{' '}
             <span className="lb-preview-pill-line">{PREVIEW_WORDS.pillRest(fullMinutes)}</span>
           </span>
-          <a href={fullClassHref} className="lb-preview-btn">
+          <StoreLink className="lb-preview-btn">
             {PREVIEW_WORDS.button}
             <span aria-hidden="true" className="lb-preview-chev" />
-          </a>
+          </StoreLink>
         </div>
       )}
       {ended && endCardAtEnd && previewSeconds === null && (
         <div className="lb-preview-end" role="status">
-          <a href={fullClassHref} className="lb-preview-btn lb-preview-btn--big">
+          <StoreLink className="lb-preview-btn lb-preview-btn--big">
             {NAV_CTA}
             <span aria-hidden="true" className="lb-preview-chev" />
-          </a>
+          </StoreLink>
         </div>
       )}
       {ended && previewSeconds !== null && (
         <div className="lb-preview-end" role="status">
           <p className="lb-preview-end-line">{PREVIEW_WORDS.endCard}</p>
-          <a href={fullClassHref} className="lb-preview-btn lb-preview-btn--big">
+          <StoreLink className="lb-preview-btn lb-preview-btn--big">
             {PREVIEW_WORDS.button}
             <span aria-hidden="true" className="lb-preview-chev" />
-          </a>
+          </StoreLink>
         </div>
       )}
     </>

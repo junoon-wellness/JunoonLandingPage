@@ -6,7 +6,7 @@ import {
   videoMinutes,
   type LibraryVideo,
 } from "@/lib/videos";
-import { APP_STORE_URL } from "@/lib/constants";
+import StoreLink from "@/components/site/StoreLink";
 
 /** Draft words for Arjav to approve (JV4-871). */
 export const LOCKED_LINE = "This class is in the Junoon app";
@@ -22,8 +22,8 @@ export const LOCKED_BUTTON = "Get the app";
  * Nothing here can play: a locked row holds no playback id and no file path
  * (see `locked` in lib/videos.ts), and this block never reads one.
  *
- * The button goes to the App Store listing, the same link as the header's
- * button and the preview end card's "full class" link (APP_STORE_URL).
+ * The button goes to the visitor's own store (LV5-090), the same choice as the
+ * header's button and the preview end card's "full class" link (StoreLink).
  */
 export default function LockedClassBlock({ video: v }: { video: LibraryVideo }) {
   const minutes = videoMinutes(v.duration_seconds);
@@ -42,9 +42,7 @@ export default function LockedClassBlock({ video: v }: { video: LibraryVideo }) 
           <LockIcon className="lb-locked-ico" strokeWidth={1.2} />
           <p className="lb-locked-line">{LOCKED_LINE}</p>
           <p className="lb-locked-sub">{LOCKED_LABEL}</p>
-          <a href={APP_STORE_URL} className="v2-btn lb-locked-btn">
-            {LOCKED_BUTTON}
-          </a>
+          <StoreLink className="v2-btn lb-locked-btn">{LOCKED_BUTTON}</StoreLink>
         </div>
       </div>
       <h3 className="lb-class-title">{v.title}</h3>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import AppStoreBadge from '@/components/waitlist/AppStoreBadge'
+import AndroidSection from '@/components/home/AndroidSection'
+import StoreBadges from '@/components/site/StoreBadges'
 import HeroThread from '@/components/home/HeroThread'
 import IPhoneFrame from '@/components/home/IPhoneFrame'
 import SiteFooter from '@/components/site/SiteFooter'
@@ -59,8 +60,9 @@ function TopSection() {
         <p className="fine">
           <b>{HERO_FINE.lead}</b> {HERO_FINE.rest}
         </p>
-        <div className="ctas">
-          <AppStoreBadge size="nav" />
+        {/* LV5-090: id="get" is where "Get Junoon" (the banner, and the top bar on a computer) jumps to; the store buttons follow the visitor's device. */}
+        <div className="ctas" id="get">
+          <StoreBadges size="nav" />
           <Link href="/pricing" className="textlink">
             2 WEEKS FREE
           </Link>
@@ -146,6 +148,8 @@ export default function HomeLanding() {
       <SiteHeader current="/" />
       <main>
         <TopSection />
+        {/* LV5-090 (Kush's pick, look A, Tue 15 Dec 2026): the Android card, right under the first screen. */}
+        <AndroidSection />
         {/* Round 4, structure A (Kush's pick, 7:36 PM Fri 13 Nov) */}
         <InsideSection />
         {/* Arjav, Sun 15 Nov: the Samadhi Score section sits below Inside the app. */}
