@@ -59,7 +59,7 @@ export const HERO_MAP = {
 export const HERO_FINE = {
   lead: 'Founding members:',
   // Arnav, 5:36 PM Sat 14 Nov: the short form on the first screen; the full line stays below.
-  rest: 'First month is free. Join by 31 December 2026 and pay $4.99 a month.',
+  rest: 'First two weeks are free. Join by 31 December 2026 and pay $4.99 a month.',
 }
 
 /** The eight features around the drawn phone: four left, four right. */
@@ -268,8 +268,8 @@ export const LEARN = {
 
 export const PRICING = {
   eyebrow: 'Pricing',
-  heading: 'Your first month is free.',
-  body: 'Your first month is free, for everyone. ' + FOUNDING_LINE,
+  heading: 'Your first two weeks are free.',
+  body: 'Your first two weeks are free, for everyone. ' + FOUNDING_LINE,
   plans: [
     {
       name: 'Founders pricing',
@@ -308,7 +308,7 @@ export const FAQ_COPY = {
     },
     {
       q: 'What does it cost?',
-      a: "Your first month is free, for everyone. After that, it's $8.99 per month. If you join by 31 December 2026, it's $4.99 per month instead, for life.",
+      a: "Your first two weeks are free, for everyone. After that, it's $8.99 per month. If you join by 31 December 2026, it's $4.99 per month instead, for life.",
     },
     // The next three answers are agent drafts from the editable mock-up,
     // not yet confirmed by Arjav (marked DRAFT there). Listed as assumed.
@@ -330,8 +330,8 @@ export const FAQ_COPY = {
 /* ── Section 11 and 12: download, footer ─────────────────────────────────── */
 
 export const DOWNLOAD = {
-  heading: 'Start your free month.',
-  body: 'Your first month is free, for everyone. ' + FOUNDING_LINE,
+  heading: 'Start your two free weeks.',
+  body: 'Your first two weeks are free, for everyone. ' + FOUNDING_LINE,
 }
 
 /** The footer's legal line, as three lines: the company, the wellness line,
