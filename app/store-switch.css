@@ -60,10 +60,13 @@ html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
   flex-wrap: wrap;
 }
 
-/* ── (2) THE BANNER: look B, the gold band with one slowly drifting line ──── */
 /* Home's "2 WEEKS FREE" belongs to Apple's badge alone: beside it on an iPhone or
    iPad, UNDER it on a computer (and with no script), so it never sits between the
    two badges as a promise about Google Play. */
+/* With that line under Apple's badge the two badges line up by their tops. */
+.jh .h4-offer .ctas:has(.sw-apple-free) {
+  align-items: flex-start;
+}
 .sw-apple-free {
   display: inline-flex;
   flex-direction: column;
@@ -80,6 +83,7 @@ html[data-device='ios'] .sw-apple-free {
   }
 }
 
+/* ── (2) THE BANNER: look B, the gold band with one slowly drifting line ──── */
 /* Off until the head script turns it on (lib/siteScript.ts): never with scripts
    off, never once closed or ended. */
 .ab {
