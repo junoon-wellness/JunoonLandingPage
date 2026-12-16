@@ -641,11 +641,11 @@ export const termsOfService: LegalDoc = {
 export const privacyPolicy: LegalDoc = {
   "title": "Privacy Policy",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: December 15, 2026",
+  "updated": "Last updated: December 16, 2026",
   "blocks": [
     {
       "type": "h2",
-      "text": "What changed on December 15, 2026"
+      "text": "What changed on December 16, 2026"
     },
     {
       "type": "p",
