@@ -9,6 +9,7 @@ import {
 } from '@/lib/constants'
 import CheckMark from './CheckMark'
 import FeatureIcon, { type FeatureIconName } from './FeatureIcon'
+import FreeWeeksLine from '@/components/site/FreeWeeksLine'
 
 /**
  * THE PLAN CARD.
@@ -68,7 +69,7 @@ export default function PricingCard() {
             free", two weeks since 15 Dec 2026): it leads the card, above the price. */}
         {/* LV5-090: not shown to an Android phone while ANDROID_FREE_WEEKS_LIVE is false (lib/banner.ts freeLineClass). */}
         <p className={['pr-free-line', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
-          Your first two weeks are free.
+          <FreeWeeksLine plain="Your first two weeks are free." />
         </p>
 
         {/* JV3-307: the pill labels the PRICE, not the free month (the free

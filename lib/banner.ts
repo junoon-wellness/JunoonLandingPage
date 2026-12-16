@@ -30,6 +30,14 @@ export function freeLineClass(freeWeeksLive: boolean): string | undefined {
   return freeWeeksLive ? undefined : 'sw-not-android'
 }
 
+/**
+ * While the Android offer is not live, a COMPUTER reads these words in place of
+ * "First two weeks are free.", because it sees both store buttons and the plain
+ * line would promise Android something it does not have (Kush, HQ Wed 16 Dec
+ * 2026: "7 Computer line: Use our line"). components/site/FreeWeeksLine.tsx.
+ */
+export const COMPUTER_FREE_LINE = 'On iPhone and iPad: first two weeks are free.'
+
 /** The whole line one visitor reads, given the switch and their device. */
 export function bannerLine(freeWeeksLive: boolean, device: Device): string {
   const hidden = secondSentenceClass(freeWeeksLive) === 'sw-ios-only' && device !== 'ios'

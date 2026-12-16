@@ -59,7 +59,8 @@ export const HERO_MAP = {
 export const HERO_FINE = {
   lead: 'Founding members:',
   // Arnav, 5:36 PM Sat 14 Nov: the short form on the first screen; the full line stays below.
-  rest: 'First two weeks are free. Join by 31 December 2026 and pay $4.99 a month.',
+  free: 'First two weeks are free.',
+  rest: 'Join by 31 December 2026 and pay $4.99 a month.',
 }
 
 /** The eight features around the drawn phone: four left, four right. */

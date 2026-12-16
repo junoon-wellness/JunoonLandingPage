@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { loadPage, UA } from './helpers.mjs'
 import { read, rules, hiddenFor, constant } from './css.mjs'
 import { BANNER_CLOSED_KEY, bannerEnded, bannerEndsAt } from '../lib/siteScript.ts'
-import { bannerLine, secondSentenceClass, freeLineClass } from '../lib/banner.ts'
+import { bannerLine, secondSentenceClass, freeLineClass, COMPUTER_FREE_LINE } from '../lib/banner.ts'
 
 // ── The banner is on only when the head script turns it on ────────────────
 test('a first visit turns the banner on', () => {
@@ -140,6 +140,16 @@ test('the sheet really hides the free-weeks classes: Android and scripts-off los
   for (const d of ['ios', 'other']) assert.equal(hiddenFor(d, ['sw-not-android'], sheet), false, `sw-not-android, ${d}`)
 })
 
+test('a computer reads the iPhone and iPad line, an iPhone the plain one, never both (Kush, 16 Dec)', () => {
+  const sheet = rules()
+  assert.equal(COMPUTER_FREE_LINE, 'On iPhone and iPad: first two weeks are free.')
+  const piece = read('components/site/FreeWeeksLine.tsx')
+  assert.match(piece, /className="sw-ios">\{plain\}/)
+  assert.match(piece, /className="sw-all">\{COMPUTER_FREE_LINE\}/)
+  assert.deepEqual(['ios', 'other'].map(d => [hiddenFor(d, ['sw-ios'], sheet), hiddenFor(d, ['sw-all'], sheet)]), [[false, true], [true, false]])
+  for (const f of ['components/home/HomeLanding.tsx', 'components/pricing/PricingCard.tsx']) assert.match(read(f), /<FreeWeeksLine plain=/)
+})
+
 // Every visible free-weeks line must obey the switch. Scan the source for the words; each hit must be
 // a known, gated line. A new line that promises free weeks and is not gated fails here.
 const PROMISE = /(first (two )?(weeks?|month)|two free weeks|2 weeks free|weeks? free|free weeks|free month)/i
@@ -177,6 +187,7 @@ test('every visible free-weeks line obeys ANDROID_FREE_WEEKS_LIVE (the Home line
       const near = lines.slice(Math.max(0, i - 4), i + 1).join('\n')
       const where = `${f}:${i + 1} ${line.trim().slice(0, 70)}`
       if (f === 'lib/banner.ts') return // the banner's sentence: gated by secondSentenceClass (tests above)
+      if (f === 'components/site/FreeWeeksLine.tsx') return // drawn only inside a gated parent (Home and Pricing, checked below)
       if (f === 'app/pricing/page.tsx') return // the page description cannot change per visitor: the PR's merge condition covers it
       if (f === 'components/home/HomeLanding.tsx' || f === 'components/pricing/PricingCard.tsx') {
         if (!/freeLineClass\(ANDROID_FREE_WEEKS_LIVE\)/.test(near)) problems.push(`not gated: ${where}`)
@@ -186,7 +197,7 @@ test('every visible free-weeks line obeys ANDROID_FREE_WEEKS_LIVE (the Home line
         const name = lines.slice(0, i + 1).join('\n').match(/export const (\w+)(?![\s\S]*export const)/)?.[1]
         if (name === 'HERO_FINE') {
           const home = stripComments(read('components/home/HomeLanding.tsx'))
-          if (!/freeLineClass\(ANDROID_FREE_WEEKS_LIVE\)[^\n]*\n[\s\S]{0,120}HERO_FINE\.rest/.test(home)) problems.push(`HERO_FINE line is shown without the gate: ${where}`)
+          if (!/freeLineClass\(ANDROID_FREE_WEEKS_LIVE\)[^\n]*\n[\s\S]{0,120}HERO_FINE\.free/.test(home)) problems.push(`HERO_FINE line is shown without the gate: ${where}`)
         } else if (outside.some(o => o !== f && new RegExp(`\\b${name}\\b`).test(stripComments(read(o))))) {
           problems.push(`${name} promises free weeks and is now used, ungated: ${where}`)
         }

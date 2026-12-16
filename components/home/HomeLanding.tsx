@@ -21,6 +21,7 @@ import {
   LEARN,
   LEARN_ARTICLE_SLIDE,
 } from '@/lib/landing-copy'
+import FreeWeeksLine from '@/components/site/FreeWeeksLine'
 
 /**
  * THE HOME PAGE, built to match the approved mock-up (Kush, Mon 9 Nov 2026):
@@ -66,7 +67,7 @@ function TopSection() {
       <div className="h4-offer">
         {/* LV5-090: this line (free weeks, the $4.99 founding price) is for iPhone, iPad and computer visitors only while ANDROID_FREE_WEEKS_LIVE is false. */}
         <p className={['fine', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
-          <b>{HERO_FINE.lead}</b> {HERO_FINE.rest}
+          <b>{HERO_FINE.lead}</b> <FreeWeeksLine plain={HERO_FINE.free} /> {HERO_FINE.rest}
         </p>
         {/* LV5-090: id="get" is where "Get Junoon" (the banner, and the top bar on a computer) jumps to; the store buttons follow the visitor's device.
             "2 WEEKS FREE" is grouped with Apple's badge (beside it on an iPhone or iPad, under it on a computer), so it does not read as a promise about Google Play; an Android phone does not see it while the switch is false. Once the switch is true it goes back after both badges. */}
