@@ -22,8 +22,7 @@ import { SCREEN_HEIGHT, SCREEN_WIDTH, type Screen } from '@/lib/screens'
  *
  * The crossfade for both the shots and the copy lives entirely in CSS
  * (`.jn-story-shot` / `.jn-story-copy` + `[data-active='true']` in
- * globals.css), same pattern as `.jn-tour-cta`'s hover crossfade elsewhere
- * on this page - `prefers-reduced-motion` kills the transition there, not
+ * globals.css) - `prefers-reduced-motion` kills the transition there, not
  * here, so there is one place that rule lives.
  */
 

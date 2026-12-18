@@ -177,6 +177,16 @@ const nextConfig = {
 
   async redirects() {
     return [
+      /**
+       * The /tour walkthrough page was deleted (Arnav, Hub Fri 18 Dec 2026:
+       * "delete the tour page"; LV5-091). Anyone who saved the old address, or
+       * a link to a file inside its embed folder, lands on the home page.
+       * Permanent (308) so browsers and search engines move on.
+       */
+      { source: "/tour", destination: "/", permanent: true },
+      { source: "/tour/:path*", destination: "/", permanent: true },
+      { source: "/tour-embed", destination: "/", permanent: true },
+      { source: "/tour-embed/:path*", destination: "/", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.junoonwellness.com" }],
