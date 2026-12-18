@@ -641,8 +641,20 @@ export const termsOfService: LegalDoc = {
 export const privacyPolicy: LegalDoc = {
   "title": "Privacy Policy",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: December 14, 2026",
+  "updated": "Last updated: December 16, 2026",
   "blocks": [
+    {
+      "type": "h2",
+      "text": "What changed on December 16, 2026"
+    },
+    {
+      "type": "p",
+      "text": "We corrected what we keep from the nightly reflection. Besides the short notes you send, we keep the written words of the conversation with your account, and delete them when you delete your account. We never keep your voice (Sections 3.7 and 7)."
+    },
+    {
+      "type": "p",
+      "text": "We made this policy say where Junoon on Android differs from iPhone. The tool from Meta that measures our ads is in the iPhone app only (Sections 3.8 and 9.3). When your phone cannot turn your speech into text by itself, the speech service set on your phone does it (Section 3.7). We also now list the notification token we keep for your device (Section 3.2). Nothing changed in what we collect on iPhone."
+    },
     {
       "type": "h2",
       "text": "What changed on December 14, 2026"
@@ -674,7 +686,7 @@ export const privacyPolicy: LegalDoc = {
         "Your calendar. If you allow it, the titles and times of your next seven days go to your coach with each message you send, so it can plan around your day. We do not save them (Section 3.6).",
         "Apple Health. A short summary goes to our AI provider to shape your plan. It is never sold or used for ads. We now say exactly what we keep and for how long (Sections 3.3 and 7).",
         "What the coach remembers, and how you can see, change or delete it (Section 3.4). How we handle health and safety information you share (Section 3.5).",
-        "Talking instead of typing, and the nightly reflection. Our servers never receive your voice. From the nightly reflection we keep only the short notes you send (Section 3.7).",
+        "Talking instead of typing, and the nightly reflection. Our servers never receive your voice. From the nightly reflection we keep the short notes you send and the written words of the conversation (Section 3.7).",
         "Ad measurement. The App sends nothing to Meta unless you tap Allow when it asks about tracking (Section 3.8).",
         "How we tell you about changes like this one (Section 16)."
       ]
@@ -768,7 +780,7 @@ export const privacyPolicy: LegalDoc = {
         "Your answers to the short questions the coach asks to get to know you (for example, your usual times, what helps you, how you'd like Junoon to show up)",
         "Your feedback after a session (how helpful it was and how it felt), and whether you practised",
         "Your reactions to what the coach suggests (accepted, changed, skipped)",
-        "The short notes you send from your nightly reflection (Section 3.7)"
+        "The short notes you send from your nightly reflection, and the written words of that conversation (Section 3.7)"
       ]
     },
     {
@@ -818,7 +830,8 @@ export const privacyPolicy: LegalDoc = {
       "items": [
         "Session authentication tokens (stored locally on your device)",
         "App preferences stored locally (saved content, onboarding state)",
-        "Standard server logs (IP address, request timestamps, error reports)"
+        "Standard server logs (IP address, request timestamps, error reports)",
+        "A notification token for your device, so that we can send you notifications (Section 13)"
       ]
     },
     {
@@ -961,11 +974,11 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Talking instead of typing. You can answer some questions out loud, for example in your check-in and your nightly reflection. Your speech is turned into text on your phone where your phone can do that. Where it cannot, Apple's speech service does it, under Apple's own privacy policy. Either way, the words appear as text you can edit before you send them. Junoon's servers receive only the text you send, never the audio, and we do not keep recordings. Each time you use it we keep a small technical note: whether your phone or Apple's service listened, your phone model, your iOS version and your language setting. It holds no audio and no words."
+      "text": "Talking instead of typing. You can answer some questions out loud, for example in your check-in and your nightly reflection. Your speech is turned into text on your phone where your phone can do that. Where it cannot, your phone's speech service does it, under that service's own privacy policy: Apple's on iPhone, and on Android the speech service set on your phone (for example, Google's). Either way, the words appear as text you can edit before you send them. Junoon's servers receive only the text you send, never the audio, and we do not keep recordings. On iPhone, each time you use it we keep a small technical note: whether your phone or Apple's service listened, your phone model, your iOS version and your language setting. It holds no audio and no words."
     },
     {
       "type": "p",
-      "text": "The nightly reflection. In the evening you can talk or type about your day. What you say or type is sent to our servers and to our AI provider, Anthropic, which turns it into a few short notes. You can edit or delete the notes before you send them. We keep only the notes you send, never your voice and never the rest of what you said. The notes appear on the \"What Junoon knows\" page (Section 3.4), where you can delete them. The one exception is safety: see Section 5."
+      "text": "The nightly reflection. In the evening you can talk or type about your day. What you say or type is sent to our servers and to our AI provider, Anthropic, which turns it into a few short notes. You can edit or delete the notes before you send them. We keep the notes you send. We also keep the written words of the conversation: the questions, your answers as text and the coach's replies. We never keep your voice. The notes appear on the \"What Junoon knows\" page (Section 3.4), where you can delete them. If you ask the coach to forget something, we blank it in the kept words too. For safety, see Section 5."
     },
     {
       "type": "h3",
@@ -973,12 +986,12 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "The App includes a tool from Meta Platforms, Inc. that helps us measure which of our ads on Facebook and Instagram bring people to Junoon. Junoon shows no ads inside the App."
+      "text": "On iPhone, the App includes a tool from Meta Platforms, Inc. that helps us measure which of our ads on Facebook and Instagram bring people to Junoon. The Android app does not include this tool. Junoon shows no ads inside the App."
     },
     {
       "type": "ul",
       "items": [
-        "Nothing goes to Meta unless you allow it. After you sign up, the App asks whether you allow tracking. Until you tap Allow, the Meta tool is not started and the App sends Meta nothing. If you choose Ask App Not to Track, the App sends Meta nothing.",
+        "Nothing goes to Meta unless you allow it. After you sign up on iPhone, the App asks whether you allow tracking. Until you tap Allow, the Meta tool is not started and the App sends Meta nothing. If you choose Ask App Not to Track, the App sends Meta nothing.",
         "If you tap Allow, the App tells Meta that you created an account, and the Meta tool reports its own standard events, such as app opens and the start of a trial or a subscription. Meta also receives your device's advertising ID, so it can match these events to an ad.",
         "We never send Meta your Apple Health or Health Connect data, your calendar, your coach messages or your reflection notes.",
         "You can change your choice at any time in iOS Settings, Privacy and Security, Tracking."
@@ -1183,9 +1196,9 @@ export const privacyPolicy: LegalDoc = {
         "Safety flags (Section 3.5): kept while your account is active so your practice stays safe. When you delete one, it stops being used. \"Going gentle\" notes end on their own after a few days.",
         "Notes the coach writes about each day that has ended (Section 3.4): kept while your account is active and deleted with your account. The coach reads only the most recent few.",
         "Calendar information (Section 3.6): not kept. It is used to answer you and then it is gone.",
-        "Nightly reflection notes (Section 3.7): the coach uses them for up to 14 days (notes about tomorrow for 2 days). The notes you sent stay with your account until you delete your account; you can delete tonight's from the reflection screen. The rest of what you said or typed is not kept, except a message kept for safety (Section 5).",
+        "Nightly reflection notes (Section 3.7): the coach uses them for up to 14 days (notes about tomorrow for 2 days). The notes you sent stay with your account until you delete your account; you can delete tonight's from the reflection screen. The written words of the conversation also stay with your account until you delete your account. We never keep your voice. A message kept for safety is described in Section 5.",
         "Talk-to-type technical notes (Section 3.7): kept while your account is active. They hold no audio and no words.",
-        "Health data summaries (Section 3.3): daily summaries are kept while your account is active and deleted when you delete your account.",
+        "Health data summaries (Sections 3.3 and 3.3a): daily summaries are kept while your account is active and deleted when you delete your account.",
         "Server logs: kept for a limited period for security and debugging, then deleted or anonymised.",
         "Backups: residual copies in backups are removed on our routine backup-rotation cycle."
       ]
@@ -1236,7 +1249,7 @@ export const privacyPolicy: LegalDoc = {
       "items": [
         "Access: Request a copy of the personal information we hold about you, and review your account and wellness profile at any time in the App.",
         "Correction: Update or correct inaccurate or incomplete information, including your name, timezone, and wellness profile, through your account settings or by contacting us.",
-        "Deletion: Delete your account and associated personal information at any time via Settings > Account > Delete Account, as described in Section 10.",
+        "Deletion: Delete your account and associated personal information at any time in the App or without it, as described in Section 10.",
         "Withdraw consent: Where processing is based on your consent, withdraw it at any time, for example by revoking Apple Health, Health Connect, calendar or tracking access in your device settings or turning off push notifications, without affecting the lawfulness of processing before withdrawal.",
         "Object or restrict: Ask us to stop or limit certain processing of your information by contacting us.",
         "Complaint: Raise a concern about how we handle your information by contacting us; you may also have the right to complain to your local data protection or consumer protection authority."
@@ -1282,7 +1295,7 @@ export const privacyPolicy: LegalDoc = {
         "Right to know and access (Cal. Civ. Code §§ 1798.100, 1798.110, 1798.115): request that we disclose the categories and specific pieces of personal information we have collected about you, the sources, the business or commercial purposes for collecting it, and the categories of third parties with whom we share it.",
         "Right to delete (Cal. Civ. Code § 1798.105): request deletion of personal information we collected from you, subject to certain exceptions.",
         "Right to correct (Cal. Civ. Code § 1798.106): request that we correct inaccurate personal information we maintain about you.",
-        "Right to opt out of sale or sharing (Cal. Civ. Code § 1798.120): we do not sell your personal information for money. We share limited information with Meta to measure our advertising: website visits through the Meta Pixel and, only if you tap Allow when the App asks about tracking, app events and your advertising ID. California law may treat that as \"sharing\" for cross-context behavioral advertising. You can opt out by choosing Ask App Not to Track, or by turning off tracking in iOS Settings, Privacy and Security, Tracking, and by blocking cookies in your browser. You can also write to admin@junoonwellness.com and we will honor your request.",
+        "Right to opt out of sale or sharing (Cal. Civ. Code § 1798.120): we do not sell your personal information for money. We share limited information with Meta to measure our advertising: website visits through the Meta Pixel and, only if you tap Allow when the App asks about tracking on iPhone, app events and your advertising ID. California law may treat that as \"sharing\" for cross-context behavioral advertising. You can opt out by choosing Ask App Not to Track, or by turning off tracking in iOS Settings, Privacy and Security, Tracking, and by blocking cookies in your browser. You can also write to admin@junoonwellness.com and we will honor your request.",
         "Right to limit use of sensitive personal information (Cal. Civ. Code § 1798.121): direct us to limit the use of your sensitive personal information to what is necessary to provide the Services. We use your health and fitness data only to deliver and personalise your coaching, and not for any other purpose.",
         "Right to non-discrimination (Cal. Civ. Code § 1798.125): we will not discriminate against you for exercising any of your CCPA rights."
       ]
@@ -1322,7 +1335,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "When you delete your account we delete your profile, your coach conversation, what the coach remembers, your reflection notes, your Apple Health or Health Connect summaries and your practice activity. A few technical records are kept without your name or email (for example, video playback attempts, subscription attempts, the app store's subscription notices, a bare record of a paid subscription (see the next paragraph), coach usage counts, moments when the coach had no suitable practice to suggest, practice milestones and one-time internal safety copies of scores and saved items). Some of these still carry a random internal ID or the app store's purchase reference, and we no longer hold an account that ID belongs to."
+      "text": "When you delete your account we delete your profile, your coach conversation, what the coach remembers, your reflection notes and reflection conversations, your Apple Health or Health Connect summaries and your practice activity. A few technical records are kept without your name or email (for example, video playback attempts, subscription attempts, the app store's subscription notices, a bare record of a paid subscription (see the next paragraph), coach usage counts, moments when the coach had no suitable practice to suggest, practice milestones and one-time internal safety copies of scores and saved items). Some of these still carry a random internal ID or the app store's purchase reference, and we no longer hold an account that ID belongs to."
     },
     {
       "type": "p",
@@ -1366,7 +1379,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "If you grant permission, we may send push notifications to your device for reminders, plan updates, and coaching prompts. You may opt out of push notifications at any time in your device's Settings > Notifications > Junoon."
+      "text": "If you grant permission, we may send push notifications to your device for reminders, plan updates, and coaching prompts. You may opt out of push notifications at any time in your device's notification settings for Junoon (on iPhone, Settings > Notifications > Junoon)."
     },
     {
       "type": "h2",
