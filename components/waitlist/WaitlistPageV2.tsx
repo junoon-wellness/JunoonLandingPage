@@ -6,10 +6,8 @@ import HeroV2 from './HeroV2'
 import WhatWereBuildingV2 from './WhatWereBuildingV2'
 import FeatureStory from './FeatureStory'
 import WhatsNewV2 from './WhatsNewV2'
-import WalkthroughTeaser from './WalkthroughTeaser'
 import FooterV2 from './FooterV2'
 import Jaali from '@/components/brand/Jaali'
-import { SHOW_TOUR } from '@/lib/constants'
 
 /**
  * LV5-021 (c) / LV5-024: a jaali PANEL behind the hero phone, never a page
@@ -90,7 +88,6 @@ export default function WaitlistPageV2() {
           every claim above describes the August app. This is additive, not
           a rewrite of WhatWereBuildingV2's four evergreen features above. */}
       <WhatsNewV2 />
-      {SHOW_TOUR && <WalkthroughTeaser />}
       {/* LV5-018: OfferBandV2 + FounderBlockV2 removed from the page — both
           folded into a condensed version inside HeroV2 (Kush's review: the
           empty space under the hero copy should carry this, not two more

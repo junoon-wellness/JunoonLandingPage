@@ -36,7 +36,7 @@ import Jaali from './Jaali'
  * `.jn-story` for exactly that reason — they were the same colour as the
  * ground and predate this layer. Do not reintroduce one without checking
  * what it does to the lattice underneath. Genuinely different surfaces
- * (`--jn-surface` blocks, the mobile nav sheet, /tour) are fine and are
+ * (`--jn-surface` blocks, the mobile nav sheet) are fine and are
  * meant to cover it.
  */
 export default function JaaliGround() {
