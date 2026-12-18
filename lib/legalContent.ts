@@ -649,6 +649,10 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
+      "text": "We corrected what we keep from the nightly reflection. Besides the short notes you send, we keep the written words of the conversation with your account, and delete them when you delete your account. We never keep your voice (Sections 3.7 and 7)."
+    },
+    {
+      "type": "p",
       "text": "We made this policy say where Junoon on Android differs from iPhone. The tool from Meta that measures our ads is in the iPhone app only (Sections 3.8 and 9.3). When your phone cannot turn your speech into text by itself, the speech service set on your phone does it (Section 3.7). We also now list the notification token we keep for your device (Section 3.2). Nothing changed in what we collect on iPhone."
     },
     {
@@ -682,7 +686,7 @@ export const privacyPolicy: LegalDoc = {
         "Your calendar. If you allow it, the titles and times of your next seven days go to your coach with each message you send, so it can plan around your day. We do not save them (Section 3.6).",
         "Apple Health. A short summary goes to our AI provider to shape your plan. It is never sold or used for ads. We now say exactly what we keep and for how long (Sections 3.3 and 7).",
         "What the coach remembers, and how you can see, change or delete it (Section 3.4). How we handle health and safety information you share (Section 3.5).",
-        "Talking instead of typing, and the nightly reflection. Our servers never receive your voice. From the nightly reflection we keep only the short notes you send (Section 3.7).",
+        "Talking instead of typing, and the nightly reflection. Our servers never receive your voice. From the nightly reflection we keep the short notes you send and the written words of the conversation (Section 3.7).",
         "Ad measurement. The App sends nothing to Meta unless you tap Allow when it asks about tracking (Section 3.8).",
         "How we tell you about changes like this one (Section 16)."
       ]
@@ -776,7 +780,7 @@ export const privacyPolicy: LegalDoc = {
         "Your answers to the short questions the coach asks to get to know you (for example, your usual times, what helps you, how you'd like Junoon to show up)",
         "Your feedback after a session (how helpful it was and how it felt), and whether you practised",
         "Your reactions to what the coach suggests (accepted, changed, skipped)",
-        "The short notes you send from your nightly reflection (Section 3.7)"
+        "The short notes you send from your nightly reflection, and the written words of that conversation (Section 3.7)"
       ]
     },
     {
@@ -974,7 +978,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "The nightly reflection. In the evening you can talk or type about your day. What you say or type is sent to our servers and to our AI provider, Anthropic, which turns it into a few short notes. You can edit or delete the notes before you send them. We keep only the notes you send, never your voice and never the rest of what you said. The notes appear on the \"What Junoon knows\" page (Section 3.4), where you can delete them. The one exception is safety: see Section 5."
+      "text": "The nightly reflection. In the evening you can talk or type about your day. What you say or type is sent to our servers and to our AI provider, Anthropic, which turns it into a few short notes. You can edit or delete the notes before you send them. We keep the notes you send. We also keep the written words of the conversation: the questions, your answers as text and the coach's replies. We never keep your voice. The notes appear on the \"What Junoon knows\" page (Section 3.4), where you can delete them. If you ask the coach to forget something, we blank it in the kept words too. For safety, see Section 5."
     },
     {
       "type": "h3",
@@ -1188,7 +1192,7 @@ export const privacyPolicy: LegalDoc = {
         "Safety flags (Section 3.5): kept while your account is active so your practice stays safe. When you delete one, it stops being used. \"Going gentle\" notes end on their own after a few days.",
         "Notes the coach writes about each day that has ended (Section 3.4): kept while your account is active and deleted with your account. The coach reads only the most recent few.",
         "Calendar information (Section 3.6): not kept. It is used to answer you and then it is gone.",
-        "Nightly reflection notes (Section 3.7): the coach uses them for up to 14 days (notes about tomorrow for 2 days). The notes you sent stay with your account until you delete your account; you can delete tonight's from the reflection screen. The rest of what you said or typed is not kept, except a message kept for safety (Section 5).",
+        "Nightly reflection notes (Section 3.7): the coach uses them for up to 14 days (notes about tomorrow for 2 days). The notes you sent stay with your account until you delete your account; you can delete tonight's from the reflection screen. The written words of the conversation also stay with your account until you delete your account. We never keep your voice. A message kept for safety is described in Section 5.",
         "Talk-to-type technical notes (Section 3.7): kept while your account is active. They hold no audio and no words.",
         "Health data summaries (Sections 3.3 and 3.3a): daily summaries are kept while your account is active and deleted when you delete your account.",
         "Server logs: kept for a limited period for security and debugging, then deleted or anonymised.",
@@ -1327,7 +1331,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "When you delete your account we delete your profile, your coach conversation, what the coach remembers, your reflection notes, your Apple Health or Health Connect summaries and your practice activity. A few technical records are kept without your name or email (for example, video playback attempts, subscription attempts, Apple's subscription notices, a bare record of a paid subscription (see the next paragraph), coach usage counts, moments when the coach had no suitable practice to suggest, practice milestones and one-time internal safety copies of scores and saved items). Some of these still carry a random internal ID or Apple's purchase reference, and we no longer hold an account that ID belongs to."
+      "text": "When you delete your account we delete your profile, your coach conversation, what the coach remembers, your reflection notes and reflection conversations, your Apple Health or Health Connect summaries and your practice activity. A few technical records are kept without your name or email (for example, video playback attempts, subscription attempts, Apple's subscription notices, a bare record of a paid subscription (see the next paragraph), coach usage counts, moments when the coach had no suitable practice to suggest, practice milestones and one-time internal safety copies of scores and saved items). Some of these still carry a random internal ID or Apple's purchase reference, and we no longer hold an account that ID belongs to."
     },
     {
       "type": "p",
