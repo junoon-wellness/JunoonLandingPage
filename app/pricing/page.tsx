@@ -36,7 +36,7 @@ const PRICING_JAALI = false // rework 9 Nov: one plain ground, as on the home pa
  * All copy below is LOCKED from LV5-010's notes — do not rephrase the offer
  * line (changed on purpose by Kush, Thu 12 Nov 2026: $4.99 a month for life if
  * you join by 31 December 2026, no longer "the first 100"), or the "what we're building
- * next" chips (four since LV5-090: the Android row came out because Android is here). The feature-checklist rows are ALSO locked (LV5-031 cut it
+ * next" chips (three since LV5-090 and LV5-091: the Android row came out because Android is here, and the live classes row came out with the live classes). The feature-checklist rows are ALSO locked (LV5-031 cut it
  * to five, "do not rephrase" — see components/pricing/PricingCard.tsx,
  * where they live). Corrected 2026-09-23 (LV5-071 scope): this comment
  * used to call those rows PLACEHOLDERS pending real App Store text; that
