@@ -51,7 +51,6 @@ const FEATURES: { label: string; icon: FeatureIconName }[] = [
   { label: 'AI coach', icon: 'coach' },
   { label: 'Guided meditation and breathwork', icon: 'meditation' },
   { label: 'Yoga and movement', icon: 'yoga' },
-  { label: 'Live classes', icon: 'live' },
   // LV5-031 (Kush, 2026-08-23): 'Weekly ritual' row removed — five rows now.
 ]
 

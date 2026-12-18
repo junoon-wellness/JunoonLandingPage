@@ -57,7 +57,6 @@ export const metadata: Metadata = {
    LV5-090 (W10): Android is no longer coming next. */
 const NEXT_ITEMS = [
   { title: 'Personalized recipes and meal plans', line: 'Meals that fit your plan and your body.' },
-  { title: 'More live classes', line: 'Practise live with our teachers, more often.' },
   { title: 'Monthly progress insights', line: 'See how your practice is changing you, month by month.' },
   { title: 'Talk in Hindi and Hinglish', line: 'Your Acharya understands Hindi, Hinglish and Sanskrit pose names.' },
 ]
