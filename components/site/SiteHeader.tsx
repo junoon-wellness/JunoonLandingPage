@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { NAV_CTA } from '@/lib/landing-copy'
+import { NAV_CTA, NAV_LOGIN, NAV_LOGIN_URL } from '@/lib/landing-copy'
 import ScrollState from '@/components/site/ScrollState'
 import StoreLink from '@/components/site/StoreLink'
 
@@ -46,6 +46,9 @@ export default function SiteHeader({ current }: { current?: '/' | '/pricing' | '
         <div className="nav-end">
           {/* LV5-090: the visitor's own store: App Store on iPhone and iPad, Google Play on Android, the Home page's two store buttons on a computer. */}
           <StoreLink className="cta">{NAV_CTA}</StoreLink>
+          <a href={NAV_LOGIN_URL} className="cta-login">
+            {NAV_LOGIN}
+          </a>
           <details className="nav-menu">
             <summary aria-label="Menu">
               <span aria-hidden="true" />

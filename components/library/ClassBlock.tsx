@@ -36,6 +36,7 @@ export default function ClassBlock({ video: v }: { video: LibraryVideo }) {
             previewSeconds={isPreviewed(v) ? PREVIEW_SECONDS : null}
             endCardAtEnd={v.full === true}
             fullMinutes={minutes}
+            fullClassHref="https://app.junoonwellness.com/web/join"
           />
         </div>
       ) : (

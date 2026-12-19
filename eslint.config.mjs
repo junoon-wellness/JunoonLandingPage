@@ -13,10 +13,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // GENERATED — do not edit. Machine-written runtime/design-system bundles
-    // shipped for the /tour-embed page; not code anyone here writes or maintains.
-    "public/tour-embed/support.js",
-    "public/tour-embed/_ds/**",
   ]),
 ]);
 

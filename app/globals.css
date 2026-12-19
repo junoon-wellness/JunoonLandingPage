@@ -831,7 +831,7 @@ body::before {
        track refuses to go below its content's min-content width and the grid
        can push itself wider than its container — which `body{overflow-x:hidden}`
        then CLIPS SILENTLY rather than scrolling. This repo has already been
-       bitten by exactly that (see the .jn-teaser comment). */
+       bitten by exactly that. */
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 56px;
     /* Kush, 2026-08-24: "center the text on the left with the right". Was
@@ -1104,136 +1104,6 @@ body::before {
   border-radius: 50%;
   background: var(--jn-ch-accent, var(--jn-clay));
   margin-top: 8px;
-}
-
-/* ─── Walkthrough teaser ─── (spec §B6) */
-.jn-teaser {
-  position: relative;
-  z-index: 2;
-  overflow: hidden;
-  background:
-    linear-gradient(180deg, var(--jn-bg) 0%, var(--jn-surface) 100%);
-  border-top: 0.5px solid rgba(245, 240, 232, 0.06);
-  border-bottom: 0.5px solid rgba(245, 240, 232, 0.06);
-  padding: 72px 48px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 56px;
-}
-
-.jn-teaser-strip {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-shrink: 0;
-}
-
-/* Three tour frames, fanned. The middle one sits forward so the strip reads
-   as one object rather than three loose thumbnails. */
-.jn-teaser-frame {
-  position: relative;
-  border-radius: 18px;
-  border: 5px solid var(--jn-surface);
-  background: var(--jn-surface);
-  overflow: hidden;
-  box-shadow: 0 26px 50px -22px rgba(0, 0, 0, 0.8);
-  transition: transform 0.5s var(--jn-ease);
-}
-.jn-teaser-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-.jn-teaser-frame:nth-child(1) { transform: translateY(14px) rotate(-2.5deg); }
-.jn-teaser-frame:nth-child(2) { transform: translateY(-8px); z-index: 2; }
-.jn-teaser-frame:nth-child(3) { transform: translateY(14px) rotate(2.5deg); }
-
-.jn-teaser:hover .jn-teaser-frame:nth-child(1) { transform: translateY(10px) rotate(-4deg); }
-.jn-teaser:hover .jn-teaser-frame:nth-child(3) { transform: translateY(10px) rotate(4deg); }
-
-@media (prefers-reduced-motion: reduce) {
-  .jn-teaser-frame { transition: none !important; }
-}
-
-/* The tour CTA: bordered, fills from the left on hover. */
-.jn-tour-cta {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 28px;
-  min-height: 48px;
-  border: 0.5px solid rgba(200, 144, 42, 0.42);
-  border-radius: 4px;
-  overflow: hidden;
-  font-family: var(--font-dm-sans), 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--jn-turmeric);
-  text-decoration: none;
-  transition: color 0.35s ease, border-color 0.35s ease;
-}
-.jn-tour-cta::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--jn-turmeric);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.45s var(--jn-ease);
-  z-index: 0;
-}
-.jn-tour-cta > * { position: relative; z-index: 1; }
-.jn-tour-cta:hover {
-  color: var(--jn-bg);
-  border-color: var(--jn-turmeric);
-}
-.jn-tour-cta:hover::before { transform: scaleX(1); }
-.jn-tour-cta:focus-visible {
-  outline: 2px solid var(--jn-turmeric);
-  outline-offset: 3px;
-}
-.jn-tour-arrow {
-  transition: transform 0.4s var(--jn-ease);
-}
-.jn-tour-cta:hover .jn-tour-arrow { transform: translateX(4px); }
-
-@media (prefers-reduced-motion: reduce) {
-  .jn-tour-cta,
-  .jn-tour-cta::before,
-  .jn-tour-arrow { transition: none !important; }
-}
-
-/* ─── /tour page chrome ─── (spec §B7) */
-.jn-tour-page {
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
-  background: var(--jn-bg);
-}
-.jn-tour-header {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 24px;
-  border-bottom: 0.5px solid var(--jn-hairline);
-  background: var(--jn-bg);
-  z-index: 2;
-}
-.jn-tour-frame {
-  flex: 1;
-  width: 100%;
-  border: none;
-  display: block;
-  min-height: 0;
-  background: var(--jn-bg);
 }
 
 /* ─── Founder photo ───
@@ -1762,21 +1632,6 @@ body::before {
   .v2-two-col { gap: 40px; }
   .v2-device-front { width: 244px; height: 530px; }
   .v2-devices { min-height: 560px; }
-
-  /*
-    ⚠️ `minmax(0, 1fr)`, not `1fr`. A bare `1fr` is `minmax(auto, 1fr)`, so
-    the track refuses to go below its content's min-content width — and the
-    strip's min-content is three fixed frames plus their gaps. On a 320px
-    screen that forced a 328px track into 272px of space, and because
-    `body { overflow-x: hidden }` the page did not scroll, it silently
-    clipped. This is the same failure the v2 feature showcase had.
-  */
-  .jn-teaser {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-    padding: 56px 32px;
-  }
-  .jn-teaser-strip { justify-content: center; min-width: 0; }
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -1818,8 +1673,8 @@ body::before {
      fork has to guess during SSR and then correct itself. Measured cost of
      doing it this way: the story still fetches exactly 7 screenshots at one
      width, one per distinct file, because every URL this phone references is
-     already being requested by the visible phone, the hero carousel or the
-     tour teaser. Hiding it adds no image variants. */
+     already being requested by the visible phone or the hero carousel.
+     Hiding it adds no image variants. */
   .jn-story-device-b { display: none; }
 
   .jn-story-copies {
@@ -1914,16 +1769,6 @@ body::before {
   /* Same LV5-019 gap cut as the desktop rule above: top only, roughly a third. */
   .jn-story { padding: 13px 24px 40px; }
 
-  /* The frames shrink rather than the strip clipping. At 320px this is 80px
-     a frame: 3 x 80 + 2 x 8 = 256, inside 272px of usable width. */
-  .jn-teaser-frame { --teaser-frame-w: clamp(64px, 25vw, 104px); }
-
-  .jn-teaser { padding: 48px 24px; }
-  .jn-teaser-strip { gap: 8px; }
-  .jn-teaser-frame:nth-child(1),
-  .jn-teaser-frame:nth-child(3) { transform: translateY(8px) rotate(0deg); }
-  .jn-teaser-frame:nth-child(2) { transform: none; }
-
   /* Avatar + 540px quote side by side does not fit a phone - stack them. */
   .v2-founder {
     flex-direction: column;
@@ -1973,7 +1818,6 @@ body::before {
     -webkit-mask-image: radial-gradient(ellipse 92% 48% at 50% 28%, #000 0%, transparent 76%);
     mask-image: radial-gradient(ellipse 92% 48% at 50% 28%, #000 0%, transparent 76%);
   }
-  .jn-tour-cta { width: 100%; justify-content: center; }
 }
 
 /* LV5-019: 3-across crowds on the smallest phones — fall back to 2 across
@@ -2014,7 +1858,7 @@ body::before {
    so there is no longer a layout fork to make here - the tabs, the phone
    pair and the copy column are already the same DOM at every viewport and
    every motion preference. All that reduced motion needs to kill is the
-   crossfade transitions themselves, same pattern as `.jn-tour-cta` above. */
+   crossfade transitions themselves. */
 @media (prefers-reduced-motion: reduce) {
   .jn-story-tab,
   .jn-story-shot,

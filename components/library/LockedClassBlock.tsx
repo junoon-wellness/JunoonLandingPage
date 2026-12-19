@@ -6,24 +6,26 @@ import {
   videoMinutes,
   type LibraryVideo,
 } from "@/lib/videos";
-import StoreLink from "@/components/site/StoreLink";
+import { NAV_CTA } from "@/lib/landing-copy";
 
 /** Draft words for Arjav to approve (JV4-871). */
 export const LOCKED_LINE = "This class is in the Junoon app";
+/** The old App Store button's words. The button now reads NAV_CTA instead. */
 export const LOCKED_BUTTON = "Get the app";
 
 /**
  * A locked class's own page (JV4-871, option A, Arnav, Mon 7 Dec 2026: "A
  * approved"). The open page's shape, with no player: in the player's spot, the
  * class's still, blurred and dimmed, with a lock, the line, "Members only" and
- * a Get the app button. Then the title, the teacher row and the description,
+ * a Join Junoon for Free button. Then the title, the teacher row and the description,
  * exactly as an open class shows them.
  *
  * Nothing here can play: a locked row holds no playback id and no file path
  * (see `locked` in lib/videos.ts), and this block never reads one.
  *
- * The button goes to the visitor's own store (LV5-090), the same choice as the
- * header's button and the preview end card's "full class" link (StoreLink).
+ * The button goes to the web app's join page, and reads the header button's
+ * own words (NAV_CTA), so the site sends people to the web app rather than the
+ * App Store.
  */
 export default function LockedClassBlock({ video: v }: { video: LibraryVideo }) {
   const minutes = videoMinutes(v.duration_seconds);
@@ -42,7 +44,9 @@ export default function LockedClassBlock({ video: v }: { video: LibraryVideo }) 
           <LockIcon className="lb-locked-ico" strokeWidth={1.2} />
           <p className="lb-locked-line">{LOCKED_LINE}</p>
           <p className="lb-locked-sub">{LOCKED_LABEL}</p>
-          <StoreLink className="v2-btn lb-locked-btn">{LOCKED_BUTTON}</StoreLink>
+          <a href="https://app.junoonwellness.com/web/join" className="v2-btn lb-locked-btn">
+            {NAV_CTA}
+          </a>
         </div>
       </div>
       <h3 className="lb-class-title">{v.title}</h3>

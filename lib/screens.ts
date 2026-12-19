@@ -1,7 +1,7 @@
 /**
  * THE ONE PLACE APP SCREENSHOTS ARE NAMED  (spec §C, ticket LV3-012)
  *
- * Every screenshot on the page (hero carousel + scroll story + tour teaser)
+ * Every screenshot on the page (hero carousel + scroll story)
  * resolves through `SCREENS` below. Nothing else references a file under
  * /screenshots directly.
  *
