@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import { ANDROID_BANNER_LAST_DAY, ANDROID_FREE_WEEKS_LIVE, APP_STORE_URL, PLAY_STORE_URL } from '@/lib/constants'
 import { BANNER_SENTENCE_ONE, BANNER_SENTENCE_TWO, secondSentenceClass } from '@/lib/banner'
 import { bannerEnded } from '@/lib/siteScript'
@@ -78,17 +77,15 @@ export default function AndroidBanner() {
       <p className="ab-still">
         <Line drift={false} />
       </p>
-      {/* One button, the visitor's own store: Apple on iPhone and iPad, Google
-          Play on Android, the Home page's two store buttons on a computer. */}
+      {/* On a phone, one button to the visitor's own store. A computer has none:
+          the top bar's button is right below (Arnav, HQ Sat 19 Dec 2026:
+          "remove the Get Junoon button from the banner"). */}
       <a href={APP_STORE_URL} className="ab-go sw-ios">
         Get it
       </a>
       <a href={PLAY_STORE_URL} className="ab-go sw-and">
         Get it
       </a>
-      <Link href="/#get" className="ab-go sw-all">
-        Get Junoon
-      </Link>
       <button type="button" className="ab-x" data-banner-close aria-label="Close this banner">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M6 6l12 12M18 6L6 18" />

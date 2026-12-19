@@ -50,17 +50,18 @@ test('the buttons are what we think: URLs are the store pages, and every button 
   assert.match(APP, /^https:\/\/apps\.apple\.com\//)
   assert.match(PLAY, /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.junoonwellness\.android$/)
   const all = buttons()
-  // top bar and class buttons (StoreLink): three links; the banner: three; two badges
+  // top bar and class buttons (StoreLink): three links; the banner: one per phone store (a computer has none); two badges
   assert.equal(all.filter(b => b.from === 'StoreLink').length, 3)
-  assert.equal(all.filter(b => b.from === 'AndroidBanner').length, 3)
+  assert.equal(all.filter(b => b.from === 'AndroidBanner').length, 2)
   assert.equal(all.filter(b => b.from === 'GooglePlayBadge' || b.from === 'AppStoreBadge').length, 2)
 })
-test('single buttons (top bar, class buttons, banner): iPhone and iPad see ONLY the App Store, Android ONLY Google Play, a computer or no script the Home store buttons', () => {
+test('single buttons (top bar, class buttons, banner): iPhone and iPad see ONLY the App Store, Android ONLY Google Play; a computer or no script gets the Home store buttons, and no button on the banner', () => {
   for (const from of [['StoreLink'], ['AndroidBanner']]) {
     assert.deepEqual(visible('ios', from), [APP], `${from} on ios`)
     assert.deepEqual(visible('android', from), [PLAY], `${from} on android`)
-    assert.deepEqual(visible('other', from), ['/#get'], `${from} on a computer`)
-    assert.deepEqual(visible(null, from), ['/#get'], `${from} with no script`)
+    const computer = from[0] === 'AndroidBanner' ? [] : ['/#get']
+    assert.deepEqual(visible('other', from), computer, `${from} on a computer`)
+    assert.deepEqual(visible(null, from), computer, `${from} with no script`)
   }
 })
 test('store badges (Home, Pricing): Apple on iPhone and iPad, Google on Android, both on a computer or with no script', () => {

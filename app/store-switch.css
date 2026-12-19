@@ -28,7 +28,7 @@ html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
   display: none !important;
 }
 
-/* The target of "Get Junoon" on a computer: clear of the sticky top bar. */
+/* The target of the top bar's button on a computer: clear of the sticky top bar. */
 #get {
   scroll-margin-top: 96px;
 }
@@ -112,6 +112,16 @@ html[data-device='ios'] .sw-apple-free {
   html[data-device='ios'] .sw-apple-free {
     gap: 16px;
   }
+}
+
+/* Once the free weeks are for every platform, "2 WEEKS FREE" sits centred on its own
+   line under the row of buttons; a phone has one button, so it stays beside it. */
+.free-row {
+  flex: 0 0 100%;
+  text-align: center;
+}
+html:is([data-device='ios'], [data-device='android']) .free-row {
+  flex: none;
 }
 
 /* ── (2) THE BANNER: look B, the gold band with one slowly drifting line ──── */

@@ -116,8 +116,8 @@ test('the server and the script use the same rule, from the one constant', () =>
 })
 
 // ── The free-weeks switch ─────────────────────────────────────────────────
-test('ANDROID_FREE_WEEKS_LIVE ships false', () => {
-  assert.equal(constant('ANDROID_FREE_WEEKS_LIVE'), 'false')
+test('ANDROID_FREE_WEEKS_LIVE ships true: Arnav confirmed the Android free weeks on 19 Dec 2026', () => {
+  assert.equal(constant('ANDROID_FREE_WEEKS_LIVE'), 'true')
 })
 test('banner, switch false: only an iPhone or iPad reads the second sentence; true: everyone does', () => {
   assert.equal(secondSentenceClass(false), 'sw-ios-only')

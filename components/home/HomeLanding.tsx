@@ -70,13 +70,13 @@ function TopSection() {
         <p className={['fine', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
           <b>{HERO_FINE.lead}</b> <FreeWeeksLine plain={HERO_FINE.free} /> {HERO_FINE.rest}
         </p>
-        {/* LV5-090: id="get" is where "Get Junoon" (the banner, and the top bar on a computer) jumps to; the store buttons follow the visitor's device.
-            "2 WEEKS FREE" is grouped with Apple's badge (beside it on an iPhone or iPad, under it on a computer), so it does not read as a promise about Google Play; an Android phone does not see it while the switch is false. Once the switch is true it goes back after both badges. */}
+        {/* LV5-090: id="get" is where the top bar's button jumps to on a computer; the store buttons follow the visitor's device.
+            "2 WEEKS FREE" is grouped with Apple's badge (beside it on an iPhone or iPad, under it on a computer), so it does not read as a promise about Google Play; an Android phone does not see it while the switch is false. Once the switch is true it is for every platform: on a computer it sits centred on its own line under the row (Arnav, HQ Sat 19 Dec 2026: "needs to be centered"); on a phone it stays beside the one store button. */}
         <div className="ctas" id="get">
           <StoreBadges size="nav" afterApple={ANDROID_FREE_WEEKS_LIVE ? undefined : freeLink} />
-          {ANDROID_FREE_WEEKS_LIVE ? freeLink : null}
           {/* A computer also gets a plain link to the web app; phones keep their one store button. */}
           <WebLink />
+          {ANDROID_FREE_WEEKS_LIVE ? <span className="free-row">{freeLink}</span> : null}
         </div>
       </div>
     </section>

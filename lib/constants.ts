@@ -22,26 +22,25 @@ export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com
 
 /**
  * LV5-090: THE LAST DAY THE "NOW ON ANDROID" BANNER SHOWS (it comes down by
- * itself after it). Year-month-day. Kush's pick: four weeks. 2027-01-14 is a
- * stand-in for approval day plus 28 days (approval expected Thu 17 Dec 2026).
- * WHOEVER MERGES THIS PULL REQUEST UPDATES THIS DATE to merge day plus 28.
+ * itself after it). Year-month-day. Kush's pick: four weeks. Merged Sat 19 Dec
+ * 2026, so 2027-01-16 is that day plus 28.
  * THE RULE (lib/siteScript.ts, one rule for the server and the browser): the
  * banner ends at 10:00 UTC the day after this date, the end of the day in
  * Hawaii, so nowhere in the US does it vanish before this day is over.
  * tests/banner.test.mjs holds the date and the edge hours.
  */
-export const ANDROID_BANNER_LAST_DAY = '2027-01-14'
+export const ANDROID_BANNER_LAST_DAY = '2027-01-16'
 
 /**
  * LV5-090: does an Android phone really get the two free weeks? While FALSE,
  * only iPhone and iPad visitors read the banner's second sentence ("Your first
  * two weeks are free."); everyone else reads the first sentence only (words: lib/banner.ts).
- * Why false: the Google Play free offer is not set up yet (Arnav, answer Q7,
- * Tue 15 Dec 2026). Arnav flips it to true when Play's 14-day offer, the
- * server's Android switch and PAYMENT_ASK_DAY14 are all on. No other Android
+ * True since Sat 19 Dec 2026: Arnav confirmed the two free weeks are on for new
+ * Android members (HQ, "android weeks on"), and the server has had them on
+ * since 12 Dec. Set it back to false if they ever stop. No other Android
  * free-weeks promise may appear on the site unless it reads this constant.
  */
-export const ANDROID_FREE_WEEKS_LIVE = false
+export const ANDROID_FREE_WEEKS_LIVE = true
 
 /**
  * THE LAUNCHING-SOON SWITCH (Kush + Arjav, marketing call, 2 Oct 2026).

@@ -20,7 +20,7 @@ export type LegalDoc = {
 export const termsOfService: LegalDoc = {
   "title": "Terms of Service",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: November 1, 2026",
+  "updated": "Last updated: December 19, 2026",
   "blocks": [
     {
       "type": "h2",
@@ -641,8 +641,16 @@ export const termsOfService: LegalDoc = {
 export const privacyPolicy: LegalDoc = {
   "title": "Privacy Policy",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: December 16, 2026",
+  "updated": "Last updated: December 19, 2026",
   "blocks": [
+    {
+      "type": "h2",
+      "text": "What changed on December 19, 2026"
+    },
+    {
+      "type": "p",
+      "text": "We updated this policy for Junoon on Android and on the web. It now says what Google handles on Android (payments, Sign in with Google and notifications), and how to delete your account on the web. We did not change what we collect on iPhone."
+    },
     {
       "type": "h2",
       "text": "What changed on December 16, 2026"
