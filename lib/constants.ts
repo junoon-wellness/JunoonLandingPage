@@ -35,7 +35,7 @@ export const ANDROID_BANNER_LAST_DAY = '2027-01-14'
 /**
  * LV5-090: does an Android phone really get the two free weeks? While FALSE,
  * only iPhone and iPad visitors read the banner's second sentence ("Your first
- * two weeks are free."); everyone else reads "Now on iPhone and Android." only.
+ * two weeks are free."); everyone else reads the first sentence only (words: lib/banner.ts).
  * Why false: the Google Play free offer is not set up yet (Arnav, answer Q7,
  * Tue 15 Dec 2026). Arnav flips it to true when Play's 14-day offer, the
  * server's Android switch and PAYMENT_ASK_DAY14 are all on. No other Android

@@ -7,8 +7,8 @@ import { bannerEnded } from '@/lib/siteScript'
  * LV5-090: THE "NOW ON ANDROID" BANNER (Kush's pick, look B, Tue 15 Dec 2026):
  * a gold band above the menu on every page, one line drifting slowly across it.
  *
- * Words (for Arjav's okay): "Now on iPhone and Android. Your first two weeks
- * are free." The second sentence shows to iPhone and iPad visitors only while
+ * Words (draft, for Kush's and Arjav's okay, lib/banner.ts): "Now on iPhone,
+ * Android and the web. Your first two weeks are free." The second sentence shows to iPhone and iPad visitors only while
  * ANDROID_FREE_WEEKS_LIVE (lib/constants.ts) is false.
  *
  * How it behaves, all in CSS plus one tiny script (lib/siteScript.ts):

@@ -29,7 +29,7 @@ test('no user agent at all is other (both stores), and nothing throws', () => {
 })
 
 // What the sheet does with those values, read from the real sheet and the real components.
-import { buttons, hiddenFor, rules, url } from './css.mjs'
+import { buttons, hiddenFor, read, rules, url } from './css.mjs'
 
 const APP = url('APP_STORE_URL')
 const PLAY = url('PLAY_STORE_URL')
@@ -69,4 +69,42 @@ test('store badges (Home, Pricing): Apple on iPhone and iPad, Google on Android,
   assert.deepEqual(visible('android', badges), [PLAY])
   assert.deepEqual(visible('other', badges), [APP, PLAY].sort())
   assert.deepEqual(visible(null, badges), [APP, PLAY].sort())
+})
+
+// Sat 19 Dec 2026: the web app's way in. A computer (and a browser with no script) sees
+// "Use it in your browser" beside the two store buttons; phones keep their one store button.
+import { WEB_LINK_WORDS } from '../lib/banner.ts'
+const WEB = read('components/library/ClassBlock.tsx').match(/export const APP_URL = ["']([^"']+)["']/)[1]
+
+test('the web link: one link, opening the web app (the APP_URL the library already uses), words in one constant', () => {
+  assert.equal(WEB, 'https://app.junoonwellness.com')
+  assert.equal(WEB_LINK_WORDS, 'Use it in your browser')
+  assert.equal(buttons().filter(b => b.from === 'WebLink').length, 1)
+  const piece = read('components/site/WebLink.tsx')
+  assert.match(piece, /import \{ APP_URL \} from '@\/components\/library\/ClassBlock'/)
+  assert.match(piece, /\{WEB_LINK_WORDS\}/)
+  assert.doesNotMatch(read('components/site/WebLink.tsx'), /https?:\/\//)
+})
+test('the web link: a computer and a browser with no script see it; an iPhone, an iPad and an Android phone do not', () => {
+  assert.deepEqual(visible('other', ['WebLink']), [WEB])
+  assert.deepEqual(visible(null, ['WebLink']), [WEB])
+  assert.deepEqual(visible('ios', ['WebLink']), [])
+  assert.deepEqual(visible('android', ['WebLink']), [])
+})
+test('the web link, through the real head script: each device ends up with the right set of links on Home', () => {
+  const home = read('components/home/HomeLanding.tsx')
+  assert.match(home, /<WebLink \/>/)
+  const seen = ua => {
+    const d = loadPage(ua).attrs['data-device']
+    return { d, web: !hiddenFor(d, ['sw-all']) }
+  }
+  assert.deepEqual(seen({ ua: UA.mac, maxTouchPoints: 0 }), { d: 'other', web: true })
+  assert.deepEqual(seen({ ua: UA.windows, maxTouchPoints: 0 }), { d: 'other', web: true })
+  assert.deepEqual(seen({ ua: UA.iphone, maxTouchPoints: 5 }), { d: 'ios', web: false })
+  assert.deepEqual(seen({ ua: UA.ipadSaysMac, maxTouchPoints: 5 }), { d: 'ios', web: false })
+  assert.deepEqual(seen({ ua: UA.android, maxTouchPoints: 5 }), { d: 'android', web: false })
+})
+test('the web link has no free-weeks words and the Pricing card does not carry it', () => {
+  assert.doesNotMatch(read('components/site/WebLink.tsx').replace(/\/\*[\s\S]*?\*\//g, '') + WEB_LINK_WORDS, /free|weeks|month/i)
+  assert.doesNotMatch(read('components/pricing/PricingCard.tsx'), /WebLink/)
 })

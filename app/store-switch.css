@@ -60,6 +60,37 @@ html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
   flex-wrap: wrap;
 }
 
+/* "Use it in your browser" (components/site/WebLink.tsx): a plain outlined pill the
+   height of the store badges, beside them. Shown to a computer only (.sw-all). */
+.web-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 22px;
+  border: 1.5px solid currentColor;
+  border-radius: 99px;
+  color: inherit;
+  font-family: var(--font-sans), 'DM Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.2s var(--s-ease);
+}
+.web-link:hover {
+  transform: translateY(-1px);
+}
+.web-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .web-link:hover {
+    transform: none;
+  }
+}
+
 /* Home's "2 WEEKS FREE" belongs to Apple's badge alone: beside it on an iPhone or
    iPad, UNDER it on a computer (and with no script), so it never sits between the
    two badges as a promise about Google Play. */
@@ -136,6 +167,10 @@ html[data-device='ios'] .ab-run {
 .ab-item {
   display: inline-flex;
   align-items: center;
+}
+/* A flex box drops the space between its two sentences, so the drifting copy gives it back. */
+.ab-item > span + span {
+  margin-left: 0.28em;
 }
 .ab-lot {
   flex: none;

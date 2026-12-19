@@ -75,6 +75,11 @@ export function buttons() {
     out.push({ from: 'AndroidBanner', classes: [m[2]], href: resolve(m[1]) })
   for (const m of banner.matchAll(/<Link href="([^"]+)" className="ab-go (sw-\w+)"/g))
     out.push({ from: 'AndroidBanner', classes: [m[2]], href: m[1] })
+  // the web link (a computer only): its href is the APP_URL constant that the library's class block exports
+  const web = read('components/site/WebLink.tsx')
+  const webClass = web.match(/<a href=\{APP_URL\} className="[^"]*?(sw-\w+)"/)?.[1]
+  const appUrl = read('components/library/ClassBlock.tsx').match(/export const APP_URL = ["']([^"']+)["']/)?.[1]
+  if (webClass) out.push({ from: 'WebLink', classes: [webClass], href: appUrl })
   // the two badges
   const google = read('components/site/GooglePlayBadge.tsx')
   const apple = read('components/waitlist/AppStoreBadge.tsx')

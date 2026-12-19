@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import AndroidSection from '@/components/home/AndroidSection'
 import StoreBadges from '@/components/site/StoreBadges'
+import WebLink from '@/components/site/WebLink'
 import { ANDROID_FREE_WEEKS_LIVE } from '@/lib/constants'
 import { freeLineClass } from '@/lib/banner'
 import HeroThread from '@/components/home/HeroThread'
@@ -74,6 +75,8 @@ function TopSection() {
         <div className="ctas" id="get">
           <StoreBadges size="nav" afterApple={ANDROID_FREE_WEEKS_LIVE ? undefined : freeLink} />
           {ANDROID_FREE_WEEKS_LIVE ? freeLink : null}
+          {/* A computer also gets a plain link to the web app; phones keep their one store button. */}
+          <WebLink />
         </div>
       </div>
     </section>

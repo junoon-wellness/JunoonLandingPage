@@ -2,14 +2,16 @@
  * LV5-090: the banner's words, and who reads which of them. No imports, so
  * tests/*.test.mjs can load this file as it is.
  *
- * "Now on iPhone and Android. Your first two weeks are free." (for Arjav's okay)
+ * "Now on iPhone, Android and the web. Your first two weeks are free." (draft
+ * words, for Kush's and Arjav's okay; Sat 19 Dec 2026: the web app is added.
+ * A word change is one line, below.)
  * The second sentence is only true for an Android phone once Google Play's
  * free offer is set up (ANDROID_FREE_WEEKS_LIVE in lib/constants.ts). Until
  * then only iPhone and iPad visitors read it; the page carries the sentence
  * with the class below, and app/store-switch.css hides that class from every
  * visitor whose device is not iOS.
  */
-export const BANNER_SENTENCE_ONE = 'Now on iPhone and Android.'
+export const BANNER_SENTENCE_ONE = 'Now on iPhone, Android and the web.'
 export const BANNER_SENTENCE_TWO = 'Your first two weeks are free.'
 
 export type Device = 'ios' | 'android' | 'other'
@@ -43,3 +45,11 @@ export function bannerLine(freeWeeksLive: boolean, device: Device): string {
   const hidden = secondSentenceClass(freeWeeksLive) === 'sw-ios-only' && device !== 'ios'
   return hidden ? BANNER_SENTENCE_ONE : `${BANNER_SENTENCE_ONE} ${BANNER_SENTENCE_TWO}`
 }
+
+/**
+ * The plain link a COMPUTER sees beside the two store buttons on Home (and only
+ * a computer: components/site/WebLink.tsx). It opens the web app (APP_URL, in
+ * components/library/ClassBlock.tsx). Draft words, for Kush's okay. It makes no
+ * free-weeks promise.
+ */
+export const WEB_LINK_WORDS = 'Use it in your browser'
