@@ -78,7 +78,7 @@ import { WEB_LINK_WORDS } from '../lib/banner.ts'
 const WEB = read('components/library/ClassBlock.tsx').match(/export const APP_URL = ["']([^"']+)["']/)[1]
 
 test('the web link: one link, opening the web app (the APP_URL the library already uses), words in one constant', () => {
-  assert.equal(WEB, 'https://app.junoonwellness.com')
+  assert.equal(WEB, 'https://app.junoonwellness.com/web/join')
   assert.equal(WEB_LINK_WORDS, 'Use it in your browser')
   assert.equal(buttons().filter(b => b.from === 'WebLink').length, 1)
   const piece = read('components/site/WebLink.tsx')
