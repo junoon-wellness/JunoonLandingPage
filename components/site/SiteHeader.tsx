@@ -1,7 +1,7 @@
 import Link from 'next/link'
-import { APP_STORE_URL } from '@/lib/constants'
 import { NAV_CTA, NAV_LOGIN, NAV_LOGIN_URL } from '@/lib/landing-copy'
 import ScrollState from '@/components/site/ScrollState'
+import StoreLink from '@/components/site/StoreLink'
 
 /**
  * THE ONE TOP BAR for every page (rework of Mon 9 Nov 2026: "redo the other
@@ -44,9 +44,8 @@ export default function SiteHeader({ current }: { current?: '/' | '/pricing' | '
           ))}
         </nav>
         <div className="nav-end">
-          <a href={APP_STORE_URL} className="cta">
-            {NAV_CTA}
-          </a>
+          {/* LV5-090: the visitor's own store: App Store on iPhone and iPad, Google Play on Android, the Home page's two store buttons on a computer. */}
+          <StoreLink className="cta">{NAV_CTA}</StoreLink>
           <a href={NAV_LOGIN_URL} className="cta-login">
             {NAV_LOGIN}
           </a>
