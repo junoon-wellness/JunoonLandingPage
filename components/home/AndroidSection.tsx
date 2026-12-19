@@ -8,13 +8,13 @@ import GooglePlayBadge from '@/components/site/GooglePlayBadge'
  * Everyone sees it, Google's button included (an iPhone visitor too: this card
  * is news, so its button is not switched by device like the store buttons are).
  *
- * THE TWO PICTURES ARE STAND-INS: code-drawn samples from the Android app's
- * screenshots folder (android/v1, 048335d8c). To swap them for real captures
+ * THE TWO PICTURES ARE REAL CAPTURES from Kush's phone, Google Play build, Sat 19 Dec 2026
+ * (Home and the class player; status bar trimmed). Before: code-drawn stand-ins (android/v1, 048335d8c). To swap them for real captures
  * of the approved build, replace these two files with the same file names,
  * 822 x 1782 PNG, dark, a phone's full screen, no frame, no status bar. No code
  * changes:
  *   public/landing/android-screen-home.png   (the Home screen, the day's plan)
- *   public/landing/android-screen-plan.png   (the coach's first-week reveal)
+ *   public/landing/android-screen-plan.png   (the class player; file name kept)
  *
  * Words for Arjav's okay: heading and one line, below. Styles: app/store-switch.css.
  */
@@ -43,7 +43,7 @@ export default function AndroidSection() {
           />
           <Image
             src="/landing/android-screen-plan.png"
-            alt="The Junoon Android app's first-week plan, built around what you told your Acharya"
+            alt="The Junoon Android app's class player: the class video, the parts still to come, and your Acharya's voice"
             width={822}
             height={1782}
             sizes="236px"
