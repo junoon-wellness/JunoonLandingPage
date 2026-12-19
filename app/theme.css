@@ -214,7 +214,25 @@ html[data-scrolled] .jh .nav {
   filter: brightness(1.06);
   box-shadow: 0 10px 24px -10px var(--s-accent);
 }
+/* "Log in": a quiet text link beside the button, so the button stays the main action */
+.jh .nav-login {
+  padding: 6px 2px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--s-ink2);
+  transition: color 0.25s var(--s-ease);
+}
+.jh .nav-login:hover {
+  color: var(--s-ink);
+}
+/* with the link beside it, the button must not wrap on narrow tablets (761 to 880px) */
+.jh .cta,
+.jh .nav-login {
+  white-space: nowrap;
+}
 .jh .cta:focus-visible,
+.jh .nav-login:focus-visible,
 .jh .links a:focus-visible {
   outline: 2px solid var(--s-glow);
   outline-offset: 3px;
@@ -233,7 +251,8 @@ html[data-scrolled] .jh .nav {
     grid-template-columns: 1fr auto;
     padding: 12px 0;
   }
-  .jh .links {
+  .jh .links,
+  .jh .nav-login {
     display: none;
   }
   .jh .cta {
