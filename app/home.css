@@ -390,14 +390,16 @@ html:has(.jh) body::-webkit-scrollbar {
   }
 }
 .jh .h4-offer {
-  /* Arnav, 13 Nov: the founding line (about 135 characters at 14px, roughly
-     980px) sits on one line from 1280px up. 1100px is under the 1232px the
+  /* Arnav, 13 Nov: the founding line (about 90 characters at 17px, roughly
+     790px) sits on one line from 1280px up. 1100px is under the 1232px the
      section has at 1280. Phones are held by the parent's width, so it wraps. */
   max-width: 1100px;
   margin: 18px auto 0;
   text-align: center;
 }
 .jh .h4-offer .fine {
+  /* Arnav, HQ Sat 19 Dec 2026: "make this text slightly bigger" (it was 14px). */
+  font-size: 17px;
   margin: 0;
 }
 .jh .h4-offer .ctas {
@@ -1097,6 +1099,10 @@ html:has(.jh) body::-webkit-scrollbar {
   }
   .jh .h4-head .lede {
     font-size: 16px;
+  }
+  .jh .h4-offer .fine {
+    font-size: 16px;
+    text-wrap: balance;
   }
   .jh .h4-offer .ctas {
     gap: 16px;

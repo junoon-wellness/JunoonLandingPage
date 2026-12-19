@@ -13,6 +13,36 @@ export const TOTAL_SPOTS = 100
 export const APP_STORE_URL = 'https://apps.apple.com/us/app/junoon-wellness/id6781123809'
 
 /**
+ * LV5-090: where the Google Play button goes. Checked against the Android app's
+ * own applicationId (com.junoonwellness.android, Junoon-Android/app/build.gradle.kts
+ * on android/v1, Tue 15 Dec 2026). Open it once on approval day: the page only
+ * exists when Google approves the app.
+ */
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.junoonwellness.android'
+
+/**
+ * LV5-090: THE LAST DAY THE "NOW ON ANDROID" BANNER SHOWS (it comes down by
+ * itself after it). Year-month-day. Kush's pick: four weeks. Merged Sat 19 Dec
+ * 2026, so 2027-01-16 is that day plus 28.
+ * THE RULE (lib/siteScript.ts, one rule for the server and the browser): the
+ * banner ends at 10:00 UTC the day after this date, the end of the day in
+ * Hawaii, so nowhere in the US does it vanish before this day is over.
+ * tests/banner.test.mjs holds the date and the edge hours.
+ */
+export const ANDROID_BANNER_LAST_DAY = '2027-01-16'
+
+/**
+ * LV5-090: does an Android phone really get the two free weeks? While FALSE,
+ * only iPhone and iPad visitors read the banner's second sentence ("First two
+ * weeks FREE."); everyone else reads the first sentence only (words: lib/banner.ts).
+ * True since Sat 19 Dec 2026: Arnav confirmed the two free weeks are on for new
+ * Android members (HQ, "android weeks on"), and the server has had them on
+ * since 12 Dec. Set it back to false if they ever stop. No other Android
+ * free-weeks promise may appear on the site unless it reads this constant.
+ */
+export const ANDROID_FREE_WEEKS_LIVE = true
+
+/**
  * THE LAUNCHING-SOON SWITCH (Kush + Arjav, marketing call, 2 Oct 2026).
  * While the app is in its test week (from Fri 9 Oct, for a week or two),
  * every "Download on the App Store" badge on the site (nav bar, phone menu,

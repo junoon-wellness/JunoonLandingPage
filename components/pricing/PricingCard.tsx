@@ -1,5 +1,7 @@
-import AppStoreBadge from '@/components/waitlist/AppStoreBadge'
+import StoreBadges from '@/components/site/StoreBadges'
+import { freeLineClass } from '@/lib/banner'
 import {
+  ANDROID_FREE_WEEKS_LIVE,
   APP_STORE_URL,
   EARLY_ACCESS_LABEL,
   LAUNCHING_SOON,
@@ -7,6 +9,7 @@ import {
 } from '@/lib/constants'
 import CheckMark from './CheckMark'
 import FeatureIcon, { type FeatureIconName } from './FeatureIcon'
+import FreeWeeksLine from '@/components/site/FreeWeeksLine'
 
 /**
  * THE PLAN CARD.
@@ -63,7 +66,10 @@ export default function PricingCard() {
         */}
         {/* LV5-032 (Kush: "make it much more obvious that the first month is
             free", two weeks since 15 Dec 2026): it leads the card, above the price. */}
-        <p className="pr-free-line">Your first two weeks are free.</p>
+        {/* LV5-090: not shown to an Android phone while ANDROID_FREE_WEEKS_LIVE is false (lib/banner.ts freeLineClass). */}
+        <p className={['pr-free-line', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
+          <FreeWeeksLine plain="Your first two weeks are free." />
+        </p>
 
         {/* JV3-307: the pill labels the PRICE, not the free month (the free
             month is for everyone; the founding price runs till 31 December 2026). Desktop
@@ -104,7 +110,10 @@ export default function PricingCard() {
           {/* SC2: was size="lg" (64px min-height, 200px min-width). The
               ticket's stated fallback for fitting the card in 800px, and it
               was needed - 14px back. */}
-          <AppStoreBadge size="nav" />
+          {/* Side by side, not stacked (Arnav, HQ Sat 19 Dec 2026, msg ff2d044a). */}
+          <div className="pr-stores">
+            <StoreBadges size="nav" />
+          </div>
           {/* THE LAUNCHING-SOON SWITCH (lib/constants.ts): off = the original two lines. */}
           <span className="pr-cta-sub">
             {LAUNCHING_SOON
@@ -114,7 +123,7 @@ export default function PricingCard() {
           <span className="pr-cta-fine">
             {LAUNCHING_SOON
               ? 'Cancel anytime in the App Store, once we launch.'
-              : 'Cancel anytime in the App Store.'}
+              : 'Cancel anytime in the App Store or Google Play.'}
           </span>
           {LAUNCHING_SOON && (
             <a href={APP_STORE_URL} className="v2-link v2-earlyaccess-link">

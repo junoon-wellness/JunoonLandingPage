@@ -10,7 +10,12 @@ import {
   type LibraryVideo,
 } from "@/lib/videos";
 
-export const APP_URL = "https://app.junoonwellness.com";
+/**
+ * The web app's front door. Not the bare address: that still shows the old beta page (Arnav, HQ Sat 19 Dec
+ * 2026: "use it in your browser takes you to wrong page"). A new visitor joins, logs in or browses here; a
+ * signed-in member is sent straight to the app.
+ */
+export const APP_URL = "https://app.junoonwellness.com/web/join";
 
 /**
  * One class (moved from the Videos tab to its own page, /library/videos/<slug>), laid out after Glo's class page (Arnav, Sun 22

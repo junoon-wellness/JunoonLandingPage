@@ -63,7 +63,8 @@ export const HERO_MAP = {
 export const HERO_FINE = {
   lead: 'Founding members:',
   // Arnav, 5:36 PM Sat 14 Nov: the short form on the first screen; the full line stays below.
-  rest: 'First two weeks are free. Join by 31 December 2026 and pay $4.99 a month.',
+  free: 'First two weeks are free.',
+  rest: 'Join by 31 December 2026 and pay $4.99 a month.',
 }
 
 /** The eight features around the drawn phone: four left, four right. */
@@ -288,48 +289,8 @@ export const PRICING = {
   ],
 }
 
-/* ── Section 10: questions ───────────────────────────────────────────────── */
-
-export const FAQ_COPY = {
-  eyebrow: 'Questions',
-  heading: 'Questions people ask:',
-  items: [
-    {
-      q: 'What is Junoon?',
-      a: "Junoon is a yoga, breathwork and meditation app rooted in India's eight limbs, with a coach that fits your practice to your real day.",
-    },
-    {
-      q: 'Do I need to know yoga already?',
-      a: 'No. Your first two weeks are for your coach to get to know you, and every level is welcome.',
-    },
-    {
-      q: 'How does the coach work?',
-      a: 'You tell it about your day, your body and your goals. It builds each session around the time and energy you have, and learns from what you finish and how it felt.',
-    },
-    {
-      q: 'Is this medical advice?',
-      a: 'No. Junoon offers wellness guidance, not medical advice. You must be 18 or older to use Junoon.',
-    },
-    {
-      q: 'What does it cost?',
-      a: "Your first two weeks are free, for everyone. After that, it's $8.99 per month. If you join by 31 December 2026, it's $4.99 per month instead, for life.",
-    },
-    // The next three answers are agent drafts from the editable mock-up,
-    // not yet confirmed by Arjav (marked DRAFT there). Listed as assumed.
-    {
-      q: 'Which phones does it work on?',
-      a: 'Junoon works on iPhone, and you can get it on the App Store. Android is coming.',
-    },
-    {
-      q: 'How do I cancel?',
-      a: 'You can cancel any time in your iPhone settings. Open Settings, tap your name, then Subscriptions, choose Junoon and tap Cancel Subscription. You keep access until the end of the period you have paid for.',
-    },
-    {
-      q: 'What happens to my information?',
-      a: 'We keep what you give us so Junoon can fit your day: your name, email, the answers you give when you set up, your chats with your coach and your practice. Apple Health is used only if you connect it, and your health information is never used for ads. We do not sell your personal information for money. We measure which of our ads bring people to the app only if you tap Allow when it asks, and that never includes your health data. You can see and delete what your coach remembers, and delete your account any time: Settings, then Delete account at the bottom.',
-    },
-  ],
-}
+/* Section 10 (questions) was deleted by LV5-090: nothing displayed it, and its
+   answers named only the iPhone and the App Store ("Android is coming"). */
 
 /* ── Section 11 and 12: download, footer ─────────────────────────────────── */
 
@@ -345,6 +306,8 @@ export const FOOTER_LEGAL_LINES = [
   '© 2026 Junoon Wellness LLC',
   'Junoon offers wellness guidance, not medical advice.',
   'You must be 18 or older to use Junoon.',
+  // LV5-090 (W13): the two stores' names. UNSOURCED: check the exact wording each store asks for beside its badge.
+  'App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC.',
 ] as const
 
 /** One-line form, unchanged, for the waitlist footer. */

@@ -1,5 +1,8 @@
-import Link from 'next/link'
-import AppStoreBadge from '@/components/waitlist/AppStoreBadge'
+import AndroidSection from '@/components/home/AndroidSection'
+import StoreBadges from '@/components/site/StoreBadges'
+import WebLink from '@/components/site/WebLink'
+import { ANDROID_FREE_WEEKS_LIVE } from '@/lib/constants'
+import { freeLineClass } from '@/lib/banner'
 import HeroThread from '@/components/home/HeroThread'
 import IPhoneFrame from '@/components/home/IPhoneFrame'
 import SiteFooter from '@/components/site/SiteFooter'
@@ -18,6 +21,7 @@ import {
   LEARN,
   LEARN_ARTICLE_SLIDE,
 } from '@/lib/landing-copy'
+import FreeWeeksLine from '@/components/site/FreeWeeksLine'
 
 /**
  * THE HOME PAGE, built to match the approved mock-up (Kush, Mon 9 Nov 2026):
@@ -56,14 +60,16 @@ function TopSection() {
           The round 1 map (IndiaMiniature) and gallery (HeroGallery) stay on disk. */}
       <HeroThread />
       <div className="h4-offer">
-        <p className="fine">
-          <b>{HERO_FINE.lead}</b> {HERO_FINE.rest}
+        {/* LV5-090: this line (free weeks, the $4.99 founding price) is for iPhone, iPad and computer visitors only while ANDROID_FREE_WEEKS_LIVE is false. */}
+        <p className={['fine', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
+          <b>{HERO_FINE.lead}</b> <FreeWeeksLine plain={HERO_FINE.free} /> {HERO_FINE.rest}
         </p>
-        <div className="ctas">
-          <AppStoreBadge size="nav" />
-          <Link href="/pricing" className="textlink">
-            2 WEEKS FREE
-          </Link>
+        {/* LV5-090: id="get" is where the top bar's button jumps to on a computer; the store buttons follow the visitor's device.
+            The "2 WEEKS FREE" link that stood here is gone (Arnav, HQ Sat 19 Dec 2026, msg 61612618); the line above says it. */}
+        <div className="ctas" id="get">
+          <StoreBadges size="nav" />
+          {/* A computer also gets a plain link to the web app; phones keep their one store button. */}
+          <WebLink />
         </div>
       </div>
     </section>
@@ -146,6 +152,8 @@ export default function HomeLanding() {
       <SiteHeader current="/" />
       <main>
         <TopSection />
+        {/* LV5-090 (Kush's pick, look A, Tue 15 Dec 2026): the Android card, right under the first screen. */}
+        <AndroidSection />
         {/* Round 4, structure A (Kush's pick, 7:36 PM Fri 13 Nov) */}
         <InsideSection />
         {/* Arjav, Sun 15 Nov: the Samadhi Score section sits below Inside the app. */}

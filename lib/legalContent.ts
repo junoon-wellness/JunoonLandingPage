@@ -20,7 +20,7 @@ export type LegalDoc = {
 export const termsOfService: LegalDoc = {
   "title": "Terms of Service",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: November 1, 2026",
+  "updated": "Last updated: December 19, 2026",
   "blocks": [
     {
       "type": "h2",
@@ -36,7 +36,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Apple Acknowledgement: You acknowledge that these Terms are between you and Junoon only, and not with Apple, Inc. (\"Apple\"). Apple is not responsible for the App or its content. Apple has no obligation whatsoever to furnish any maintenance and support services with respect to the App."
+      "text": "App Store Acknowledgement: You acknowledge that these Terms are between you and Junoon only, and not with Apple, Inc. (\"Apple\") or Google LLC (\"Google\"). Neither Apple nor Google is responsible for the App or its content. Neither has any obligation whatsoever to furnish any maintenance and support services with respect to the App."
     },
     {
       "type": "h2",
@@ -74,7 +74,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Certain features of the App require you to create an account. You may register using an email address and password, Sign in with Apple, or, where available, Sign in with Google. When creating an account, you agree to provide accurate, current, and complete information and to keep that information updated."
+      "text": "Certain features of the App require you to create an account. You may register using an email address and password, or, where available, Sign in with Apple or Sign in with Google. When creating an account, you agree to provide accurate, current, and complete information and to keep that information updated."
     },
     {
       "type": "h3",
@@ -110,7 +110,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "You may delete your account at any time via Settings > Account > Delete Account in the App. See our Privacy Policy (Section 10) for details on data deletion."
+      "text": "You may delete your account at any time in the App: on iPhone, via Settings > Account > Delete Account; on Android, via Settings > Delete account; on the web, via Account > Delete account. See our Privacy Policy (Section 10) for details on data deletion."
     },
     {
       "type": "h2",
@@ -134,11 +134,11 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "h3",
-      "text": "4.3 In-App Purchases via Apple"
+      "text": "4.3 In-App Purchases"
     },
     {
       "type": "p",
-      "text": "All purchases of premium subscriptions are processed through Apple's App Store using Apple's in-app purchase system (StoreKit). By making a purchase, you also agree to Apple's Media Services Terms and Conditions."
+      "text": "All purchases of premium subscriptions are processed through the app store you used: Apple's App Store, using Apple's in-app purchase system (StoreKit), or Google Play, using Google Play's billing system. By making a purchase, you also agree to that app store's terms (Apple's Media Services Terms and Conditions or the Google Play Terms of Service)."
     },
     {
       "type": "p",
@@ -147,11 +147,11 @@ export const termsOfService: LegalDoc = {
     {
       "type": "ul",
       "items": [
-        "Payment will be charged to your Apple ID account at confirmation of purchase",
+        "Payment will be charged to your Apple ID account or, if you subscribe through Google Play, your Google account at confirmation of purchase",
         "Subscriptions automatically renew unless auto-renewal is turned off at least 24 hours before the end of the current subscription period",
-        "Your Apple ID account will be charged for renewal within 24 hours prior to the end of the current period at the then-current subscription rate",
-        "You may manage and cancel your subscription at any time through your Apple ID account settings (iOS Settings > [Your Name] > Subscriptions)",
-        "No cancellation of the current subscription is allowed during an active subscription period; you will retain access until the end of that period"
+        "Your Apple ID account will be charged for renewal within 24 hours prior to the end of the current period at the then-current subscription rate; if you subscribed through Google Play, your Google account will be charged for renewal at the then-current subscription rate",
+        "You may manage and cancel your subscription at any time through your Apple ID account settings (iOS Settings > [Your Name] > Subscriptions) or, if you subscribed through Google Play, in Google Play > Subscriptions",
+        "If you cancel, your subscription will not renew, and you will retain access until the end of the period you paid for"
       ]
     },
     {
@@ -160,7 +160,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Where a free trial is offered, it begins on the date of subscription and ends at the expiration of the stated trial period. At the end of the free trial, you will automatically be charged the applicable subscription fee unless you cancel before the trial period ends."
+      "text": "Your first two weeks are free. Junoon gives them to you itself; they are not an app store free trial, and you will not be charged when they end unless you subscribe. Where an app store free trial is offered, it begins on the date of subscription and ends at the expiration of the stated trial period. At the end of that free trial, you will automatically be charged the applicable subscription fee unless you cancel before the trial period ends."
     },
     {
       "type": "h3",
@@ -168,7 +168,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "All refunds are processed by Apple in accordance with Apple's refund policy. Junoon does not process refunds directly. To request a refund, visit reportaproblem.apple.com."
+      "text": "All refunds are processed by the app store you used (Apple's App Store or Google Play) in accordance with that app store's refund policy. Junoon does not process refunds directly. To request a refund from Apple, visit reportaproblem.apple.com. To request a refund for a Google Play purchase, ask through Google Play."
     },
     {
       "type": "h3",
@@ -176,7 +176,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "We reserve the right to change subscription pricing at any time. Price changes will be notified to you in advance through the App and/or via email. Your continued subscription after a price change constitutes acceptance of the new price."
+      "text": "We reserve the right to change subscription pricing at any time. Price changes will be notified to you in advance through the App and/or via email. Your continued subscription after a price change constitutes acceptance of the new price. Any rules of the app store you used on price changes also apply."
     },
     {
       "type": "h3",
@@ -184,7 +184,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "If you have previously purchased a subscription and need to restore it on a new device, use the \"Restore Purchases\" function in the App. This connects to Apple's App Store and restores any active subscriptions associated with your Apple ID."
+      "text": "If you have previously purchased a subscription and need to restore it on a new device, use the \"Restore Purchases\" function in the App. This connects to the app store you used and restores any active subscriptions associated with your Apple ID or Google account."
     },
     {
       "type": "h2",
@@ -196,7 +196,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Subject to your compliance with these Terms, Junoon grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable licence to download, install, and use the App on any Apple-branded device that you own or control, solely for your personal, non-commercial use, as permitted by the Usage Rules set forth in Apple's Media Services Terms and Conditions."
+      "text": "Subject to your compliance with these Terms, Junoon grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable licence to download, install, and use the App on any Apple-branded or Android device that you own or control, or in a web browser, solely for your personal, non-commercial use, as permitted by the rules of the app store you used (for Apple, the Usage Rules set forth in Apple's Media Services Terms and Conditions; for Google Play, the Google Play Terms of Service)."
     },
     {
       "type": "h3",
@@ -223,7 +223,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "The licence granted under Section 5.1 is further limited to use on Apple devices owned or controlled by you and as permitted by the Usage Rules set forth in the Apple Media Services Terms and Conditions."
+      "text": "The licence granted under Section 5.1 is further limited to use on devices owned or controlled by you and as permitted by the rules of the app store you used, as described in Section 5.1."
     },
     {
       "type": "h2",
@@ -359,7 +359,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Your use of the App is also governed by our Privacy Policy, which is incorporated into these Terms by reference. You consent to the collection and use of your information as described in our Privacy Policy, including the optional use of Apple Health data to personalise your coaching experience."
+      "text": "Your use of the App is also governed by our Privacy Policy, which is incorporated into these Terms by reference. You consent to the collection and use of your information as described in our Privacy Policy, including the optional use of Apple Health or Health Connect data to personalise your coaching experience."
     },
     {
       "type": "h2",
@@ -377,7 +377,7 @@ export const termsOfService: LegalDoc = {
         "Use automated scripts, bots, or scrapers to access or interact with the App",
         "Interfere with or disrupt the integrity or performance of the App",
         "Attempt to impersonate another user or gain access to another user's account",
-        "Use the App in any way that violates these Terms, our Privacy Policy, or Apple's App Store guidelines"
+        "Use the App in any way that violates these Terms, our Privacy Policy, or the rules of the app store you used"
       ]
     },
     {
@@ -386,7 +386,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "The App integrates with or links to third-party services including Apple HealthKit, Apple's App Store payment systems, and Anthropic's AI infrastructure. These third-party services are governed by their own terms and privacy policies, and Junoon is not responsible for the practices of third-party services."
+      "text": "The App integrates with or links to third-party services including Apple HealthKit, Health Connect, the payment systems of Apple's App Store and Google Play, and Anthropic's AI infrastructure. These third-party services are governed by their own terms and privacy policies, and Junoon is not responsible for the practices of third-party services."
     },
     {
       "type": "p",
@@ -440,7 +440,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Apple's Liability: Apple has no warranty obligation whatsoever with respect to the App, and any other claims, losses, liabilities, damages, costs, or expenses attributable to any failure to conform to any warranty are Junoon's responsibility alone."
+      "text": "App Store Liability: Neither Apple nor Google has any warranty obligation whatsoever with respect to the App, and any other claims, losses, liabilities, damages, costs, or expenses attributable to any failure to conform to any warranty are Junoon's responsibility alone."
     },
     {
       "type": "h2",
@@ -465,7 +465,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "The following terms apply specifically to your use of the App on Apple devices, as required by Apple's App Store guidelines:"
+      "text": "The following terms apply specifically, and only, to your use of the App on Apple devices, as required by Apple's App Store guidelines:"
     },
     {
       "type": "p",
@@ -633,7 +633,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "For App Store-related issues or claims: admin@junoonwellness.com"
+      "text": "For issues or claims related to the App Store or Google Play: admin@junoonwellness.com"
     }
   ]
 };
@@ -641,8 +641,16 @@ export const termsOfService: LegalDoc = {
 export const privacyPolicy: LegalDoc = {
   "title": "Privacy Policy",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: December 16, 2026",
+  "updated": "Last updated: December 19, 2026",
   "blocks": [
+    {
+      "type": "h2",
+      "text": "What changed on December 19, 2026"
+    },
+    {
+      "type": "p",
+      "text": "We updated this policy for Junoon on Android and on the web. It now says what Google handles on Android (payments, Sign in with Google and notifications), and how to delete your account on the web. We did not change what we collect on iPhone."
+    },
     {
       "type": "h2",
       "text": "What changed on December 16, 2026"
@@ -818,7 +826,7 @@ export const privacyPolicy: LegalDoc = {
     {
       "type": "ul",
       "items": [
-        "Your plan, whether it is active, and Apple's transaction numbers. Payments are handled by Apple, not by us."
+        "Your plan, whether it is active, and the app store's transaction numbers or purchase reference. Payments are handled by the app store you used (Apple's App Store or Google Play), not by us."
       ]
     },
     {
@@ -1061,7 +1069,7 @@ export const privacyPolicy: LegalDoc = {
           "Performance of contract"
         ],
         [
-          "Processing subscription payments through Apple's App Store",
+          "Processing subscription payments through Apple's App Store or Google Play",
           "Performance of contract"
         ],
         [
@@ -1147,6 +1155,10 @@ export const privacyPolicy: LegalDoc = {
     {
       "type": "p",
       "text": "Apple, Inc.: If you use Sign in with Apple or make purchases through the App Store, Apple processes your identity and payment information pursuant to Apple's own Privacy Policy."
+    },
+    {
+      "type": "p",
+      "text": "Google LLC: If you use Sign in with Google or make purchases through Google Play, Google processes your identity and payment information pursuant to Google's own Privacy Policy. When you buy through Google Play, we give Google a random ID for your Junoon account so that the purchase can be matched to you. On Android, we also use Google's Firebase Cloud Messaging to deliver notifications; the App gets a notification token from Google when it opens."
     },
     {
       "type": "p",
@@ -1326,16 +1338,17 @@ export const privacyPolicy: LegalDoc = {
       "items": [
         "On iPhone: Settings > Account > Delete Account",
         "On Android: Settings > Delete account, at the bottom",
+        "On the web: Account > Delete account",
         "Without the app: email admin@junoonwellness.com from the address on your account, with the subject Delete my account."
       ]
     },
     {
       "type": "p",
-      "text": "When you delete your account we delete your profile, your coach conversation, what the coach remembers, your reflection notes and reflection conversations, your Apple Health or Health Connect summaries and your practice activity. A few technical records are kept without your name or email (for example, video playback attempts, subscription attempts, Apple's subscription notices, a bare record of a paid subscription (see the next paragraph), coach usage counts, moments when the coach had no suitable practice to suggest, practice milestones and one-time internal safety copies of scores and saved items). Some of these still carry a random internal ID or Apple's purchase reference, and we no longer hold an account that ID belongs to."
+      "text": "When you delete your account we delete your profile, your coach conversation, what the coach remembers, your reflection notes and reflection conversations, your Apple Health or Health Connect summaries and your practice activity. A few technical records are kept without your name or email (for example, video playback attempts, subscription attempts, the app store's subscription notices, a bare record of a paid subscription (see the next paragraph), coach usage counts, moments when the coach had no suitable practice to suggest, practice milestones and one-time internal safety copies of scores and saved items). Some of these still carry a random internal ID or the app store's purchase reference, and we no longer hold an account that ID belongs to."
     },
     {
       "type": "p",
-      "text": "If you had a paid subscription, we keep a bare record of it after you delete your account: the plan, Apple's purchase reference, whether it was a test or live purchase, the start and end dates, and its status. It is marked \"account deleted\" and holds no name, email or account ID. We keep it so our subscription numbers stay correct and so Apple's later notices about that purchase, such as a renewal or an end date, can be recorded. Apple can still connect its purchase reference to your Apple ID, and if you later create a new Junoon account with the same Apple ID, we may match that record to your new account. Deleting your account does not cancel your subscription with Apple; you cancel that in your Apple ID settings."
+      "text": "If you had a paid subscription, we keep a bare record of it after you delete your account: the plan, the app store's purchase reference, whether it was a test or live purchase, the start and end dates, and its status. It is marked \"account deleted\" and holds no name, email or account ID. We keep it so our subscription numbers stay correct and so the app store's later notices about that purchase, such as a renewal or an end date, can be recorded. The app store can still connect its purchase reference to your Apple ID or Google account, and if you later create a new Junoon account with the same Apple ID, we may match that record to your new account. Deleting your account does not cancel your subscription; you cancel that in your Apple ID settings or, if you subscribed through Google Play, in Google Play > Subscriptions."
     },
     {
       "type": "p",
