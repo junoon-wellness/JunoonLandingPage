@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { APP_STORE_URL } from '@/lib/constants'
-import { NAV_CTA } from '@/lib/landing-copy'
+import { NAV_CTA, NAV_LOGIN, NAV_LOGIN_URL } from '@/lib/landing-copy'
 import ScrollState from '@/components/site/ScrollState'
 
 /**
@@ -46,6 +46,9 @@ export default function SiteHeader({ current }: { current?: '/' | '/pricing' | '
         <div className="nav-end">
           <a href={APP_STORE_URL} className="cta">
             {NAV_CTA}
+          </a>
+          <a href={NAV_LOGIN_URL} className="cta-login">
+            {NAV_LOGIN}
           </a>
           <details className="nav-menu">
             <summary aria-label="Menu">

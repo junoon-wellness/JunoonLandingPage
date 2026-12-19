@@ -214,6 +214,25 @@ html[data-scrolled] .jh .nav {
   filter: brightness(1.06);
   box-shadow: 0 10px 24px -10px var(--s-accent);
 }
+.jh .cta-login {
+  /* JV4-916: outline twin of .cta. Same height and radius (the 1px border is
+     taken out of the padding), ivory border and text, no fill. */
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 9px 17px;
+  border-radius: 999px;
+  border: 1px solid var(--s-ink);
+  background: transparent;
+  color: var(--s-ink);
+  white-space: nowrap;
+  transition: transform 0.3s var(--s-ease), background 0.3s;
+}
+.jh .cta-login:hover {
+  transform: translateY(-1px);
+  background: var(--s-line);
+}
+.jh .cta-login:focus-visible,
 .jh .cta:focus-visible,
 .jh .links a:focus-visible {
   outline: 2px solid var(--s-glow);
@@ -240,12 +259,50 @@ html[data-scrolled] .jh .nav {
     padding: 9px 14px;
     font-size: 13px;
   }
+  /* Tight header: Join keeps its one line, Log in drops to a text link. */
+  .jh .cta {
+    white-space: nowrap;
+  }
+  .jh .cta-login {
+    padding: 8px 4px;
+    font-size: 13px;
+    border-color: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--s-line);
+  }
+  .jh .cta-login:hover {
+    transform: none;
+    background: transparent;
+    text-decoration-color: var(--s-ink);
+  }
+  .jh .nav-end {
+    gap: 8px;
+  }
   .jh .brand {
     font-size: 23px;
   }
   .jh .brand .brand-mark {
     width: 32px;
     height: 32px;
+  }
+}
+@media (max-width: 440px) {
+  /* JV4-916: room for Log in beside Join on a 393 phone, nothing else moves. */
+  .jh .nav-end {
+    gap: 4px;
+  }
+  .jh .cta {
+    padding: 9px 11px;
+    font-size: 12.5px;
+  }
+  .jh .brand {
+    font-size: 20px;
+    gap: 6px;
+  }
+  .jh .brand .brand-mark {
+    width: 28px;
+    height: 28px;
   }
 }
 @media (max-width: 380px) {
