@@ -4,10 +4,12 @@ import { bannerEnded } from '@/lib/siteScript'
 
 /**
  * LV5-090: THE "NOW ON ANDROID" BANNER (Kush's pick, look B, Tue 15 Dec 2026):
- * a gold band above the menu on every page, one line drifting slowly across it.
+ * a gold band above the menu on every page, with one still, centred line. (It
+ * drifted until Arnav, HQ Sat 19 Dec 2026, msg 7dd41673: "would rather make it
+ * static".)
  *
- * Words (okayed by Kush, Sat 19 Dec 2026, lib/banner.ts): "Now on iPhone,
- * Android and Web. Your first two weeks are free." The second sentence shows to iPhone and iPad visitors only while
+ * Words (Kush and Arnav, Sat 19 Dec 2026, lib/banner.ts): "Now on iPhone,
+ * Android and Web. First two weeks FREE." The second sentence shows to iPhone and iPad visitors only while
  * ANDROID_FREE_WEEKS_LIVE (lib/constants.ts) is false.
  *
  * How it behaves, all in CSS plus one tiny script (lib/siteScript.ts):
@@ -18,64 +20,21 @@ import { bannerEnded } from '@/lib/siteScript'
  *    close button that does nothing).
  *  - The close button is 44 by 44 and its choice is remembered in that
  *    browser (see siteScript.ts for the storage-blocked case).
- *  - The drift stops under the pointer and while the button or the close
- *    button has keyboard focus.
- *  - For people who turned motion off, nothing drifts: one still, centred
- *    copy of the whole line (it wraps; nothing is cut).
- *  - Screen readers hear the line once (the drifting copies are hidden from
- *    them).
+ *  - Nothing moves, for anyone. On a narrow phone the line wraps; nothing is cut.
  *  - After ANDROID_BANNER_LAST_DAY (to the end of that day in Hawaii, see
  *    siteScript.ts) it is not rendered, and a page built earlier or left open
  *    hides it by the same rule in the script.
  * Styles: app/store-switch.css.
  */
-/** Copies of the line per half of the drifting track; enough to fill a 4K screen. */
-const COPIES = 8
-
-function Lotus() {
-  return (
-    <svg className="ab-lot" viewBox="0 0 48 30" aria-hidden="true" focusable="false">
-      <path d="M24 27C18 21 18 10 24 2c6 8 6 19 0 25zM24 27C15 26 8 19 8 9c7 1 13 7 16 18zM24 27c9-1 16-8 16-18-7 1-13 7-16 18zM24 27C15 29 6 26 1 18c9-2 18 1 23 9zM24 27c9 2 18-1 23-9-9-2-18 1-23 9z" />
-    </svg>
-  )
-}
-
-function Line({ drift }: { drift: boolean }) {
-  return (
-    <>
-      <span>{BANNER_SENTENCE_ONE}</span>
-      {' '}
-      <span className={secondSentenceClass(ANDROID_FREE_WEEKS_LIVE)}>{BANNER_SENTENCE_TWO}</span>
-      {drift && <Lotus />}
-    </>
-  )
-}
-
 export default function AndroidBanner() {
   // The same end rule the head script uses (lib/siteScript.ts): a page built after it is not given the banner.
   if (bannerEnded(new Date().getTime(), ANDROID_BANNER_LAST_DAY)) return null
 
-  // The track is two identical halves and slides left by exactly one half, so
-  // the loop has no seam.
-  const half = (tag: string) =>
-    Array.from({ length: COPIES }, (_, i) => (
-      <span className="ab-item" key={`${tag}${i}`}>
-        <Line drift />
-      </span>
-    ))
-
   return (
     <div className="ab" role="region" aria-label="News" data-android-banner>
-      {/* The drifting line: hidden from screen readers, hidden for reduced motion. */}
-      <div className="ab-win" aria-hidden="true">
-        <div className={`ab-run${ANDROID_FREE_WEEKS_LIVE ? ' ab-run--long' : ''}`}>
-          {half('a')}
-          {half('b')}
-        </div>
-      </div>
-      {/* The still line: what a screen reader hears, and what reduced motion shows, whole. */}
-      <p className="ab-still">
-        <Line drift={false} />
+      <p className="ab-line">
+        <span>{BANNER_SENTENCE_ONE}</span>{' '}
+        <span className={secondSentenceClass(ANDROID_FREE_WEEKS_LIVE)}>{BANNER_SENTENCE_TWO}</span>
       </p>
       {/* On a phone, one button to the visitor's own store. A computer has none:
           the top bar's button is right below (Arnav, HQ Sat 19 Dec 2026:

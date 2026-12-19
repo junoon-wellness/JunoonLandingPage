@@ -54,10 +54,16 @@ html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
     transform: none;
   }
 }
-/* Two badges in the Home and Pricing store rows may need to wrap on a phone. */
+/* Two badges in the Home and Pricing store rows may need to wrap on a narrow window. */
 .jh .h4-offer .ctas,
-.pr-cta {
+.pr-stores {
   flex-wrap: wrap;
+}
+/* The Pricing card's two badges sit side by side. */
+.pr-stores {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 
 /* "Use it in your browser" (components/site/WebLink.tsx): a plain outlined pill the
@@ -124,7 +130,7 @@ html:is([data-device='ios'], [data-device='android']) .free-row {
   flex: none;
 }
 
-/* ── (2) THE BANNER: look B, the gold band with one slowly drifting line ──── */
+/* ── (2) THE BANNER: look B, the gold band with one still, centred line ────── */
 /* Off until the head script turns it on (lib/siteScript.ts): never with scripts
    off, never once closed or ended. */
 .ab {
@@ -137,8 +143,8 @@ html[data-banner='on'] .ab {
   position: relative;
   align-items: center;
   gap: 8px;
-  height: 54px;
-  padding: 0 8px 0 0;
+  min-height: 54px;
+  padding: 5px 8px 5px 60px;
   background: var(--s-glow);
   color: var(--s-on-glow);
   font-family: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
@@ -147,69 +153,18 @@ html[data-banner='on'] .ab {
 .ab * {
   box-sizing: border-box;
 }
-/* The drifting line sits in a window with soft edges. */
-.ab-win {
-  position: relative;
+/* One still line. The band's left space equals the close button's on the right, so on a computer the
+   line sits in the true middle of the page; it wraps on a narrow phone and is never cut. */
+.ab-line {
   flex: 1 1 0;
   min-width: 0;
-  height: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
-}
-.ab-run {
-  --ab-dur: 60s;
-  display: flex;
-  align-items: center;
-  width: max-content;
-  height: 100%;
-  white-space: nowrap;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
   font-size: 25px;
   font-weight: 600;
+  line-height: 1.2;
   letter-spacing: 0.005em;
-  animation: ab-drift var(--ab-dur) linear infinite;
-}
-/* A longer line (the free weeks sentence) travels as slowly, so it takes longer. */
-.ab-run--long,
-html[data-device='ios'] .ab-run {
-  --ab-dur: 115s;
-}
-.ab-item {
-  display: inline-flex;
-  align-items: center;
-}
-/* A flex box drops the space between its two sentences, so the drifting copy gives it back. */
-.ab-item > span + span {
-  margin-left: 0.28em;
-}
-.ab-lot {
-  flex: none;
-  width: 26px;
-  height: 17px;
-  margin: 0 26px;
-  fill: none;
-  stroke: #8e4526;
-  stroke-width: 2;
-}
-@keyframes ab-drift {
-  to {
-    transform: translateX(-50%);
-  }
-}
-/* Stops under the pointer, and while the button or the close button holds keyboard focus. */
-.ab:hover .ab-run,
-.ab:focus-within .ab-run {
-  animation-play-state: paused;
-}
-/* The still copy: read aloud by screen readers; seen only when motion is off. */
-.ab-still {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  margin: 0;
 }
 .ab-go {
   flex: none;
@@ -257,55 +212,17 @@ html[data-device='ios'] .ab-run {
   stroke-width: 1.8;
   stroke-linecap: round;
 }
-/* Motion off: nothing drifts. One still, centred copy of the whole line; it wraps, nothing is cut. */
-@media (prefers-reduced-motion: reduce) {
-  .ab {
-    height: auto;
-    min-height: 54px;
-    padding: 5px 8px 5px 16px;
-  }
-  .ab-win {
-    display: none;
-  }
-  .ab-run {
-    animation: none;
-  }
-  .ab-still {
-    position: static;
-    flex: 1 1 0;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-    text-align: center;
-    font-size: 23px;
-    font-weight: 600;
-    line-height: 1.2;
-  }
-}
 @media (max-width: 760px) {
-  .ab-run {
-    font-size: 20px;
+  .ab {
+    padding-left: 14px;
   }
-  .ab-lot {
-    margin: 0 16px;
+  .ab-line {
+    font-size: 19px;
+    line-height: 1.15;
+    text-align: left;
   }
   .ab-go {
     padding: 0 14px;
-  }
-  .ab-win {
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 12px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 12px), transparent);
-    padding-left: 14px;
-  }
-}
-@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  .ab {
-    padding-left: 12px;
-  }
-  .ab-still {
-    font-size: 18px;
   }
 }
 

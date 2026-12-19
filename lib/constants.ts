@@ -33,8 +33,8 @@ export const ANDROID_BANNER_LAST_DAY = '2027-01-16'
 
 /**
  * LV5-090: does an Android phone really get the two free weeks? While FALSE,
- * only iPhone and iPad visitors read the banner's second sentence ("Your first
- * two weeks are free."); everyone else reads the first sentence only (words: lib/banner.ts).
+ * only iPhone and iPad visitors read the banner's second sentence ("First two
+ * weeks FREE."); everyone else reads the first sentence only (words: lib/banner.ts).
  * True since Sat 19 Dec 2026: Arnav confirmed the two free weeks are on for new
  * Android members (HQ, "android weeks on"), and the server has had them on
  * since 12 Dec. Set it back to false if they ever stop. No other Android

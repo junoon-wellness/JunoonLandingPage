@@ -2,8 +2,9 @@
  * LV5-090: the banner's words, and who reads which of them. No imports, so
  * tests/*.test.mjs can load this file as it is.
  *
- * "Now on iPhone, Android and Web. Your first two weeks are free." (words
- * okayed by Kush, HQ Sat 19 Dec 2026 11:47 AM, msg 65fe5361: "and Web".
+ * "Now on iPhone, Android and Web. First two weeks FREE." (the first sentence
+ * okayed by Kush, HQ Sat 19 Dec 2026 11:47 AM, msg 65fe5361: "and Web"; the
+ * second is Arnav's, HQ the same day, msg 3fa4e3dd.
  * A word change is one line, below.)
  * The second sentence is only true for an Android phone once Google Play's
  * free offer is set up (ANDROID_FREE_WEEKS_LIVE in lib/constants.ts). Until
@@ -12,7 +13,7 @@
  * visitor whose device is not iOS.
  */
 export const BANNER_SENTENCE_ONE = 'Now on iPhone, Android and Web.'
-export const BANNER_SENTENCE_TWO = 'Your first two weeks are free.'
+export const BANNER_SENTENCE_TWO = 'First two weeks FREE.'
 
 export type Device = 'ios' | 'android' | 'other'
 

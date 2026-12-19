@@ -110,7 +110,10 @@ export default function PricingCard() {
           {/* SC2: was size="lg" (64px min-height, 200px min-width). The
               ticket's stated fallback for fitting the card in 800px, and it
               was needed - 14px back. */}
-          <StoreBadges size="nav" />
+          {/* Side by side, not stacked (Arnav, HQ Sat 19 Dec 2026, msg ff2d044a). */}
+          <div className="pr-stores">
+            <StoreBadges size="nav" />
+          </div>
           {/* THE LAUNCHING-SOON SWITCH (lib/constants.ts): off = the original two lines. */}
           <span className="pr-cta-sub">
             {LAUNCHING_SOON

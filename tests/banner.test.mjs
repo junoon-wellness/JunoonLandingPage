@@ -121,25 +121,28 @@ test('ANDROID_FREE_WEEKS_LIVE ships true: Arnav confirmed the Android free weeks
 })
 test('banner, switch false: only an iPhone or iPad reads the second sentence; true: everyone does', () => {
   assert.equal(secondSentenceClass(false), 'sw-ios-only')
-  assert.equal(bannerLine(false, 'ios'), 'Now on iPhone, Android and Web. Your first two weeks are free.')
+  assert.equal(bannerLine(false, 'ios'), 'Now on iPhone, Android and Web. First two weeks FREE.')
   assert.equal(bannerLine(false, 'android'), 'Now on iPhone, Android and Web.')
   assert.equal(bannerLine(false, 'other'), 'Now on iPhone, Android and Web.')
   assert.equal(secondSentenceClass(true), undefined)
-  for (const d of ['ios', 'android', 'other']) assert.equal(bannerLine(true, d), 'Now on iPhone, Android and Web. Your first two weeks are free.')
+  for (const d of ['ios', 'android', 'other']) assert.equal(bannerLine(true, d), 'Now on iPhone, Android and Web. First two weeks FREE.')
 })
 test('the banner words say the web too, each sentence in ONE named constant (Sat 19 Dec 2026)', () => {
   assert.equal(BANNER_SENTENCE_ONE, 'Now on iPhone, Android and Web.')
-  assert.equal(BANNER_SENTENCE_TWO, 'Your first two weeks are free.')
+  assert.equal(BANNER_SENTENCE_TWO, 'First two weeks FREE.')
   // the component reads the constants, it does not carry a copy of the words
   const piece = read('components/site/AndroidBanner.tsx')
   assert.match(piece, /\{BANNER_SENTENCE_ONE\}/)
   assert.match(piece, /\{BANNER_SENTENCE_TWO\}/)
   assert.doesNotMatch(piece.replace(/\/\*[\s\S]*?\*\//g, ''), /Now on iPhone/)
 })
-test('the drifting copy keeps a space between its two sentences (a flex box drops the text space)', () => {
-  const rule = rules(read('app/store-switch.css')).find(r => r.selectors.includes('.ab-item > span + span'))
-  assert.ok(rule, 'the rule exists')
-  assert.match(rule.decls['margin-left'], /^0?\.\d+em$/)
+test('the banner is one still line: no animation, no repeated copies, a space between its two sentences (Arnav, 19 Dec 2026)', () => {
+  const piece = read('components/site/AndroidBanner.tsx').replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.equal(piece.match(/\{BANNER_SENTENCE_ONE\}/g).length, 1)
+  assert.match(piece, /\{BANNER_SENTENCE_ONE\}<\/span>\{' '\}/)
+  const sheet = rules(read('app/store-switch.css')).filter(r => r.selectors.some(s => /\.ab(-|\b)/.test(s)))
+  assert.ok(sheet.length > 3, 'the banner rules are read')
+  for (const r of sheet) assert.equal(r.decls.animation, undefined, r.selectors.join())
 })
 test('the sheet really hides the free-weeks classes: Android and scripts-off lose the body lines, iPhone, iPad and a computer keep them', () => {
   const sheet = rules()
