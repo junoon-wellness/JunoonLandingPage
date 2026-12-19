@@ -121,14 +121,14 @@ test('ANDROID_FREE_WEEKS_LIVE ships false', () => {
 })
 test('banner, switch false: only an iPhone or iPad reads the second sentence; true: everyone does', () => {
   assert.equal(secondSentenceClass(false), 'sw-ios-only')
-  assert.equal(bannerLine(false, 'ios'), 'Now on iPhone, Android and the web. Your first two weeks are free.')
-  assert.equal(bannerLine(false, 'android'), 'Now on iPhone, Android and the web.')
-  assert.equal(bannerLine(false, 'other'), 'Now on iPhone, Android and the web.')
+  assert.equal(bannerLine(false, 'ios'), 'Now on iPhone, Android and Web. Your first two weeks are free.')
+  assert.equal(bannerLine(false, 'android'), 'Now on iPhone, Android and Web.')
+  assert.equal(bannerLine(false, 'other'), 'Now on iPhone, Android and Web.')
   assert.equal(secondSentenceClass(true), undefined)
-  for (const d of ['ios', 'android', 'other']) assert.equal(bannerLine(true, d), 'Now on iPhone, Android and the web. Your first two weeks are free.')
+  for (const d of ['ios', 'android', 'other']) assert.equal(bannerLine(true, d), 'Now on iPhone, Android and Web. Your first two weeks are free.')
 })
 test('the banner words say the web too, each sentence in ONE named constant (Sat 19 Dec 2026)', () => {
-  assert.equal(BANNER_SENTENCE_ONE, 'Now on iPhone, Android and the web.')
+  assert.equal(BANNER_SENTENCE_ONE, 'Now on iPhone, Android and Web.')
   assert.equal(BANNER_SENTENCE_TWO, 'Your first two weeks are free.')
   // the component reads the constants, it does not carry a copy of the words
   const piece = read('components/site/AndroidBanner.tsx')
