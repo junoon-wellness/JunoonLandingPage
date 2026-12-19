@@ -9,7 +9,6 @@ import {
   videoMinutes,
   type LibraryVideo,
 } from "@/lib/videos";
-import { APP_STORE_URL } from "@/lib/constants";
 
 export const APP_URL = "https://app.junoonwellness.com";
 
@@ -37,7 +36,7 @@ export default function ClassBlock({ video: v }: { video: LibraryVideo }) {
             previewSeconds={isPreviewed(v) ? PREVIEW_SECONDS : null}
             endCardAtEnd={v.full === true}
             fullMinutes={minutes}
-            fullClassHref={APP_STORE_URL}
+            fullClassHref="https://app.junoonwellness.com/web/join"
           />
         </div>
       ) : (
