@@ -21,5 +21,5 @@ export const meta = {
   // description follows it. With the switch off this is the same string as before.
   description: LAUNCHING_SOON
     ? `${DESCRIPTION_BASE} Launching ${LAUNCH_DATE_LABEL}. Join our email list.`
-    : `${DESCRIPTION_BASE} Available now on the App Store and Google Play.`,
+    : `${DESCRIPTION_BASE} Available now on the App Store, Google Play and the web.`,
 } as const

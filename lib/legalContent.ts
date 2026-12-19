@@ -110,7 +110,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "You may delete your account at any time in the App: on iPhone, via Settings > Account > Delete Account; on Android, via Settings > Delete account. See our Privacy Policy (Section 10) for details on data deletion."
+      "text": "You may delete your account at any time in the App: on iPhone, via Settings > Account > Delete Account; on Android, via Settings > Delete account; on the web, via Account > Delete account. See our Privacy Policy (Section 10) for details on data deletion."
     },
     {
       "type": "h2",
@@ -196,7 +196,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Subject to your compliance with these Terms, Junoon grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable licence to download, install, and use the App on any Apple-branded or Android device that you own or control, solely for your personal, non-commercial use, as permitted by the rules of the app store you used (for Apple, the Usage Rules set forth in Apple's Media Services Terms and Conditions; for Google Play, the Google Play Terms of Service)."
+      "text": "Subject to your compliance with these Terms, Junoon grants you a limited, non-exclusive, non-transferable, non-sublicensable, revocable licence to download, install, and use the App on any Apple-branded or Android device that you own or control, or in a web browser, solely for your personal, non-commercial use, as permitted by the rules of the app store you used (for Apple, the Usage Rules set forth in Apple's Media Services Terms and Conditions; for Google Play, the Google Play Terms of Service)."
     },
     {
       "type": "h3",
@@ -1330,6 +1330,7 @@ export const privacyPolicy: LegalDoc = {
       "items": [
         "On iPhone: Settings > Account > Delete Account",
         "On Android: Settings > Delete account, at the bottom",
+        "On the web: Account > Delete account",
         "Without the app: email admin@junoonwellness.com from the address on your account, with the subject Delete my account."
       ]
     },
