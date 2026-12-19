@@ -21,7 +21,7 @@
                              computer do.
 */
 html[data-device='ios'] :is(.sw-and, .sw-all, .sw-google),
-html[data-device='android'] :is(.sw-ios, .sw-all, .sw-apple, .sw-apple-free),
+html[data-device='android'] :is(.sw-ios, .sw-all, .sw-apple),
 html:not([data-device='ios']):not([data-device='android']) :is(.sw-ios, .sw-and),
 html:not([data-device='ios']) .sw-ios-only,
 html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
@@ -95,39 +95,6 @@ html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
   .web-link:hover {
     transform: none;
   }
-}
-
-/* Home's "2 WEEKS FREE" belongs to Apple's badge alone: beside it on an iPhone or
-   iPad, UNDER it on a computer (and with no script), so it never sits between the
-   two badges as a promise about Google Play. */
-/* With that line under Apple's badge the two badges line up by their tops. */
-.jh .h4-offer .ctas:has(.sw-apple-free) {
-  align-items: flex-start;
-}
-.sw-apple-free {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-html[data-device='ios'] .sw-apple-free {
-  flex-direction: row;
-  gap: 22px;
-}
-@media (max-width: 760px) {
-  html[data-device='ios'] .sw-apple-free {
-    gap: 16px;
-  }
-}
-
-/* Once the free weeks are for every platform, "2 WEEKS FREE" sits centred on its own
-   line under the row of buttons; a phone has one button, so it stays beside it. */
-.free-row {
-  flex: 0 0 100%;
-  text-align: center;
-}
-html:is([data-device='ios'], [data-device='android']) .free-row {
-  flex: none;
 }
 
 /* ── (2) THE BANNER: look B, the gold band with one still, centred line ────── */

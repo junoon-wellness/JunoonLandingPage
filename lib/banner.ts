@@ -23,8 +23,8 @@ export function secondSentenceClass(freeWeeksLive: boolean): string | undefined 
 }
 
 /**
- * The class on EVERY OTHER visible free-weeks line (Home's "2 WEEKS FREE" and
- * the founding-members line, the Pricing card's first line). While the Android
+ * The class on EVERY OTHER visible free-weeks line (Home's
+ * founding-members line, the Pricing card's first line). While the Android
  * offer is not live, an Android phone does not see them (the sheet hides this
  * class from it); an iPhone, an iPad and a computer do. A new free-weeks line
  * must carry this class: tests/banner.test.mjs fails on one that does not.

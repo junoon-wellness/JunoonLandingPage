@@ -226,16 +226,8 @@ test('every visible free-weeks line obeys ANDROID_FREE_WEEKS_LIVE (the Home line
   assert.deepEqual(problems, [])
 })
 
-test('Home\'s "2 WEEKS FREE" is grouped with Apple\'s badge: beside it on iPhone and iPad, under it on a computer, gone for Android while the switch is false', () => {
-  const sheet = rules()
-  assert.equal(hiddenFor('android', ['sw-apple-free'], sheet), true)
-  for (const d of ['ios', 'other', null]) assert.equal(hiddenFor(d, ['sw-apple-free'], sheet), false, String(d)) // (its link carries sw-not-android, so scripts off still hides the link)
-  const base = sheet.find(r => r.selectors.includes('.sw-apple-free'))
-  assert.equal(base.decls['flex-direction'], 'column', 'a computer (and no script): under the badge')
-  const ios = sheet.find(r => r.selectors.includes("html[data-device='ios'] .sw-apple-free"))
-  assert.equal(ios.decls['flex-direction'], 'row', 'iPhone and iPad: beside the badge')
-  // the link really is inside that group in the Home source, and only while the switch is false
-  const home = read('components/home/HomeLanding.tsx')
-  assert.match(home, /afterApple=\{ANDROID_FREE_WEEKS_LIVE \? undefined : freeLink\}/)
-  assert.match(read('components/site/StoreBadges.tsx'), /<span className="sw-apple-free">/)
+test('Home has no "2 WEEKS FREE" link any more: the founding-members line says it (Arnav, 19 Dec 2026)', () => {
+  const home = read('components/home/HomeLanding.tsx').replace(/\/\*[\s\S]*?\*\//g, '')
+  assert.doesNotMatch(home, /weeks free/i)
+  assert.match(home, /\{HERO_FINE\.lead\}/)
 })
