@@ -641,7 +641,7 @@ export const termsOfService: LegalDoc = {
 export const privacyPolicy: LegalDoc = {
   "title": "Privacy Policy",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: December 19, 2026",
+  "updated": "Last updated: December 20, 2026",
   "blocks": [
     {
       "type": "h2",
@@ -982,7 +982,7 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Talking instead of typing. You can answer some questions out loud, for example in your check-in and your nightly reflection. Your speech is turned into text on your phone where your phone can do that. Where it cannot, your phone's speech service does it, under that service's own privacy policy: Apple's on iPhone, and on Android the speech service set on your phone (for example, Google's). Either way, the words appear as text you can edit before you send them. Junoon's servers receive only the text you send, never the audio, and we do not keep recordings. On iPhone, each time you use it we keep a small technical note: whether your phone or Apple's service listened, your phone model, your iOS version and your language setting. It holds no audio and no words."
+      "text": "Talking instead of typing. You can answer some questions out loud, for example in your check-in and your nightly reflection. Your speech is turned into text on your phone where your phone can do that. Where it cannot, your phone's speech service does it, under that service's own privacy policy: Apple's on iPhone, and on Android the speech service set on your phone (for example, Google's). In the web app, your browser's speech service turns your speech into text, under that service's own privacy policy (for example, Google's in Chrome and Apple's in Safari). In every case, the words appear as text you can edit before you send them. Junoon's servers receive only the text you send, never the audio, and we do not keep recordings. On iPhone, each time you use it we keep a small technical note: whether your phone or Apple's service listened, your phone model, your iOS version and your language setting. It holds no audio and no words."
     },
     {
       "type": "p",
