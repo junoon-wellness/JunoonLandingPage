@@ -36,7 +36,7 @@ const PRICING_JAALI = false // rework 9 Nov: one plain ground, as on the home pa
  * All copy below is LOCKED from LV5-010's notes — do not rephrase the offer
  * line (changed on purpose by Kush, Thu 12 Nov 2026: $4.99 a month for life if
  * you join by 31 December 2026, no longer "the first 100"), or the "what we're building
- * next" chips (three since LV5-090 and LV5-091: the Android row came out because Android is here, and the live classes row came out with the live classes). The feature-checklist rows are ALSO locked (LV5-031 cut it
+ * next" chips (five since LV5-092: the Android row came out in LV5-090, the old live classes row in LV5-091, and LV5-092 took recipes off and put live classes, one-to-one and the posture check on). The feature-checklist rows are ALSO locked (LV5-031 cut it
  * to five, "do not rephrase" — see components/pricing/PricingCard.tsx,
  * where they live). Corrected 2026-09-23 (LV5-071 scope): this comment
  * used to call those rows PLACEHOLDERS pending real App Store text; that
@@ -54,9 +54,16 @@ export const metadata: Metadata = {
    locked under LV5-010, so Kush and Arjav okay this before it merges). "Read articles inside the app"
    left the list: the app already has Learn and the reader. "Talk in Hindi and Hinglish" is the 1.1.1
    item Arnav asked for (JV4-756). The "Android: Junoon on every phone" row came out with
-   LV5-090 (W10): Android is no longer coming next. */
+   LV5-090 (W10): Android is no longer coming next.
+   LV5-092 (Kush, HQ Sat 19 Dec 2026 5:50 PM): "Recipes off; live classes, one-to-one and the posture check on".
+   So "Personalized recipes and meal plans" came off, and "Live classes", "One-to-one with a teacher" and
+   "Posture check" went on; monthly insights and Hindi and Hinglish stay. DRAFT words for Arjav to okay.
+   No dates and no promise of when: the posture check's own decision is still open (JV4-990). Nothing here
+   may read as already available. Real people are "teachers"; the coach is "your Acharya". */
 const NEXT_ITEMS = [
-  { title: 'Personalized recipes and meal plans', line: 'Meals that fit your plan and your body.' },
+  { title: 'Live classes', line: 'Practice together with a teacher, at the same time.' },
+  { title: 'One-to-one with a teacher', line: 'Time with a real teacher, just for you.' },
+  { title: 'Posture check', line: 'See whether your pose is right, as you practice.' },
   { title: 'Monthly progress insights', line: 'See how your practice is changing you, month by month.' },
   { title: 'Talk in Hindi and Hinglish', line: 'Your Acharya understands Hindi, Hinglish and Sanskrit pose names.' },
 ]
