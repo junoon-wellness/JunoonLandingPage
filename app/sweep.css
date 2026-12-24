@@ -1,0 +1,325 @@
+/*
+  THE LANDING SWEEP OF 22 DEC 2026 (Kush's picks, Wed 23 Dec): the styles the
+  picked fixes added. Loaded last (app/layout.tsx). Nothing here scrolls, and
+  every motion is off with "reduce motion".
+*/
+
+/* ── R1: the offer and the buttons sit under the intro ─────────────────── */
+.jh .hx-top .h4-offer {
+  margin-top: 16px;
+}
+/* the line above the founding words was for their old place under the gallery */
+.jh .hx-top .h4-offer .fine {
+  border-top: 0;
+  padding-top: 0;
+}
+/* the second row, under the first screen's pieces */
+.jh .hx-top .h4-offer.hx-again {
+  margin-top: 30px;
+}
+/* A founding line's wrapper adds no box of its own (components/site/Founding.tsx);
+   the hide rules in store-switch.css still win, they are !important. */
+.fo-on,
+.fo-over {
+  display: contents;
+}
+
+/* ── R2, R8, R10: the closing band ─────────────────────────────────────── */
+.jh .cb {
+  padding: 44px 0;
+  text-align: center;
+  border-top: 1px solid var(--s-line);
+}
+.jh .cb h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 38px;
+  line-height: 1.12;
+  color: var(--s-ink);
+  text-wrap: balance;
+}
+.jh .cb .ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.jh .cb p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--s-ink3);
+}
+
+/* ── R4: the renewal line and the questions on Pricing ─────────────────── */
+.pr-renewal {
+  margin: 6px auto 0;
+  max-width: 34ch;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--jn-text-faint);
+  text-align: center;
+  text-wrap: balance;
+}
+.pq {
+  position: relative;
+  z-index: 2;
+  width: min(720px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 24px 0 44px;
+}
+.pq h2 {
+  margin-bottom: 14px;
+  font-family: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--s-ink);
+}
+.pq-item {
+  border-top: 1px solid var(--s-line);
+}
+.pq > .pq-item:last-child,
+.pq > .fo-on:last-child > .pq-item {
+  border-bottom: 1px solid var(--s-line);
+}
+.pq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 52px;
+  padding: 10px 2px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--s-ink);
+}
+.pq-item summary::-webkit-details-marker {
+  display: none;
+}
+.pq-item summary::after {
+  content: '+';
+  font-size: 22px;
+  color: var(--s-glow);
+}
+.pq-item[open] summary::after {
+  content: '\2212';
+}
+.pq-item summary:focus-visible {
+  outline: 2px solid var(--s-glow);
+  outline-offset: 2px;
+}
+.pq-answer {
+  padding: 0 2px 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--s-ink2);
+}
+.pq-answer p + p {
+  margin-top: 6px;
+}
+
+/* ── R6: Library opens with its title; the newsletter is a slim strip ──── */
+.lb-head {
+  position: relative;
+  z-index: 2;
+  padding: 28px 24px 0;
+  text-align: center;
+}
+.lb-head h1 {
+  font-family: var(--font-serif), 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--s-ink);
+}
+.lb-head p {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--s-ink2);
+  text-wrap: balance;
+}
+.lb-head + .lb-tabs-bar {
+  padding-top: 16px;
+}
+.v2-section.lb-news {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 32px;
+  align-items: center !important;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.lb-news h3 {
+  margin-bottom: 6px !important;
+}
+.lb-news p {
+  margin-bottom: 0 !important;
+}
+/* the same three controls in one line (the form itself is unchanged) */
+.lb-news form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.lb-news form .v2-form-row {
+  flex: 1 1 320px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) !important;
+}
+.lb-news form > button {
+  width: auto !important;
+  min-height: 46px;
+  margin-top: 0 !important;
+}
+@media (max-width: 900px) {
+  .v2-section.lb-news {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .lb-news form .v2-form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    flex-basis: 100%;
+  }
+  .lb-news form > button {
+    width: 100% !important;
+  }
+}
+
+/* ── A1: the filling line sits on the practice that is on ──────────────── */
+.jh .hx-pill {
+  position: relative;
+}
+.jh .hx-pill .hx-bar {
+  left: 18px;
+  right: 18px;
+  bottom: 2px;
+}
+
+/* ── A2: phones swipe with dots; computers drift with a pause button ───── */
+.jh .sr-dots {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jh .sr-nav .sr-pause {
+    display: none;
+  }
+}
+/* The side blur covers the pictures only, never the words under them. */
+.jh .sr::before,
+.jh .sr::after {
+  bottom: auto;
+  height: 526px;
+}
+@media (max-width: 760px) {
+  .jh .sr-dup,
+  .jh .sr::before,
+  .jh .sr::after {
+    display: none;
+  }
+  .jh .sr-dots {
+    display: flex;
+    justify-content: center;
+  }
+  .jh .sr-dot {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .jh .sr-dot::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--s-line);
+    box-shadow: inset 0 0 0 1px var(--s-ink3);
+  }
+  .jh .sr-dot[aria-current='true']::after {
+    background: var(--s-glow);
+    box-shadow: none;
+  }
+  .jh .sr-dot:focus-visible {
+    outline: 2px solid var(--s-glow);
+    outline-offset: -8px;
+    border-radius: 999px;
+  }
+  .jh #inside {
+    padding-bottom: 12px;
+  }
+  /* one screen at a time: the row is exactly as wide as the phone, so no half
+     caption sits at the edge */
+  .jh #inside .sr-track {
+    margin: 0;
+    gap: 40px;
+  }
+  .jh #inside .sr-slide {
+    flex-basis: 100%;
+    text-align: center;
+  }
+}
+
+/* ── A4: a press you can see (and feel) ────────────────────────────────── */
+/* `scale`, not `transform`, so it adds to a button's own hover or selected move. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.jh .cta, .jh .cta-login, a.web-link, a.gp-badge, a.v2-appstore-badge, a.ab-go, button.v2-btn, a.v2-btn, .jh .sr-nav button, .jh .hx-pill, .lb-tab, .pq-item summary, .pr-stores a):active {
+    scale: 0.97;
+  }
+}
+
+/* ── A5: words are sent visible; the entrance arms only below the screen ─ */
+@media (prefers-reduced-motion: no-preference) {
+  .jn-rv[data-rv='ready'] {
+    opacity: 0;
+    transform: translate(var(--rv-x), var(--rv-y)) scale(var(--rv-s));
+  }
+  .jn-rv[data-rv='in'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--rv-t) cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d),
+      transform var(--rv-t) cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d);
+  }
+}
+
+/* ── Phones: 44px tap targets on what these fixes touch ────────────────── */
+@media (max-width: 760px) {
+  /* the footer's three round icons keep their size; the tap area around each is 44px */
+  .jh .k-soc {
+    gap: 18px;
+  }
+  .jh .k-soc a {
+    position: relative;
+  }
+  .jh .k-soc a::after {
+    content: '';
+    position: absolute;
+    inset: -11px -9px;
+  }
+  .jh .k-flinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+  }
+  .jh .cb {
+    padding: 34px 0;
+  }
+  .jh .cb h2 {
+    font-size: 30px;
+  }
+}
+
+/* the cancel line breaks evenly on a phone */
+.pr-cta-fine {
+  text-wrap: balance;
+}

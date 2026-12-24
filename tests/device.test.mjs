@@ -33,6 +33,7 @@ import { buttons, hiddenFor, read, rules, url } from './css.mjs'
 
 const APP = url('APP_STORE_URL')
 const PLAY = url('PLAY_STORE_URL')
+const SIGNUP = read('components/library/ClassBlock.tsx').match(/export const APP_URL = ["']([^"']+)["']/)[1]
 const visible = (device, from) =>
   buttons()
     .filter(b => (from ? from.includes(b.from) : true))
@@ -55,11 +56,12 @@ test('the buttons are what we think: URLs are the store pages, and every button 
   assert.equal(all.filter(b => b.from === 'AndroidBanner').length, 2)
   assert.equal(all.filter(b => b.from === 'GooglePlayBadge' || b.from === 'AppStoreBadge').length, 2)
 })
-test('single buttons (top bar, class buttons, banner): iPhone and iPad see ONLY the App Store, Android ONLY Google Play; a computer or no script gets the Home store buttons, and no button on the banner', () => {
+test('single buttons (top bar, class buttons, banner): iPhone and iPad see ONLY the App Store, Android ONLY Google Play; a computer or no script gets the web sign-up, and no button on the banner', () => {
   for (const from of [['StoreLink'], ['AndroidBanner']]) {
     assert.deepEqual(visible('ios', from), [APP], `${from} on ios`)
     assert.deepEqual(visible('android', from), [PLAY], `${from} on android`)
-    const computer = from[0] === 'AndroidBanner' ? [] : ['/#get']
+    // landing sweep R9 (22 Dec 2026): "Join" on a computer opens the web sign-up, not the badge row
+    const computer = from[0] === 'AndroidBanner' ? [] : [SIGNUP]
     assert.deepEqual(visible('other', from), computer, `${from} on a computer`)
     assert.deepEqual(visible(null, from), computer, `${from} with no script`)
   }
@@ -105,7 +107,8 @@ test('the web link, through the real head script: each device ends up with the r
   assert.deepEqual(seen({ ua: UA.ipadSaysMac, maxTouchPoints: 5 }), { d: 'ios', web: false })
   assert.deepEqual(seen({ ua: UA.android, maxTouchPoints: 5 }), { d: 'android', web: false })
 })
-test('the web link has no free-weeks words and the Pricing card does not carry it', () => {
+test('the web link has no free-weeks words, and the Pricing card and the closing band carry it (sweep R5, R2)', () => {
   assert.doesNotMatch(read('components/site/WebLink.tsx').replace(/\/\*[\s\S]*?\*\//g, '') + WEB_LINK_WORDS, /free|weeks|month/i)
-  assert.doesNotMatch(read('components/pricing/PricingCard.tsx'), /WebLink/)
+  assert.match(read('components/pricing/PricingCard.tsx'), /<WebLink \/>/)
+  assert.match(read('components/site/ClosingBand.tsx'), /<WebLink \/>/)
 })

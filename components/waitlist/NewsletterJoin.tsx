@@ -6,11 +6,6 @@ import Reveal from '@/components/motion/Reveal'
 interface NewsletterJoinProps {
   source: string
   onSignupSuccess?: () => void
-  /** /library renders this directly under NavV2 with nothing above it — the
-      standard .v2-section 56px top padding tucks the headline under the
-      fixed nav bar. Adds the `.v2-section-top` modifier (84-92px, matching
-      .pr-hero / .ab-hero) for that case. */
-  firstSection?: boolean
 }
 
 /**
@@ -28,15 +23,14 @@ interface NewsletterJoinProps {
 export default function NewsletterJoin({
   source,
   onSignupSuccess,
-  firstSection = false,
 }: NewsletterJoinProps) {
   return (
     <section
-      className={`v2-section v2-two-col${firstSection ? ' v2-section-top v2-section-newsletter' : ''}`}
+      /* A slim strip under the classes (landing sweep R6, Wed 23 Dec 2026): the
+         same words and the same form, laid out in one band (app/sweep.css). */
+      className="v2-section v2-two-col lb-news"
       style={{
-        // Rework, Mon 9 Nov: at the top of /library it sits on the page's
-        // bark to soil band (components/site/PageCrest), so it lets it show.
-        background: firstSection ? 'transparent' : 'var(--jn-surface)',
+        background: 'var(--jn-surface)',
         borderTop: '0.5px solid rgba(245,240,232,0.06)',
         // LV5-031 (Kush: "first name is clipping, move it down to be aligned
         // with the text to the left"): was 'center', which let the taller

@@ -8,6 +8,7 @@ import JharokhaFrame from '@/components/brand/JharokhaFrame'
 import Jaali from '@/components/brand/Jaali'
 import Reveal from '@/components/motion/Reveal'
 import Toran from '@/components/brand/Toran'
+import ClosingBand from '@/components/site/ClosingBand'
 import SectionLabel from '@/components/brand/SectionLabel'
 /* LV5-032 (Kush: "a better animation/transition as the user scrolls"): each
    band's media slides in from ITS OWN side (x ±36, settling from scale 0.96)
@@ -60,8 +61,9 @@ const ABOUT_JAALI = false // rework 9 Nov: one plain ground, as on the home page
 export const metadata: Metadata = {
   title: clean('About - Junoon'),
   description: clean(
-    'Reclaiming Ancient Indian practices for the Modern Life. Meet the team and instructors behind Junoon.'
+    'Reclaiming ancient Indian practices for the modern life. Meet the team and instructors behind Junoon.'
   ),
+  alternates: { canonical: '/about' },
 }
 
 const STORY_PARAGRAPHS = [
@@ -123,12 +125,12 @@ interface Person {
 const INSTRUCTORS: Person[] = [
   {
     name: 'Shoam Mehta',
-    role: 'Yoga Coach · Sadhaka',
+    role: 'Yoga Teacher · Sadhaka',
     // Kush, 2026-08-24: head-and-shoulders re-crop (new filename — same-name
     // replacement serves stale bytes) + his full bio, VERBATIM from the
     // app's Fixtures.swift (Kush: "theres a better one in the app").
     photo: '/instructors/shoam-head.jpg',
-    bio: "Namaste, I'm Shoam, a yoga coach and sadhaka. Yoga helped me face my flaws and meet life's challenges as chances to grow. My motto is that nothing is permanent, so I practice with gratitude and patience.",
+    bio: "Namaste, I'm Shoam, a yoga teacher and sadhaka. Yoga helped me face my flaws and meet life's challenges as chances to grow. My motto is that nothing is permanent, so I practice with gratitude and patience.",
     objectPosition: '50% 50%',
   },
   {
@@ -265,7 +267,7 @@ export default function AboutPage() {
         {/* Kush, 2026-08-24: new headline wording, both phrases in the
             accent, sized to sit as ONE line across the top on desktop. */}
         <h1 className="ab-headline">
-          Reclaiming <em>Ancient Indian practices</em> for the <em>Modern Life</em>.
+          Reclaiming <em>ancient Indian practices</em> for the <em>modern life</em>.
         </h1>
       </header>
 
@@ -291,7 +293,10 @@ export default function AboutPage() {
                 preload="metadata"
                 controls
                 playsInline
-              />
+              >
+                {/* Captions on by default: many people watch with the sound off (sweep R10). */}
+                <track kind="captions" srcLang="en" label="English" src="/junoon-founder.vtt" default />
+              </video>
             </div>
           </Reveal>
         </section>
@@ -365,6 +370,9 @@ export default function AboutPage() {
           <ContactForm />
         </div>
       </section>
+
+      {/* Landing sweep R10: About ends on the next step, as Home does. */}
+      <ClosingBand />
 
       <SiteFooter />
     </div>

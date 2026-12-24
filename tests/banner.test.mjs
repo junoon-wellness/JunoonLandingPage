@@ -111,7 +111,7 @@ test('a page left open hides the banner by itself when the end comes (timer, and
   assert.equal(old.attrs['data-banner'], 'ended')
 })
 test('the server and the script use the same rule, from the one constant', () => {
-  assert.match(read('app/layout.tsx'), /buildSiteScript\(ANDROID_BANNER_LAST_DAY\)/)
+  assert.match(read('app/layout.tsx'), /buildSiteScript\(ANDROID_BANNER_LAST_DAY, FOUNDING_ENDS_AT\)/)
   assert.match(read('components/site/AndroidBanner.tsx'), /bannerEnded\(new Date\(\)\.getTime\(\), ANDROID_BANNER_LAST_DAY\)/)
 })
 
@@ -199,6 +199,12 @@ test('every visible free-weeks line obeys ANDROID_FREE_WEEKS_LIVE (the Home line
     if (f === 'lib/legalContent.ts') continue // the legal words are reviewed by people, see the PR's merge condition
     if (f.startsWith('components/waitlist/')) continue
     const lines = stripComments(read(f)).split('\n')
+    // Words held in lib/landing-copy.ts that a component shows: the component that shows them must gate them.
+    const shownBy = {
+      DOWNLOAD: ['components/site/ClosingBand.tsx'],
+      PLAIN_FREE_LINE: ['components/home/HomeLanding.tsx'],
+      PRICING_FAQ: ['components/pricing/PricingQuestions.tsx', 'app/pricing/page.tsx'],
+    }
     lines.forEach((line, i) => {
       if (!PROMISE.test(line)) return
       const near = lines.slice(Math.max(0, i - 4), i + 1).join('\n')
@@ -214,7 +220,13 @@ test('every visible free-weeks line obeys ANDROID_FREE_WEEKS_LIVE (the Home line
         const name = lines.slice(0, i + 1).join('\n').match(/export const (\w+)(?![\s\S]*export const)/)?.[1]
         if (name === 'HERO_FINE') {
           const home = stripComments(read('components/home/HomeLanding.tsx'))
-          if (!/freeLineClass\(ANDROID_FREE_WEEKS_LIVE\)[^\n]*\n[\s\S]{0,120}HERO_FINE\.free/.test(home)) problems.push(`HERO_FINE line is shown without the gate: ${where}`)
+          if (!/freeLineClass\(ANDROID_FREE_WEEKS_LIVE\)[^\n]*\n[\s\S]{0,200}HERO_FINE\.free/.test(home)) problems.push(`HERO_FINE line is shown without the gate: ${where}`)
+        } else if (name in shownBy) {
+          const users = outside.filter(o => o !== f && new RegExp(`\\b${name}\\b`).test(stripComments(read(o))))
+          for (const o of users) {
+            if (!shownBy[name].includes(o) || !/freeLineClass\(ANDROID_FREE_WEEKS_LIVE\)/.test(read(o)))
+              problems.push(`${name} promises free weeks and ${o} shows it without the gate: ${where}`)
+          }
         } else if (outside.some(o => o !== f && new RegExp(`\\b${name}\\b`).test(stripComments(read(o))))) {
           problems.push(`${name} promises free weeks and is now used, ungated: ${where}`)
         }

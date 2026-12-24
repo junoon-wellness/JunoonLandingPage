@@ -1,6 +1,6 @@
 'use client'
 
-import { Children, cloneElement, isValidElement, useEffect, useRef } from 'react'
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react'
 
 /**
  * A swipe row of full-size app screens (round 4, Kush, 7:18 PM Fri 13 Nov:
@@ -24,12 +24,20 @@ import { Children, cloneElement, isValidElement, useEffect, useRef } from 'react
  *     the row behaves exactly as it did before.
  * One requestAnimationFrame loop nudging scrollLeft; no React state per frame.
  *
+ * Landing sweep A2 (22 Dec 2026): ON PHONES there is no drift at all. The row
+ * is a plain swipe row, one screen at a time, with a dot per screen underneath
+ * (PHONE_QUERY; app/sweep.css hides the copies and the arrows there). ON
+ * COMPUTERS the drift stays and there is a visible pause button beside the
+ * arrows (anything that moves by itself for over 5 seconds needs one).
+ *
  * Pattern, from memory: Apple's App Store and iPhone pages ("Take a closer
  * look" galleries with arrow buttons), Headspace's phone carousels.
  */
 const DRIFT_PX_S = 30
 const RAMP_MS = 1200
 const QUIET_MS = 250
+/** A phone: the same width where app/sweep.css shows the dots and hides the copies. */
+const PHONE_QUERY = '(max-width: 760px)'
 
 /** Width of one set of slides, or 0 when the copies are not shown. */
 function setWidth(el: HTMLElement) {
@@ -43,6 +51,50 @@ export default function ScreenRow({ label, children }: { label: string; children
   const ref = useRef<HTMLDivElement>(null)
   // the drift waits until this time (performance.now()) before moving again
   const quietUntil = useRef(0)
+  // the pause button: state draws it, the ref is read by the drift loop
+  const [paused, setPaused] = useState(false)
+  const pausedRef = useRef(false)
+  // which screen is showing, for the phone's dots
+  const [shown, setShown] = useState(0)
+  const count = Children.count(children)
+
+  const togglePause = () => {
+    pausedRef.current = !pausedRef.current
+    setPaused(pausedRef.current)
+  }
+
+  /** Where each screen starts, from the first. */
+  const stopsOf = (el: HTMLElement) => {
+    const slides = Array.from(el.querySelectorAll<HTMLElement>('.sr-slide:not(.sr-dup)'))
+    return slides.map(s => s.offsetLeft - slides[0].offsetLeft)
+  }
+
+  const goTo = (i: number) => {
+    const el = ref.current
+    if (!el) return
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    el.scrollTo({ left: stopsOf(el)[i] ?? 0, behavior: still ? 'auto' : 'smooth' })
+  }
+
+  // the dots follow the row
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const phone = window.matchMedia(PHONE_QUERY)
+    const onScroll = () => {
+      if (!phone.matches) return
+      const stops = stopsOf(el)
+      // at the very end the last screens cannot reach the left edge: the last dot is the one
+      const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 2
+      let near = 0
+      stops.forEach((s, i) => {
+        if (Math.abs(s - el.scrollLeft) < Math.abs(stops[near] - el.scrollLeft)) near = i
+      })
+      setShown(atEnd ? stops.length - 1 : near)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [])
 
   const go = (dir: 1 | -1) => {
     const el = ref.current
@@ -72,6 +124,7 @@ export default function ScreenRow({ label, children }: { label: string; children
     const el = ref.current
     if (!el) return
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const phone = window.matchMedia(PHONE_QUERY)
     let raf = 0
     let last = 0
     let pos = 0
@@ -85,7 +138,7 @@ export default function ScreenRow({ label, children }: { label: string; children
       raf = requestAnimationFrame(tick)
       const dt = last ? Math.min(t - last, 50) : 0
       last = t
-      if (touch || focus || document.hidden || t < quietUntil.current) {
+      if (pausedRef.current || touch || focus || document.hidden || t < quietUntil.current) {
         speed = 0
         pos = el.scrollLeft
         return
@@ -99,7 +152,7 @@ export default function ScreenRow({ label, children }: { label: string; children
       wrote = el.scrollLeft
     }
     const start = () => {
-      if (raf || mq.matches || !onScreen) return
+      if (raf || mq.matches || phone.matches || !onScreen) return
       el.classList.add('is-drifting')
       pos = el.scrollLeft
       last = 0
@@ -111,7 +164,7 @@ export default function ScreenRow({ label, children }: { label: string; children
       raf = 0
     }
     const onMotionPref = () => {
-      if (!mq.matches) return start()
+      if (!mq.matches && !phone.matches) return start()
       stop()
       el.classList.remove('is-drifting')
     }
@@ -143,6 +196,7 @@ export default function ScreenRow({ label, children }: { label: string; children
     })
     io.observe(el)
     mq.addEventListener('change', onMotionPref)
+    phone.addEventListener('change', onMotionPref)
     el.addEventListener('scroll', onScroll, { passive: true })
     el.addEventListener('touchstart', onTouchStart, { passive: true })
     el.addEventListener('touchend', onTouchEnd, { passive: true })
@@ -153,6 +207,7 @@ export default function ScreenRow({ label, children }: { label: string; children
       stop()
       io.disconnect()
       mq.removeEventListener('change', onMotionPref)
+      phone.removeEventListener('change', onMotionPref)
       el.removeEventListener('scroll', onScroll)
       el.removeEventListener('touchstart', onTouchStart)
       el.removeEventListener('touchend', onTouchEnd)
@@ -181,12 +236,35 @@ export default function ScreenRow({ label, children }: { label: string; children
         {copies}
       </div>
       <div className="sr-nav">
+        <button
+          type="button"
+          className="sr-pause"
+          onClick={togglePause}
+          aria-label={paused ? 'Play the screens' : 'Pause the screens'}
+          title={paused ? 'Play' : 'Pause'}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {paused ? <path d="M8 5l11 7-11 7z" /> : <path d="M9 5v14M15 5v14" />}
+          </svg>
+        </button>
         <button type="button" onClick={() => go(-1)} aria-label="Previous screen">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
         </button>
         <button type="button" onClick={() => go(1)} aria-label="Next screen">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
         </button>
+      </div>
+      <div className="sr-dots" role="group" aria-label="Screens">
+        {Array.from({ length: count }, (_, i) => (
+          <button
+            key={i}
+            type="button"
+            className="sr-dot"
+            aria-label={`Screen ${i + 1} of ${count}`}
+            aria-current={i === shown ? 'true' : undefined}
+            onClick={() => goTo(i)}
+          />
+        ))}
       </div>
     </div>
   )

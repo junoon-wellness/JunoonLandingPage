@@ -13,10 +13,10 @@
 import { LAUNCHING_SOON, LAUNCH_DATE_LABEL } from "@/lib/constants"
 
 const DESCRIPTION_BASE =
-  "An AI wellness coach that brings India's living traditions of yoga, breathwork and meditation into a practice built around your modern life."
+  "An AI Acharya that brings India's living traditions of yoga, breathwork and meditation into a practice built around your modern life."
 
 export const meta = {
-  title: "Junoon - Ancient System, Modern solutions",
+  title: "Junoon: yoga, breathwork and meditation from India",
   // THE LAUNCHING-SOON SWITCH (lib/constants.ts): the Google and link-preview
   // description follows it. With the switch off this is the same string as before.
   description: LAUNCHING_SOON

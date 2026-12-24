@@ -64,7 +64,9 @@ export const url = name => constant(name)?.replace(/^'|'$/g, '')
 /** The store buttons as the source writes them: [{ file, classes: [...], href }]. */
 export function buttons() {
   const out = []
-  const resolve = h => (/^[A-Z_]+$/.test(h) ? url(h) : h)
+  // APP_URL (the web app) lives beside the library's class block, not in lib/constants.ts
+  const appUrl = read('components/library/ClassBlock.tsx').match(/export const APP_URL = ["']([^"']+)["']/)?.[1]
+  const resolve = h => (h === 'APP_URL' ? appUrl : /^[A-Z_]+$/.test(h) ? url(h) : h)
   const link = read('components/site/StoreLink.tsx')
   for (const m of link.matchAll(/<a href=\{(\w+)\}\s+className=\{`\$\{className\} (sw-\w+)`\}/g))
     out.push({ from: 'StoreLink', classes: [m[2]], href: resolve(m[1]) })
@@ -78,7 +80,6 @@ export function buttons() {
   // the web link (a computer only): its href is the APP_URL constant that the library's class block exports
   const web = read('components/site/WebLink.tsx')
   const webClass = web.match(/<a href=\{APP_URL\} className="[^"]*?(sw-\w+)"/)?.[1]
-  const appUrl = read('components/library/ClassBlock.tsx').match(/export const APP_URL = ["']([^"']+)["']/)?.[1]
   if (webClass) out.push({ from: 'WebLink', classes: [webClass], href: appUrl })
   // the two badges
   const google = read('components/site/GooglePlayBadge.tsx')

@@ -851,8 +851,10 @@ html[data-theme='light'] textarea::placeholder {
    only: a transform here would trap the sticky bar and the pricing stage.
    It starts above zero so the largest text still counts as painted at once. */
 @media (prefers-reduced-motion: no-preference) {
-  .pg-in {
-    animation: pg-in 0.6s var(--s-ease) both;
+  /* Only what sits under the menu fades; the menu and the banner keep still
+     (landing sweep A3). `backwards`, so nothing is left animating afterwards. */
+  .pg-in > * > :not(.jh-bar) {
+    animation: pg-in 0.6s var(--s-ease) backwards;
   }
 }
 @keyframes pg-in {

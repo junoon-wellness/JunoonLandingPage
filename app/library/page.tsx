@@ -6,6 +6,8 @@ import SiteHeader from '@/components/site/SiteHeader'
 import PageCrest from '@/components/site/PageCrest'
 import SiteFooter from '@/components/site/SiteFooter'
 import NewsletterJoin from '@/components/waitlist/NewsletterJoin'
+import ClosingBand from '@/components/site/ClosingBand'
+import { LIBRARY_HEADING, LIBRARY_LINE } from '@/lib/landing-copy'
 import Jaali from '@/components/brand/Jaali'
 import { ARTICLE_GROUPS, articleGroup, articleImage, getAllArticles } from '@/lib/library'
 import ArticleFilter from '@/components/library/ArticleFilter'
@@ -26,7 +28,9 @@ import { clean } from '@/lib/text'
 const LIBRARY_JAALI = false // rework 9 Nov: one plain ground, as on the home page
 
 /**
- * LV5-017 — /library. Newsletter block at top, then the 20 real articles
+ * LV5-017 — /library. A title and one line, then the classes and articles
+ * (landing sweep R6, Wed 23 Dec 2026: the newsletter is now a slim strip below
+ * them, and the page ends on the closing band, R8). The 20 real articles
  * pulled by scripts/pull-library.mjs, then a plain link out to the app's
  * own public /education route. No recipes section (not built, per the
  * ticket). Fully static — no client fetch to Supabase.
@@ -42,6 +46,7 @@ export const metadata: Metadata = {
   description: clean(
     'Articles and videos on Ayurveda, yoga and breathwork from Junoon, plus updates by email.'
   ),
+  alternates: { canonical: '/library' },
 }
 
 // No `searchParams` read here (unlike Home) on purpose: the ticket calls
@@ -76,10 +81,11 @@ export default function LibraryPage() {
       <SiteHeader current="/library" />
       <PageCrest />
 
-      <NewsletterJoin source={source} firstSection />
+      <header className="lb-head">
+        <h1>{LIBRARY_HEADING}</h1>
+        <p>{LIBRARY_LINE}</p>
+      </header>
 
-      {/* Kush, 2026-08-23: toran divider between the newsletter and the articles */}
-      <Toran />
       {/* Arnav, Sat 21 Nov 2026: "add another tab for videos please so there will
           be two tabs". Articles stays exactly as it was; the "Articles" label is
           now the first tab. */}
@@ -173,6 +179,12 @@ export default function LibraryPage() {
           </>
         }
       />
+
+      {/* Kush, 2026-08-23: toran divider between the newsletter and the articles */}
+      <Toran />
+      <NewsletterJoin source={source} />
+
+      <ClosingBand />
 
       <SiteFooter />
     </div>
