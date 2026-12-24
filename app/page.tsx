@@ -1,4 +1,8 @@
+import type { Metadata } from "next";
 import HomeLanding from "@/components/home/HomeLanding";
+import StructuredData from "@/components/site/StructuredData";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 /**
  * The junoonwellness.com home page.
@@ -12,5 +16,10 @@ import HomeLanding from "@/components/home/HomeLanding";
  * longer rendered here; its files stay on disk, unchanged from main.
  */
 export default function Home() {
-  return <HomeLanding />;
+  return (
+    <>
+      <StructuredData />
+      <HomeLanding />
+    </>
+  );
 }

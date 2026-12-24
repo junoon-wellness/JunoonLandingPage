@@ -1,28 +1,26 @@
 'use client'
 
-import { motion, type Transition } from 'framer-motion'
-import type { CSSProperties, ElementType, ReactNode } from 'react'
+import { motion } from 'framer-motion'
+import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from 'react'
 
 /**
  * The page's one reveal primitive (spec §A3).
  *
- * Replaces the old `[data-reveal]` + one-shot IntersectionObserver in
- * WaitlistPageV2. That observer collected whatever existed at mount and
- * unobserved each element as it fired, so anything mounted later stayed at
- * opacity 0 forever. `whileInView` is per-element and has no such window.
+ * SENT VISIBLE (landing sweep A5, 22 Dec 2026): the server HTML carries no
+ * hidden state, so words never wait for the script. Once the script runs, a
+ * block that is still BELOW the screen is set to its start position and plays
+ * its entrance when it scrolls into view; a block already on screen is left
+ * alone. The same pattern as components/home/InView.tsx; the CSS is in
+ * app/sweep.css (`.jn-rv`).
  *
- * REDUCED MOTION is handled in CSS, not here: every reveal carries
- * `.jn-reveal`, and globals.css neutralises the inline transform/opacity for
- * that class inside a `prefers-reduced-motion` block. Branching the component
- * tree on a JS media query instead would either flash hidden content for a
- * frame or disagree with the server render.
+ * REDUCED MOTION: it never arms, so the final state just shows.
  */
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
 export interface RevealProps {
   children: ReactNode
-  /** Rendered element. Anything motion() can wrap. */
+  /** Rendered element. */
   as?: ElementType
   /** Seconds. Use for hand-tuned staircases; prefer `<RevealGroup>` for lists. */
   delay?: number
@@ -34,8 +32,6 @@ export interface RevealProps {
   scale?: number
   /** Fraction of the element that must be visible before it fires. */
   amount?: number
-  /** Animate every time it scrolls into view instead of once. */
-  repeat?: boolean
   className?: string
   style?: CSSProperties
   id?: string
@@ -43,33 +39,60 @@ export interface RevealProps {
 
 export default function Reveal({
   children,
-  as = 'div',
+  as: Tag = 'div',
   delay = 0,
   duration = 0.7,
   y = 18,
   x = 0,
   scale = 1,
   amount = 0.2,
-  repeat = false,
   className = '',
   style,
   id,
 }: RevealProps) {
-  const MotionTag = motion[as as 'div']
-  const transition: Transition = { duration, delay, ease: EASE }
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || !('IntersectionObserver' in window)) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // already on screen (or above it): leave it as it was sent
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+    el.dataset.rv = 'ready'
+    const io = new IntersectionObserver(
+      entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          el.dataset.rv = 'in'
+          io.disconnect()
+        }
+      },
+      { threshold: amount, rootMargin: '0px 0px -8% 0px' },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      delete el.dataset.rv
+    }
+  }, [amount])
 
   return (
-    <MotionTag
+    <Tag
+      ref={ref}
       id={id}
-      className={`jn-reveal ${className}`.trim()}
-      style={style}
-      initial={{ opacity: 0, y, x, scale }}
-      whileInView={{ opacity: 1, y: 0, x: 0, scale: 1 }}
-      viewport={{ once: !repeat, amount, margin: '0px 0px -8% 0px' }}
-      transition={transition}
+      className={`jn-reveal jn-rv ${className}`.trim()}
+      style={
+        {
+          '--rv-x': `${x}px`,
+          '--rv-y': `${y}px`,
+          '--rv-s': scale,
+          '--rv-t': `${duration}s`,
+          '--rv-d': `${delay}s`,
+          ...style,
+        } as CSSProperties
+      }
     >
       {children}
-    </MotionTag>
+    </Tag>
   )
 }
 

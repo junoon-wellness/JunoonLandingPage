@@ -28,6 +28,14 @@ html:not([data-device='ios']):not([data-device='other']) .sw-not-android {
   display: none !important;
 }
 
+/* THE FOUNDING OFFER (lib/siteScript.ts job 4, components/site/Founding.tsx).
+   A founding line shows only while the script says the offer is on; after the
+   date, or with scripts off, the plain words show instead. */
+html:not([data-founding='on']) .fo-on,
+html[data-founding='on'] .fo-over {
+  display: none !important;
+}
+
 /* The target of the top bar's button on a computer: clear of the sticky top bar. */
 #get {
   scroll-margin-top: 96px;

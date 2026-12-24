@@ -9,6 +9,8 @@ import SiteFooter from '@/components/site/SiteFooter'
 import SiteHeader from '@/components/site/SiteHeader'
 import LimbsWheel from '@/components/home/LimbsWheel'
 import ScreenRow from '@/components/home/ScreenRow'
+import ClosingBand from '@/components/site/ClosingBand'
+import Founding from '@/components/site/Founding'
 import {
   CLASSES,
   COACH,
@@ -20,6 +22,7 @@ import {
   JSCORE,
   LEARN,
   LEARN_ARTICLE_SLIDE,
+  PLAIN_FREE_LINE,
 } from '@/lib/landing-copy'
 import FreeWeeksLine from '@/components/site/FreeWeeksLine'
 
@@ -56,19 +59,30 @@ function TopSection() {
         <h1>{HERO_HEADLINE}</h1>
         <p className="lede">{HERO_SUB}</p>
       </div>
-      {/* Round 2 of the first screen (Kush, Fri 13 Nov): components/home/HeroThread.tsx.
-          The round 1 map (IndiaMiniature) and gallery (HeroGallery) stay on disk. */}
-      <HeroThread />
+      {/* Landing sweep R1 (Kush, Wed 23 Dec 2026): the founding line and the store
+          buttons sit directly under the intro (Calm's button under its headline). */}
       <div className="h4-offer">
         {/* LV5-090: this line (free weeks, the $4.99 founding price) is for iPhone, iPad and computer visitors only while ANDROID_FREE_WEEKS_LIVE is false. */}
         <p className={['fine', freeLineClass(ANDROID_FREE_WEEKS_LIVE)].filter(Boolean).join(' ')}>
-          <b>{HERO_FINE.lead}</b> <FreeWeeksLine plain={HERO_FINE.free} /> {HERO_FINE.rest}
+          <Founding after={<FreeWeeksLine plain={PLAIN_FREE_LINE} />}>
+            <b>{HERO_FINE.lead}</b> <FreeWeeksLine plain={HERO_FINE.free} /> {HERO_FINE.rest}
+          </Founding>
         </p>
         {/* LV5-090: id="get" is where the top bar's button jumps to on a computer; the store buttons follow the visitor's device.
             The "2 WEEKS FREE" link that stood here is gone (Arnav, HQ Sat 19 Dec 2026, msg 61612618); the line above says it. */}
         <div className="ctas" id="get">
           <StoreBadges size="nav" />
           {/* A computer also gets a plain link to the web app; phones keep their one store button. */}
+          <WebLink />
+        </div>
+      </div>
+      {/* Round 2 of the first screen (Kush, Fri 13 Nov): components/home/HeroThread.tsx.
+          The round 1 map (IndiaMiniature) and gallery (HeroGallery) stay on disk. */}
+      <HeroThread />
+      {/* R1: the button row stays lower down too, without repeating the line. */}
+      <div className="h4-offer hx-again">
+        <div className="ctas">
+          <StoreBadges size="nav" />
           <WebLink />
         </div>
       </div>
@@ -117,9 +131,9 @@ function HowItWorksSection() {
    the new reader follows the Learn tab. */
 const INSIDE_SLIDES: { src: string; alt: string; title: string; body: string }[] = [
   { src: '/landing/home.jpg', alt: 'The Home screen: today’s session, the Samadhi Score ring and a note from your Acharya', title: HOME_SLIDE.title, body: HOME_SLIDE.body },
-  { src: '/landing/day1-coach-chat.jpg', alt: 'The coach chat on day one', title: COACH.heading, body: COACH.body },
+  { src: '/landing/day1-coach-chat.jpg', alt: 'Your Acharya chat on day one', title: COACH.heading, body: COACH.body },
   { src: '/landing/day-briefing.jpg', alt: 'Your day: the morning sheet with today’s plan and a Looks good button', title: COACH.cards[1].title, body: COACH.cards[1].body },
-  { src: '/landing/four-coaches.jpg', alt: 'Choosing your coach’s voice', title: COACH.cards[2].title, body: COACH.cards[2].body },
+  { src: '/landing/four-coaches.jpg', alt: 'Choosing the voice for your sessions', title: COACH.cards[2].title, body: COACH.cards[2].body },
   { src: '/landing/library-appstore.jpg', alt: 'The class library', title: CLASSES.cards[0].title, body: CLASSES.cards[0].body },
   { src: '/landing/learn-tab.jpg', alt: 'The Learn tab, with a picture on every article', title: LEARN.heading, body: LEARN.body },
   { src: '/landing/learn-article.jpg', alt: 'An article open in the reader, with a Listen button', title: LEARN_ARTICLE_SLIDE.title, body: LEARN_ARTICLE_SLIDE.body },
@@ -158,6 +172,8 @@ export default function HomeLanding() {
         <InsideSection />
         {/* Arjav, Sun 15 Nov: the Samadhi Score section sits below Inside the app. */}
         <HowItWorksSection />
+        {/* R2: Home ends on the closing band. */}
+        <ClosingBand />
       </main>
       <SiteFooter />
     </div>

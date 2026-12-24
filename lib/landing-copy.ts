@@ -20,16 +20,38 @@
  */
 
 /**
+ * THE FOUNDING OFFER'S END (Kush, HQ Wed 23 Dec 2026 7:37 PM: "140 extend to
+ * March 1st"). This is the one place the date lives. Year-month-day; the last
+ * day the offer can be joined, in New York time. After it, every founding line
+ * and the struck-out price hide themselves and the plain line "Your first two
+ * weeks are free." shows: the head script (lib/siteScript.ts) marks <html>
+ * and app/store-switch.css does the rest (components/site/Founding.tsx).
+ * No imports in this file, so tests/*.test.mjs can load it as it is.
+ */
+export const FOUNDING_LAST_DAY = '2027-03-01'
+/** Midnight at the END of that day in New York. -05:00 is New York's offset on that date (before US clocks change on 14 March 2027). */
+export const FOUNDING_ENDS_AT = Date.parse(FOUNDING_LAST_DAY + 'T24:00:00-05:00')
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+const [lastYear, lastMonth, lastDay] = FOUNDING_LAST_DAY.split('-').map(Number)
+/** The date as a member reads it: "1 March 2027". */
+export const FOUNDING_DATE_WORDS = `${lastDay} ${MONTHS[lastMonth - 1]} ${lastYear}`
+/** True while the offer can still be joined. */
+export const foundingOpen = (nowMs: number): boolean => nowMs < FOUNDING_ENDS_AT
+/** What is left of the founding lines once the date has passed. */
+export const PLAIN_FREE_LINE = 'Your first two weeks are free.'
+
+/**
  * The founding offer, live in App Store Connect as a permanent price (Kush,
  * Mon 9 Nov, 4:21 PM: "founders price is live in appstore connect and it is
  * a permanent price so both are true they can be on the landing page").
  * Kush, Thu 12 Nov, 10:47 AM: the offer runs till the end of the year, $4.99
  * instead of $8.99, for life. It is no longer "the first 100". Showing the
  * $8.99 it replaces is allowed (this supersedes the 12 Oct no-$8.99 rule).
- * When 31 December 2026 passes, these lines must come out (see the PR).
+ * The end date moved to 1 March 2027 (Kush, 23 Dec 2026), and the lines now
+ * take themselves down after it (FOUNDING_LAST_DAY above).
  */
 export const FOUNDING_LINE =
-  'Join by 31 December 2026 and pay $4.99 a month instead of $8.99, for life.'
+  `Join by ${FOUNDING_DATE_WORDS} and pay $4.99 a month instead of $8.99, for life.`
 
 /* ── The top ─────────────────────────────────────────────────────────────── */
 
@@ -39,7 +61,7 @@ export const NAV_CTA = 'Join Junoon for Free'
 export const NAV_LOGIN = 'Log in'
 export const NAV_LOGIN_URL = 'https://app.junoonwellness.com/web'
 
-export const HERO_HEADLINE = 'Connecting Ancient India With Modern Life'
+export const HERO_HEADLINE = 'Connecting ancient India with modern life'
 
 export const HERO_SUB =
   'Junoon brings back the practices of ancient India, and connects them under one system to fit your modern day life. Yoga, meditation and breathwork rooted in exactly how the practices were taught in India.'
@@ -64,12 +86,12 @@ export const HERO_FINE = {
   lead: 'Founding members:',
   // Arnav, 5:36 PM Sat 14 Nov: the short form on the first screen; the full line stays below.
   free: 'First two weeks are free.',
-  rest: 'Join by 31 December 2026 and pay $4.99 a month.',
+  rest: `Join by ${FOUNDING_DATE_WORDS} and pay $4.99 a month.`,
 }
 
 /** The eight features around the drawn phone: four left, four right. */
 export const FEATURES = [
-  { title: 'Your personalized coach' },
+  { title: 'Your personal Acharya' },
   { title: 'Sessions built for your life' },
   { title: 'Pranayama on demand' },
   { title: 'Guided meditations' },
@@ -90,13 +112,13 @@ export const FEATURES = [
  * review page). `feature` is the index into FEATURES.
  */
 export const HERO_THREAD = [
-  { practice: 'Coach', gloss: 'A guide who truly knows you', feature: 0, src: '/landing/coach-appstore.jpg', alt: 'Your Acharya chat in the app' },
+  { practice: 'Acharya', gloss: 'Knows you, day by day', feature: 0, src: '/landing/coach-appstore.jpg', alt: 'Your Acharya chat in the app' },
   { practice: 'Asana', gloss: 'Movement of the body', feature: 1, src: '/landing/day2-session.jpg', alt: 'A session playing, with the poses coming up next' },
   { practice: 'Pranayama', gloss: 'Regulation of the breath', feature: 2, src: '/landing/breathwork.jpg', alt: 'A breathwork session, mid breath' },
   { practice: 'Dhyana and Dharana', gloss: 'Meditation', feature: 3, src: '/landing/sit.jpg', alt: 'The sit screen: a quiet timer with the banyan tree behind it' },
   { practice: 'Abhyasa', gloss: 'Unwavering practice', feature: 4, src: '/landing/library-appstore.jpg', alt: 'The class library' },
-  { practice: 'Svadhyaya', gloss: 'Study of the self', feature: 5, src: '/landing/coach-voices.jpg', alt: 'The evening reflection with the coach' },
-  { practice: "Patanjali's 8 limbs", gloss: 'Patanjali’s complete system', feature: 7, src: '/landing/jscore.jpg', alt: 'The Samadhi Score as a lotus, with the eight limbs around it' },
+  { practice: 'Svadhyaya', gloss: 'Study of the self', feature: 5, src: '/landing/coach-voices.jpg', alt: 'The evening reflection with your Acharya' },
+  { practice: "Patanjali's 8 limbs", gloss: 'The complete system', feature: 7, src: '/landing/jscore.jpg', alt: 'The Samadhi Score as a lotus, with the eight limbs around it' },
 ] as const
 
 /**
@@ -115,7 +137,7 @@ export const TWO_WEEKS = {
   days: [
     {
       label: 'Day 1',
-      title: 'Meet your coach',
+      title: 'Meet your Acharya',
       body: 'Ten short questions, a welcome film from our founder Arjav and your first session.',
     },
     {
@@ -134,20 +156,20 @@ export const TWO_WEEKS = {
 /* ── Section 3: meet your coach ──────────────────────────────────────────── */
 
 export const COACH = {
-  eyebrow: 'Your coach',
-  heading: 'A coach that learns your week.',
-  body: 'Your coach remembers your sleep, your stress and your needs, then builds each session around the time and energy you have.',
+  eyebrow: 'Your Acharya',
+  heading: 'An Acharya that learns your week.',
+  body: 'Your Acharya remembers your sleep, your stress and your needs, then builds each session around the time and energy you have.',
   cards: [
     { title: "Today's session", body: 'Built around your body, your time and your day.' },
     {
       title: 'Your day briefing',
-      body: 'Each morning your coach checks in and explains why your setup looks like it does.',
+      body: 'Each morning your Acharya checks in and explains why your setup looks like it does.',
     },
     {
-      title: 'Four coaches',
-      body: 'Acharya, Anjali, Aria or Arjav talks you through each session.',
+      title: 'Four voices',
+      body: 'Aman, Anjali, Aria or Arjav talks you through each session.',
     },
-    { title: 'Nightly reflection', body: 'Reflect on each day with your coach.' },
+    { title: 'Nightly reflection', body: 'Reflect on each day with your Acharya.' },
   ],
 }
 
@@ -245,7 +267,7 @@ export const LEARN_ARTICLE_SLIDE = {
 export const LEARN = {
   eyebrow: 'Learn',
   heading: 'Read where the roots come from.',
-  body: 'Short articles and guides on the teachers and texts behind the practice, free to read in the app.',
+  body: 'Short articles on the teachers and texts behind the practice, free to read in the app.',
   /** The three article titles are real library entries (content/library). */
   articles: [
     {
@@ -278,19 +300,67 @@ export const PRICING = {
   plans: [
     {
       name: 'Founders pricing',
-      price: '$4.99 per month, for life, if you join by 31 December 2026',
+      price: `$4.99 per month, for life, if you join by ${FOUNDING_DATE_WORDS}`,
       included: 'Lifetime deal, as a thank you from our junoon team',
     },
     {
-      name: 'After 31 December 2026',
+      name: `After ${FOUNDING_DATE_WORDS}`,
       price: '$8.99 per month',
       included: 'Everything included',
     },
   ],
 }
 
-/* Section 10 (questions) was deleted by LV5-090: nothing displayed it, and its
-   answers named only the iPhone and the App Store ("Android is coming"). */
+/* ── Section 10: the money questions, on /pricing ─────────────────────────
+   Landing sweep R4 (Kush, Wed 23 Dec 2026). The old questions were deleted by
+   LV5-090 because they named only the iPhone; these answer for iPhone, Android
+   and web. Where each answer comes from: the Terms (4.3 and 4.4, the charge and
+   the store cancel paths), the web app's Membership page (the web cancel path),
+   and the Android app (no "Sign in with Apple" there). Headspace puts
+   "Frequently asked questions" under its plans. Words for okay. */
+
+export const RENEWAL_LINE = 'If you subscribe, your plan renews every month until you cancel.'
+
+export const PRICING_FAQ = {
+  heading: 'Frequently asked questions',
+  charged: {
+    q: 'When am I charged?',
+    a: [
+      'Not during your first two weeks, and nothing is charged when they end unless you subscribe.',
+      'When you subscribe, you are charged right away, or at the end of a free trial if one is offered.',
+    ],
+  },
+  cancel: {
+    q: 'How do I cancel?',
+    a: [
+      'iPhone: open Settings, tap your name, then Subscriptions.',
+      'Android: open Google Play, then Subscriptions.',
+      'Web: sign in, open Account, then Membership, then Cancel membership.',
+      'You keep access until the end of the period you paid for.',
+    ],
+  },
+  account: {
+    q: 'Is it one account on iPhone, Android and web?',
+    a: [
+      'Yes. Sign in the same way on each and you get the same account and membership.',
+      'The Android app does not offer Sign in with Apple, so if you joined with Apple, use your iPhone or the web.',
+    ],
+  },
+  /** Gone with the other founding lines once the date has passed. */
+  after: {
+    q: `What happens after ${FOUNDING_DATE_WORDS}?`,
+    a: [
+      `New members pay $8.99 a month. If you join by ${FOUNDING_DATE_WORDS}, you keep $4.99 a month for life.`,
+    ],
+  },
+}
+
+/** The line under the closing band's buttons (Calm: "Cancel anytime"). */
+export const CANCEL_ANYTIME = 'Cancel anytime.'
+
+/** /library's title and its one line (R6). */
+export const LIBRARY_HEADING = 'The Junoon library'
+export const LIBRARY_LINE = 'Classes and articles on yoga, breathwork, meditation and Ayurveda.'
 
 /* ── Section 11 and 12: download, footer ─────────────────────────────────── */
 

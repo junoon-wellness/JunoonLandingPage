@@ -1,6 +1,7 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { LegalDoc } from "@/lib/legalContent";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
 
 // Turn emails and URLs inside a string into clickable links.
 const TOKEN = /([\w.+-]+@[\w-]+\.[\w.-]+)|(https?:\/\/[^\s)]+)/g;
@@ -31,16 +32,12 @@ function linkify(text: string): ReactNode[] {
 
 export default function LegalDocument({ doc }: { doc: LegalDoc }) {
   return (
-    <main className="min-h-screen bg-cream px-6 py-14 text-bark sm:px-10">
+    <div id="top">
+    {/* The shared top menu and footer (landing sweep B5); the light reading area stays. */}
+    <SiteHeader />
+    <main className="bg-cream px-6 py-10 text-bark sm:px-10">
       <div className="mx-auto max-w-3xl">
-        <Link
-          href="/"
-          className="inline-flex items-baseline gap-1 font-serif text-2xl font-light text-bark transition-colors hover:text-clay"
-        >
-          Junoon<span className="text-clay">.</span>
-        </Link>
-
-        <header className="mt-10 border-b border-linen pb-8">
+        <header className="border-b border-linen pb-8">
           <h1 className="font-serif text-4xl font-normal leading-tight">{doc.title}</h1>
           <p className="mt-3 font-sans text-base text-soil">{doc.subtitle}</p>
           <p className="mt-1 font-mono text-xs uppercase tracking-wide text-driftwood">
@@ -105,7 +102,7 @@ export default function LegalDocument({ doc }: { doc: LegalDoc }) {
                 );
               case "table":
                 return (
-                  <div key={i} className="mt-6 overflow-x-auto">
+                  <div key={i} className="mt-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     <table className="w-full border-collapse text-left font-sans text-sm">
                       <thead>
                         <tr>
@@ -141,5 +138,7 @@ export default function LegalDocument({ doc }: { doc: LegalDoc }) {
         </article>
       </div>
     </main>
+    <SiteFooter />
+    </div>
   );
 }

@@ -2,6 +2,7 @@
 // inside node:vm against a pretend browser. Nothing here is a copy of the script.
 import vm from 'node:vm'
 import { buildSiteScript } from '../lib/siteScript.ts'
+import { FOUNDING_ENDS_AT } from '../lib/landing-copy.ts'
 
 export const UA = {
   iphone:
@@ -44,6 +45,7 @@ export function loadPage({
   maxTouchPoints = 0,
   now = '2026-12-20T17:00:00Z',
   lastDay = '2027-01-14',
+  foundingEndsAt = FOUNDING_ENDS_AT,
   storage = 'ok',
   stored = {},
 } = {}) {
@@ -98,7 +100,7 @@ export function loadPage({
     Date: clockedDate(clock),
     setTimeout: (fn, ms) => timers.push({ fn, ms }),
   })
-  vm.runInContext(buildSiteScript(lastDay), context)
+  vm.runInContext(buildSiteScript(lastDay, foundingEndsAt), context)
   return {
     attrs,
     store,

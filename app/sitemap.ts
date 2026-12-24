@@ -7,7 +7,7 @@ import { getLibraryVideos, videoSlug } from '@/lib/videos'
  */
 const BASE_URL = 'https://junoonwellness.com'
 
-const STATIC_PATHS = ['/', '/pricing', '/library', '/about', '/privacy', '/terms']
+const STATIC_PATHS = ['/', '/pricing', '/library', '/about', '/contact', '/privacy', '/terms']
 
 /**
  * Article slugs come from the exact same source

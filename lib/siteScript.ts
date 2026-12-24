@@ -1,6 +1,6 @@
 /**
  * LV5-090: the one tiny script that runs in <head> before the page paints, on
- * every page (app/layout.tsx). It does three jobs, each in a try block so a
+ * every page (app/layout.tsx). It does four jobs, each in a try block so a
  * blocked browser feature never stops the page:
  *
  *   1. DEVICE. Sets data-device="ios" | "android" | "other" on <html>. The
@@ -31,6 +31,11 @@
  *      settings): the close still works for the page and for every page
  *      reached by a link inside the site (the layout, and so <html>, is
  *      kept), it is just not remembered after the tab is closed.
+ *   4. THE FOUNDING OFFER. Sets data-founding="on" while the offer can still
+ *      be joined and "over" after (foundingEndsAt, lib/landing-copy.ts), and
+ *      re-checks each hour and when the page is shown again. The founding
+ *      lines show ONLY when it says "on" (app/store-switch.css), so a page
+ *      built earlier never promises an ended price, scripts on or off.
  *
  * Plain ES5 on purpose and no imports: tests/*.test.mjs run this exact text
  * in node:vm against pretend browsers.
@@ -50,10 +55,22 @@ export function bannerEnded(nowMs: number, lastDay: string): boolean {
   return nowMs >= bannerEndsAt(lastDay)
 }
 
-export function buildSiteScript(lastDay: string): string {
+export function buildSiteScript(lastDay: string, foundingEndsAt: number): string {
   return `(function(){
 var root=document.documentElement;
+var FEND=${foundingEndsAt};
+function founding(){
+try{root.setAttribute('data-founding',Date.now()<FEND?'on':'over');}catch(e){}
+}
+try{
+(function f(){
+founding();
+if(Date.now()<FEND){setTimeout(f,Math.min(FEND-Date.now()+1000,${HOUR_MS}));}
+})();
+document.addEventListener('visibilitychange',founding);
+}catch(e){}
 var END=${bannerEndsAt(lastDay)};
+try{document.addEventListener('touchstart',function(){},{passive:true});}catch(e){}
 var KEY=${JSON.stringify(BANNER_CLOSED_KEY)};
 var closed=false;
 try{

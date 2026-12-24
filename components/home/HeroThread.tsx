@@ -13,25 +13,28 @@ import { FEATURES, HERO_THREAD } from '@/lib/landing-copy'
  *  - India as C drew it, a field of dots; all four pieces (map, pills, words,
  *    phone) scaled to each other;
  *  - the connecting lines are gone. The one quiet join left is a thin timer
- *    bar under the feature that is on (Kush's pick, 6:54 PM Fri 13 Nov);
+ *    bar (Kush's pick, 6:54 PM Fri 13 Nov). Since the landing sweep of 22 Dec
+ *    (A1) it fills on the practice that is on, so people see it will move and
+ *    can tap one;
  *  - no mark on the map (Kush's pick, same time); the dots are only a little
  *    brighter around the north;
- *  - seven features (Your Samadhi AND On demand classes), a turn about every
- *    3 seconds, and it draws in Light as well as Dark (app/theme.css).
+ *  - seven features (Your Samadhi AND On demand classes), a turn every 5.5
+ *    seconds (3 before the sweep, A1), and it draws in Light as well as Dark
+ *    (app/theme.css).
  *
  * Patterns borrowed, from memory, not re-checked today: Apple's iPhone pages
  * (a feature list beside one device, the list item that is on is bright and
  * the rest dim) and Linear / Oura's auto-advancing tabs (the thin bar that
  * fills while a tab is on).
  *
- * Motion: one feature every 3 s. It waits while the hero is off screen or the
+ * Motion: one feature every 5.5 s. It waits while the hero is off screen or the
  * tab is hidden, holds while a pointer is on the practice buttons or keyboard
  * focus is in it, and carries on from whatever someone picks. With
  * prefers-reduced-motion it never turns by itself and nothing slides (picking
  * still works). Without JavaScript the first feature shows.
  */
 
-const TURN_MS = 3000
+const TURN_MS = 5500
 
 const ICONS: React.ReactNode[] = [
   // Guru: a person
@@ -127,7 +130,7 @@ export default function HeroThread() {
     return () => io.disconnect()
   }, [])
 
-  // One timeout per step (not an interval), so a pick restarts the full 3 s.
+  // One timeout per step (not an interval), so a pick restarts the full turn.
   useEffect(() => {
     if (still || held || !visible) return
     const t = window.setTimeout(() => {
@@ -179,6 +182,8 @@ export default function HeroThread() {
               <b>{t.practice}</b>
               <small>{t.gloss}</small>
             </span>
+            {/* a line that fills while this practice is on (re-keyed per turn) */}
+            {i === on ? <i key={`bar-${on}`} className="hx-bar" aria-hidden="true" /> : null}
           </button>
         ))}
       </div>
@@ -189,8 +194,6 @@ export default function HeroThread() {
             <button type="button" aria-pressed={i === on} onClick={() => setOn(i)}>
               {FEATURES[t.feature].title}
             </button>
-            {/* the join: a bar that fills while this one is on (re-keyed per turn) */}
-            {i === on ? <i key={`bar-${on}`} className="hx-bar" aria-hidden="true" /> : null}
           </li>
         ))}
       </ol>

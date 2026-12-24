@@ -10,6 +10,9 @@ import {
 import CheckMark from './CheckMark'
 import FeatureIcon, { type FeatureIconName } from './FeatureIcon'
 import FreeWeeksLine from '@/components/site/FreeWeeksLine'
+import Founding from '@/components/site/Founding'
+import WebLink from '@/components/site/WebLink'
+import { FOUNDING_DATE_WORDS, RENEWAL_LINE } from '@/lib/landing-copy'
 
 /**
  * THE PLAN CARD.
@@ -48,7 +51,7 @@ import FreeWeeksLine from '@/components/site/FreeWeeksLine'
  */
 const FEATURES: { label: string; icon: FeatureIconName }[] = [
   { label: 'Weekly plan', icon: 'plan' },
-  { label: 'AI coach', icon: 'coach' },
+  { label: 'Your Acharya', icon: 'coach' },
   { label: 'Guided meditation and breathwork', icon: 'meditation' },
   { label: 'Yoga and movement', icon: 'yoga' },
   // LV5-031 (Kush, 2026-08-23): 'Weekly ritual' row removed — five rows now.
@@ -72,7 +75,7 @@ export default function PricingCard() {
         </p>
 
         {/* JV3-307: the pill labels the PRICE, not the free month (the free
-            month is for everyone; the founding price runs till 31 December 2026). Desktop
+            month is for everyone; the founding price runs till FOUNDING_LAST_DAY, lib/landing-copy.ts). Desktop
             position is unchanged - the pill is absolute in the card corner
             there; at <=540px it is in flow and now sits above the price row. */}
 
@@ -81,18 +84,33 @@ export default function PricingCard() {
             SaaS limited-time-price pattern). The line under it says plainly
             that it is a limited-time founding price. Marketed as an end-of-year
             special; the App Store sign-up limit is setup, not marketing. */}
+        {/* After the founding offer's last day the struck price and the founding
+            price give way to the regular price (components/site/Founding.tsx). */}
         <div className="pr-price-row">
-          <span className="pr-price-was">
-            <span className="pr-sr-only">Regular price </span>
-            <s>$8.99</s>
-          </span>
-          <span className="pr-price">$4.99</span>
-          <span className="pr-price-unit">/month</span>
+          <Founding
+            after={
+              <>
+                <span className="pr-price">$8.99</span>
+                <span className="pr-price-unit">/month</span>
+              </>
+            }
+          >
+            <span className="pr-price-was">
+              <span className="pr-sr-only">Regular price </span>
+              <s>$8.99</s>
+            </span>
+            <span className="pr-price">$4.99</span>
+            <span className="pr-price-unit">/month</span>
+          </Founding>
         </div>
 
-        <p className="pr-offer-line">
-          Join by 31 December 2026 and keep this price for life.
-        </p>
+        <Founding as="div">
+          <p className="pr-offer-line">
+            Join by {FOUNDING_DATE_WORDS} and keep this price for life.
+          </p>
+        </Founding>
+        {/* Calm prints its renewal terms under the trial button (sweep R4). */}
+        <p className="pr-renewal">{RENEWAL_LINE}</p>
 
         <ul className="pr-checklist">
           {FEATURES.map((f, i) => (
@@ -113,17 +131,19 @@ export default function PricingCard() {
           {/* Side by side, not stacked (Arnav, HQ Sat 19 Dec 2026, msg ff2d044a). */}
           <div className="pr-stores">
             <StoreBadges size="nav" />
+            {/* A computer also gets the browser link Home has (sweep R5); phones keep their store. */}
+            <WebLink />
           </div>
           {/* THE LAUNCHING-SOON SWITCH (lib/constants.ts): off = the original two lines. */}
           <span className="pr-cta-sub">
             {LAUNCHING_SOON
               ? `Launching ${LAUNCH_DATE_LABEL}. We will email you when the app opens`
-              : 'Subscribe in the app'}
+              : 'Subscribe in the app or on the web'}
           </span>
           <span className="pr-cta-fine">
             {LAUNCHING_SOON
               ? 'Cancel anytime in the App Store, once we launch.'
-              : 'Cancel anytime in the App Store or Google Play.'}
+              : 'Cancel anytime in the App Store, Google Play or on the web.'}
           </span>
           {LAUNCHING_SOON && (
             <a href={APP_STORE_URL} className="v2-link v2-earlyaccess-link">

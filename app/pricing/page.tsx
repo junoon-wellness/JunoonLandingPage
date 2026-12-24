@@ -4,6 +4,8 @@ import PageCrest from '@/components/site/PageCrest'
 import SiteFooter from '@/components/site/SiteFooter'
 import PricingCard from '@/components/pricing/PricingCard'
 import PricingStage from '@/components/pricing/PricingStage'
+import PricingQuestions from '@/components/pricing/PricingQuestions'
+import { FOUNDING_DATE_WORDS, foundingOpen } from '@/lib/landing-copy'
 import Jaali from '@/components/brand/Jaali'
 import { clean } from '@/lib/text'
 
@@ -42,11 +44,20 @@ const PRICING_JAALI = false // rework 9 Nov: one plain ground, as on the home pa
  * used to call those rows PLACEHOLDERS pending real App Store text; that
  * shipped already (LV5-010/LV5-031) and this comment had drifted.
  */
-export const metadata: Metadata = {
-  title: clean('Pricing - Junoon'),
-  description: clean(
-    'One membership at $8.99 a month. Your first two weeks are free. Join by 31 December 2026 and pay $4.99 a month instead, for life.'
-  ),
+/* The founding offer ends by itself (FOUNDING_LAST_DAY, lib/landing-copy.ts), so
+   this page is rebuilt at most an hour after it: the description follows. */
+export const revalidate = 3600
+
+export function generateMetadata(): Metadata {
+  const founding = ` Join by ${FOUNDING_DATE_WORDS} and pay $4.99 a month instead, for life.`
+  return {
+    title: clean('Pricing - Junoon'),
+    description: clean(
+      'One membership at $8.99 a month. Your first two weeks are free.' +
+        (foundingOpen(new Date().getTime()) ? founding : '')
+    ),
+    alternates: { canonical: '/pricing' },
+  }
 }
 
 /* Arnav, Sat 21 Nov 2026 7:30 PM: "we are just restating the same information. Instead we can focus
@@ -100,6 +111,8 @@ export default function PricingPage() {
           </>
         }
       />
+
+      <PricingQuestions />
 
       <SiteFooter />
     </div>

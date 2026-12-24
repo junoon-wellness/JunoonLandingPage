@@ -56,8 +56,8 @@ const RING_R = 42
 /** Samadhi, the eighth limb, sits in the middle. */
 const CENTRE = 7
 
-/** One limb every 3 s, the same as the hero (components/home/HeroThread.tsx). */
-const TURN_MS = 3000
+/** One limb every 5.5 s, the same as the hero (components/home/HeroThread.tsx). */
+const TURN_MS = 5500
 
 const MOTION_QUERY = '(prefers-reduced-motion: reduce)'
 function subscribeMotion(onChange: () => void) {
@@ -80,8 +80,11 @@ const RING_VARIANT: 'sweep' | 'orbit' = 'orbit'
 /** Round 2 (Kush, 9:30 call Tue 10 Nov: "a version of ... the fan one ...
  * rotating in a circle after it's been fanned out just slowly"): once the ring
  * has fanned out, the seven limbs and their spokes turn slowly round Samadhi,
- * the labels staying upright. `false` brings back the still ring. */
-const RING_SPIN = true
+ * the labels staying upright. Off since the landing sweep of 22 Dec (A1, Kush
+ * "Fix it": the ring steps through the limbs or it turns, not both; the
+ * stepping teaches something and holds the chips still to tap). `true` brings
+ * the turn back. */
+const RING_SPIN: boolean = false
 
 export default function LimbsWheel({ children }: { children: ReactNode }) {
   const [sel, setSel] = useState(CENTRE)

@@ -5,6 +5,7 @@ import { clean } from "@/lib/text";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import AndroidBanner from "@/components/site/AndroidBanner";
 import { ANDROID_BANNER_LAST_DAY } from "@/lib/constants";
+import { FOUNDING_ENDS_AT } from "@/lib/landing-copy";
 import { buildSiteScript } from "@/lib/siteScript";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
@@ -18,6 +19,8 @@ import "./theme.css";
 // Android launch (LV5-090): the store switch, the banner and the Android
 // section. Last, so it wins ties.
 import "./store-switch.css";
+// The landing sweep of 22 Dec (closing band, questions, motion, press feel).
+import "./sweep.css";
 
 /*
  * Fonts are WOFF2, subset to Latin (2026-09-01).
@@ -43,15 +46,15 @@ import "./store-switch.css";
  */
 const cormorant = localFont({
   src: [
-    { path: "../public/fonts/CormorantGaramond[wght].woff2", style: "normal" },
-    { path: "../public/fonts/CormorantGaramond-Italic[wght].woff2", style: "italic" },
+    { path: "../public/fonts/CormorantGaramond-wght.woff2", style: "normal" },
+    { path: "../public/fonts/CormorantGaramond-Italic-wght.woff2", style: "italic" },
   ],
   variable: "--font-serif",
   display: "swap",
 });
 
 const dmSans = localFont({
-  src: [{ path: "../public/fonts/DMSans[opsz,wght].woff2" }],
+  src: [{ path: "../public/fonts/DMSans-opsz-wght.woff2" }],
   variable: "--font-sans",
   display: "swap",
 });
@@ -84,7 +87,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Junoon - Ancient Indian Wisdom, Modern Solutions.",
+        alt: "Connecting Ancient India With Modern Life. iPhone, Android and Web.",
       },
     ],
   },
@@ -114,7 +117,7 @@ export default function RootLayout({
       <head>
         {/* LV5-090: the visitor's device, the banner's end date and close
             memory, before the page paints (lib/siteScript.ts says why). */}
-        <script dangerouslySetInnerHTML={{ __html: buildSiteScript(ANDROID_BANNER_LAST_DAY) }} />
+        <script dangerouslySetInnerHTML={{ __html: buildSiteScript(ANDROID_BANNER_LAST_DAY, FOUNDING_ENDS_AT) }} />
       </head>
       {/*
         bg/text colours deliberately live in globals.css rather than as Tailwind

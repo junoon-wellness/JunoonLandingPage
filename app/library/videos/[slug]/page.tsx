@@ -37,6 +37,7 @@ export async function generateMetadata({
   return {
     title: clean(`${v.title} - Junoon Library`),
     description: clean(v.description ?? `${v.title} with ${v.instructor}`),
+    alternates: { canonical: `/library/videos/${slug}` },
   };
 }
 
