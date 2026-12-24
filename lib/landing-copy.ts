@@ -336,7 +336,7 @@ export const PRICING_FAQ = {
       'iPhone: open Settings, tap your name, then Subscriptions.',
       'Android: open Google Play, then Subscriptions.',
       'Web: sign in, open Account, then Membership, then Cancel membership.',
-      'You keep access until the end of the period you paid for.',
+      'Cancel at least a day before it renews. You keep access until the end of the period you paid for.',
     ],
   },
   account: {
