@@ -5,9 +5,13 @@
 */
 
 /* ── R1: the offer and the buttons sit under the intro ─────────────────── */
-/* the intro already leaves 20px under itself */
 .jh .hx-top .h4-offer {
-  margin-top: 0;
+  margin-top: 16px;
+}
+/* the line above the founding words was for their old place under the gallery */
+.jh .hx-top .h4-offer .fine {
+  border-top: 0;
+  padding-top: 0;
 }
 /* the second row, under the first screen's pieces */
 .jh .hx-top .h4-offer.hx-again {
@@ -202,7 +206,7 @@
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .jh .sr-pause {
+  .jh .sr-nav .sr-pause {
     display: none;
   }
 }
@@ -251,6 +255,16 @@
   .jh #inside {
     padding-bottom: 12px;
   }
+  /* one screen at a time: the row is exactly as wide as the phone, so no half
+     caption sits at the edge */
+  .jh #inside .sr-track {
+    margin: 0;
+    gap: 40px;
+  }
+  .jh #inside .sr-slide {
+    flex-basis: 100%;
+    text-align: center;
+  }
 }
 
 /* ── A4: a press you can see (and feel) ────────────────────────────────── */
@@ -278,6 +292,18 @@
 
 /* ── Phones: 44px tap targets on what these fixes touch ────────────────── */
 @media (max-width: 760px) {
+  /* the footer's three round icons keep their size; the tap area around each is 44px */
+  .jh .k-soc {
+    gap: 18px;
+  }
+  .jh .k-soc a {
+    position: relative;
+  }
+  .jh .k-soc a::after {
+    content: '';
+    position: absolute;
+    inset: -11px -9px;
+  }
   .jh .k-flinks a {
     display: inline-flex;
     align-items: center;
@@ -291,4 +317,9 @@
   .jh .cb h2 {
     font-size: 30px;
   }
+}
+
+/* the cancel line breaks evenly on a phone */
+.pr-cta-fine {
+  text-wrap: balance;
 }
