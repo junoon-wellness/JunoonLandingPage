@@ -20,7 +20,7 @@ export type LegalDoc = {
 export const termsOfService: LegalDoc = {
   "title": "Terms of Service",
   "subtitle": "Junoon Wellness LLC",
-  "updated": "Last updated: December 19, 2026",
+  "updated": "Last updated: December 24, 2026",
   "blocks": [
     {
       "type": "h2",
@@ -130,15 +130,23 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "Junoon currently offers a Monthly subscription at $8.99/month. Current pricing is always displayed in the App at the time of purchase."
-    },
-    {
-      "type": "h3",
-      "text": "4.3 In-App Purchases"
+      "text": "Junoon currently offers a Monthly subscription. The standard price is $8.99/month. Current pricing is always displayed at the time of purchase."
     },
     {
       "type": "p",
-      "text": "All purchases of premium subscriptions are processed through the app store you used: Apple's App Store, using Apple's in-app purchase system (StoreKit), or Google Play, using Google Play's billing system. By making a purchase, you also agree to that app store's terms (Apple's Media Services Terms and Conditions or the Google Play Terms of Service)."
+      "text": "Founding price: if you subscribe by March 1, 2027, you pay $4.99/month instead, and you keep that price for life, meaning for as long as your subscription continues without ending. If it ends and you subscribe again after March 1, 2027, the standard price applies. Prices in other countries may differ and are shown before you pay."
+    },
+    {
+      "type": "h3",
+      "text": "4.3 How You Pay"
+    },
+    {
+      "type": "p",
+      "text": "On iPhone and Android, purchases of premium subscriptions are processed through the app store you used: Apple's App Store, using Apple's in-app purchase system (StoreKit), or Google Play, using Google Play's billing system. By making a purchase, you also agree to that app store's terms (Apple's Media Services Terms and Conditions or the Google Play Terms of Service)."
+    },
+    {
+      "type": "p",
+      "text": "On the web, you pay Junoon directly by card, and our payment provider, Stripe, processes the payment. We do not see or keep your full card number."
     },
     {
       "type": "p",
@@ -147,10 +155,10 @@ export const termsOfService: LegalDoc = {
     {
       "type": "ul",
       "items": [
-        "Payment will be charged to your Apple ID account or, if you subscribe through Google Play, your Google account at confirmation of purchase",
+        "Payment will be charged to your Apple ID account or, if you subscribe through Google Play, your Google account at confirmation of purchase. If you subscribe on the web, your card is charged when you subscribe",
         "Subscriptions automatically renew unless auto-renewal is turned off at least 24 hours before the end of the current subscription period",
-        "Your Apple ID account will be charged for renewal within 24 hours prior to the end of the current period at the then-current subscription rate; if you subscribed through Google Play, your Google account will be charged for renewal at the then-current subscription rate",
-        "You may manage and cancel your subscription at any time through your Apple ID account settings (iOS Settings > [Your Name] > Subscriptions) or, if you subscribed through Google Play, in Google Play > Subscriptions",
+        "Your Apple ID account will be charged for renewal within 24 hours prior to the end of the current period at the then-current subscription rate; if you subscribed through Google Play, your Google account will be charged for renewal at the then-current subscription rate; if you subscribed on the web, your card is charged each month on the day your period renews",
+        "You may manage and cancel your subscription at any time through your Apple ID account settings (iOS Settings > [Your Name] > Subscriptions) or, if you subscribed through Google Play, in Google Play > Subscriptions. If you subscribed on the web, sign in and go to Account > Membership > Cancel membership",
         "If you cancel, your subscription will not renew, and you will retain access until the end of the period you paid for"
       ]
     },
@@ -168,7 +176,11 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "All refunds are processed by the app store you used (Apple's App Store or Google Play) in accordance with that app store's refund policy. Junoon does not process refunds directly. To request a refund from Apple, visit reportaproblem.apple.com. To request a refund for a Google Play purchase, ask through Google Play."
+      "text": "If you subscribed on iPhone or Android, refunds are processed by the app store you used (Apple's App Store or Google Play) in accordance with that app store's refund policy. Junoon cannot refund those purchases itself. To request a refund from Apple, visit reportaproblem.apple.com. To request a refund for a Google Play purchase, ask through Google Play."
+    },
+    {
+      "type": "p",
+      "text": "If you subscribed on the web, email admin@junoonwellness.com within 14 days of a charge and we will refund that charge. After that, we do not refund part of a month, unless the law where you live says we must."
     },
     {
       "type": "h3",
@@ -176,7 +188,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "We reserve the right to change subscription pricing at any time. Price changes will be notified to you in advance through the App and/or via email. Your continued subscription after a price change constitutes acceptance of the new price. Any rules of the app store you used on price changes also apply."
+      "text": "We may change subscription pricing at any time, but we will not raise the founding price for a member who is keeping it under Section 4.2. Price changes will be notified to you in advance through the App and/or via email. Your continued subscription after a price change constitutes acceptance of the new price. Any rules of the app store you used on price changes also apply."
     },
     {
       "type": "h3",
@@ -386,7 +398,7 @@ export const termsOfService: LegalDoc = {
     },
     {
       "type": "p",
-      "text": "The App integrates with or links to third-party services including Apple HealthKit, Health Connect, the payment systems of Apple's App Store and Google Play, and Anthropic's AI infrastructure. These third-party services are governed by their own terms and privacy policies, and Junoon is not responsible for the practices of third-party services."
+      "text": "The App integrates with or links to third-party services including Apple HealthKit, Health Connect, the payment systems of Apple's App Store and Google Play, Stripe for payments on the web, and Anthropic's AI infrastructure. These third-party services are governed by their own terms and privacy policies, and Junoon is not responsible for the practices of third-party services."
     },
     {
       "type": "p",
